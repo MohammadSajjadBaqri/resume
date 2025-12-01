@@ -1,77 +1,169 @@
 import { motion } from "framer-motion";
 import { Github, Mail, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { TypewriterText } from "@/components/effects/TypewriterText";
 import profileImage from "@/assets/profile.png";
+
+const roles = [
+  "Developer",
+  "Designer",
+  "Tech Enthusiast",
+  "AI Explorer",
+  "Code Enthusiast",
+  "Computer Nerd",
+];
 
 export const HeroSection = () => {
   return (
     <section className="min-h-screen flex items-center justify-center relative overflow-hidden">
-      {/* Animated background elements */}
+      {/* Animated gradient background */}
+      <motion.div
+        className="absolute inset-0 opacity-30"
+        style={{
+          background: "linear-gradient(135deg, hsl(280 100% 60% / 0.2), hsl(180 100% 50% / 0.2), hsl(200 100% 60% / 0.2))",
+          backgroundSize: "400% 400%",
+        }}
+        animate={{
+          backgroundPosition: ["0% 0%", "100% 100%", "0% 0%"],
+        }}
+        transition={{
+          duration: 20,
+          repeat: Infinity,
+          ease: "linear",
+        }}
+      />
+
+      {/* Floating particles effect */}
       <div className="absolute inset-0 overflow-hidden">
-        <motion.div
-          className="absolute top-1/4 left-1/4 w-2 h-2 bg-primary rounded-full"
-          animate={{
-            scale: [1, 2, 1],
-            opacity: [0.5, 1, 0.5],
-          }}
-          transition={{ duration: 3, repeat: Infinity }}
-        />
-        <motion.div
-          className="absolute top-1/3 right-1/4 w-1 h-1 bg-secondary rounded-full"
-          animate={{
-            scale: [1, 3, 1],
-            opacity: [0.3, 1, 0.3],
-          }}
-          transition={{ duration: 4, repeat: Infinity, delay: 1 }}
-        />
-        <motion.div
-          className="absolute bottom-1/3 left-1/3 w-1.5 h-1.5 bg-primary rounded-full"
-          animate={{
-            scale: [1, 2.5, 1],
-            opacity: [0.4, 1, 0.4],
-          }}
-          transition={{ duration: 3.5, repeat: Infinity, delay: 0.5 }}
-        />
+        {[...Array(20)].map((_, i) => (
+          <motion.div
+            key={i}
+            className="absolute rounded-full"
+            style={{
+              width: Math.random() * 4 + 2,
+              height: Math.random() * 4 + 2,
+              background: i % 2 === 0 ? "hsl(180, 100%, 50%)" : "hsl(280, 100%, 60%)",
+              left: `${Math.random() * 100}%`,
+              top: `${Math.random() * 100}%`,
+            }}
+            animate={{
+              y: [0, -30, 0],
+              opacity: [0.2, 0.8, 0.2],
+              scale: [1, 1.5, 1],
+            }}
+            transition={{
+              duration: 3 + Math.random() * 4,
+              repeat: Infinity,
+              delay: Math.random() * 2,
+              ease: "easeInOut",
+            }}
+          />
+        ))}
       </div>
 
-      <div className="container mx-auto px-4 py-20">
+      <div className="container mx-auto px-4 py-20 relative z-10">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
-          {/* Profile Image */}
+          {/* Profile Image with 3D effects */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.8 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="relative"
+            initial={{ opacity: 0, scale: 0.8, rotateY: -30 }}
+            animate={{ opacity: 1, scale: 1, rotateY: 0 }}
+            transition={{ duration: 1, ease: "easeOut" }}
+            className="relative perspective-1000"
           >
             <div className="relative">
+              {/* Pulsing neon rings */}
+              {[...Array(3)].map((_, i) => (
+                <motion.div
+                  key={i}
+                  className="absolute rounded-2xl border border-primary/30"
+                  style={{
+                    inset: -10 - i * 15,
+                    filter: `blur(${i * 2}px)`,
+                  }}
+                  animate={{
+                    opacity: [0.2, 0.5, 0.2],
+                    scale: [1, 1.02, 1],
+                  }}
+                  transition={{
+                    duration: 2 + i * 0.5,
+                    repeat: Infinity,
+                    delay: i * 0.3,
+                  }}
+                />
+              ))}
+
               {/* Glow effect */}
-              <div className="absolute inset-0 bg-primary/30 rounded-full blur-3xl animate-pulse-glow" />
-              
-              {/* Image container */}
               <motion.div
-                className="relative w-64 h-80 md:w-80 md:h-96 rounded-2xl overflow-hidden border-2 border-primary/50 neon-border"
-                animate={{ y: [0, -10, 0] }}
-                transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+                className="absolute inset-0 bg-gradient-to-br from-primary/40 via-secondary/20 to-primary/40 rounded-2xl blur-3xl"
+                animate={{
+                  opacity: [0.3, 0.6, 0.3],
+                }}
+                transition={{ duration: 3, repeat: Infinity }}
+              />
+
+              {/* Image container with 3D rotation */}
+              <motion.div
+                className="relative w-64 h-80 md:w-80 md:h-96 rounded-2xl overflow-hidden"
+                style={{
+                  border: "2px solid hsl(180 100% 50% / 0.5)",
+                  boxShadow: "0 0 40px hsl(180 100% 50% / 0.3), inset 0 0 60px hsl(180 100% 50% / 0.1)",
+                }}
+                animate={{
+                  y: [0, -15, 0],
+                  rotateY: [0, 5, 0, -5, 0],
+                }}
+                transition={{
+                  y: { duration: 4, repeat: Infinity, ease: "easeInOut" },
+                  rotateY: { duration: 8, repeat: Infinity, ease: "easeInOut" },
+                }}
+                whileHover={{
+                  scale: 1.05,
+                  rotateY: 10,
+                  transition: { duration: 0.3 },
+                }}
               >
                 <img
                   src={profileImage}
                   alt="Mohammad Sajjad Baqri"
                   className="w-full h-full object-cover"
                 />
-                {/* Overlay gradient */}
-                <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-transparent to-transparent" />
+                {/* Holographic overlay */}
+                <motion.div
+                  className="absolute inset-0"
+                  style={{
+                    background: "linear-gradient(135deg, transparent 40%, hsl(180 100% 50% / 0.1) 50%, transparent 60%)",
+                    backgroundSize: "200% 200%",
+                  }}
+                  animate={{
+                    backgroundPosition: ["200% 200%", "-200% -200%"],
+                  }}
+                  transition={{
+                    duration: 3,
+                    repeat: Infinity,
+                    ease: "linear",
+                  }}
+                />
+                {/* Bottom gradient */}
+                <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent" />
               </motion.div>
-              
-              {/* Decorative elements */}
+
+              {/* Decorative HUD elements */}
               <motion.div
-                className="absolute -top-4 -right-4 w-8 h-8 border-2 border-primary/50 rounded-lg"
+                className="absolute -top-6 -right-6 w-12 h-12 border-2 border-primary/50 rounded-lg"
                 animate={{ rotate: 360 }}
                 transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+              >
+                <div className="absolute inset-1 border border-primary/30 rounded" />
+              </motion.div>
+              <motion.div
+                className="absolute -bottom-4 -left-4 w-8 h-8 bg-secondary/30 rounded-full"
+                animate={{ scale: [1, 1.3, 1], opacity: [0.5, 1, 0.5] }}
+                transition={{ duration: 2, repeat: Infinity }}
               />
               <motion.div
-                className="absolute -bottom-4 -left-4 w-6 h-6 bg-secondary/30 rounded-full"
-                animate={{ scale: [1, 1.2, 1] }}
-                transition={{ duration: 2, repeat: Infinity }}
+                className="absolute top-1/2 -right-8 w-16 h-px bg-gradient-to-r from-primary to-transparent"
+                animate={{ scaleX: [0, 1, 0], opacity: [0, 1, 0] }}
+                transition={{ duration: 2, repeat: Infinity, delay: 1 }}
               />
             </div>
           </motion.div>
@@ -92,22 +184,31 @@ export const HeroSection = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.3 }}
-              className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-6"
+              className="font-display text-4xl md:text-5xl lg:text-6xl font-bold mb-4"
             >
-              <span className="text-foreground">I'm </span>
+              <span className="text-foreground">Hi, I am </span>
+              <br />
               <span className="gradient-text">Mohammad</span>
               <br />
               <span className="gradient-text-secondary">Sajjad Baqri</span>
             </motion.h1>
 
-            <motion.p
+            {/* Typewriter effect */}
+            <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="text-muted-foreground text-lg md:text-xl mb-4 max-w-xl"
+              className="mb-6 h-12 flex items-center justify-center lg:justify-start"
             >
-              Code Enthusiast • Computer Nerd • Graphic Designer
-            </motion.p>
+              <span className="text-muted-foreground text-lg md:text-xl mr-2">I am a</span>
+              <TypewriterText
+                texts={roles}
+                className="text-primary text-lg md:text-xl font-semibold"
+                typingSpeed={80}
+                deletingSpeed={40}
+                pauseDuration={2000}
+              />
+            </motion.div>
 
             <motion.p
               initial={{ opacity: 0, y: 30 }}
@@ -124,15 +225,15 @@ export const HeroSection = () => {
               transition={{ duration: 0.6, delay: 0.6 }}
               className="flex flex-wrap gap-4 justify-center lg:justify-start"
             >
-              <Button variant="cyber" size="lg" asChild>
+              <Button variant="cyber" size="lg" asChild className="group">
                 <a href="https://github.com/mohammadsajjadbaqri" target="_blank" rel="noopener noreferrer">
-                  <Github className="mr-2 h-5 w-5" />
+                  <Github className="mr-2 h-5 w-5 group-hover:rotate-12 transition-transform" />
                   GitHub
                 </a>
               </Button>
-              <Button variant="outline" size="lg" asChild>
+              <Button variant="glow" size="lg" asChild className="group">
                 <a href="/contact">
-                  <Mail className="mr-2 h-5 w-5" />
+                  <Mail className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
                   Contact Me
                 </a>
               </Button>
@@ -144,7 +245,7 @@ export const HeroSection = () => {
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1 }}
+          transition={{ delay: 1.5 }}
           className="absolute bottom-8 left-1/2 -translate-x-1/2"
         >
           <motion.div
