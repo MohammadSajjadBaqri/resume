@@ -11,18 +11,22 @@ const featuredProjects = [
     description: "A beautiful website for a motorcycle company with modern design",
     url: "https://mohammadsajjadbaqri.github.io/flash-motorcycles",
     tech: ["HTML", "CSS"],
+    category: "Personal",
   },
   {
-    title: "Soft Droom",
-    description: "Elegant website for a soft drinks company",
-    url: "https://mohammadsajjadbaqri.github.io/soft-droom",
-    tech: ["HTML", "CSS"],
+    title: "Quran TV",
+    description: "Religious educational streaming platform for WE&WT Trust",
+    url: "https://qurantv.in",
+    tech: ["WordPress"],
+    category: "Professional",
   },
   {
-    title: "Books Online",
-    description: "Beautiful website for an online library",
-    url: "https://mohammadsajjadbaqri.github.io/books-online",
-    tech: ["HTML", "CSS"],
+    title: "Graphic Design Work",
+    description: "Numerous graphics, posters, thumbnails & Windows 11 wallpapers",
+    url: "#",
+    tech: ["Photoshop"],
+    category: "Design",
+    isDesign: true,
   },
 ];
 
@@ -50,36 +54,70 @@ export const ProjectsPreview = () => {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {featuredProjects.map((project, index) => (
-            <motion.a
+            <motion.div
               key={project.title}
-              href={project.url}
-              target="_blank"
-              rel="noopener noreferrer"
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className="glass-card p-6 hover-glow group block"
+              className={`glass-card p-6 hover-glow group block ${project.isDesign ? 'cursor-default' : ''}`}
+              {...(!project.isDesign && {
+                as: 'a',
+                href: project.url,
+                target: '_blank',
+                rel: 'noopener noreferrer',
+              })}
             >
-              <div className="flex items-center justify-between mb-4">
-                <h3 className="font-display text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
-                  {project.title}
-                </h3>
-                <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
-              </div>
-              <p className="text-muted-foreground text-sm mb-4">
-                {project.description}
-              </p>
-              <div className="flex flex-wrap gap-2">
-                {project.tech.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2 py-1 text-xs bg-primary/10 border border-primary/30 rounded text-primary"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </motion.a>
+              {!project.isDesign ? (
+                <a href={project.url} target="_blank" rel="noopener noreferrer" className="block">
+                  <div className="flex items-center justify-between mb-4">
+                    <div>
+                      <span className="text-xs text-primary/70 font-display tracking-wider">{project.category}</span>
+                      <h3 className="font-display text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
+                        {project.title}
+                      </h3>
+                    </div>
+                    <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
+                  </div>
+                  <p className="text-muted-foreground text-sm mb-4">
+                    {project.description}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {project.tech.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2 py-1 text-xs bg-primary/10 border border-primary/30 rounded text-primary"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </a>
+              ) : (
+                <div>
+                  <div className="flex items-center justify-between mb-4">
+                    <div>
+                      <span className="text-xs text-secondary/70 font-display tracking-wider">{project.category}</span>
+                      <h3 className="font-display text-lg font-semibold text-foreground">
+                        {project.title}
+                      </h3>
+                    </div>
+                  </div>
+                  <p className="text-muted-foreground text-sm mb-4">
+                    {project.description}
+                  </p>
+                  <div className="flex flex-wrap gap-2">
+                    {project.tech.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2 py-1 text-xs bg-secondary/10 border border-secondary/30 rounded text-secondary"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </motion.div>
           ))}
         </div>
 

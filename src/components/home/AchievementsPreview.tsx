@@ -8,26 +8,26 @@ import { Trophy, Medal, Star, ArrowRight } from "lucide-react";
 const topAchievements = [
   {
     icon: Trophy,
-    title: "Champs Talent Search Test 2024",
-    description: "Overall 1st Rank in India (Class 9)",
+    title: "Champs Talent Search Test (TMT)",
+    description: "Overall 1st Rank in India (Class 9, 2024)",
     tier: "gold",
   },
   {
     icon: Medal,
-    title: "Nishan E Rehmat Award",
-    description: "For ICSE Board Excellence (99%)",
-    tier: "gold",
-  },
-  {
-    icon: Trophy,
-    title: "Dr. APJ Abdul Kalam Achievement Award",
-    description: "For ICSE Board Excellence",
+    title: "ICSE Board Excellence Awards",
+    description: "Nishan E Rehmat & Dr. APJ Abdul Kalam Award (Class 10, 2025)",
     tier: "gold",
   },
   {
     icon: Star,
     title: "Best Student of the Year",
-    description: "Class 8, Year 2023-2024",
+    description: "Class 8, 2024",
+    tier: "gold",
+  },
+  {
+    icon: Star,
+    title: "Best Disciplined Student of the Year",
+    description: "Class 9, 2024",
     tier: "silver",
   },
 ];
@@ -103,9 +103,9 @@ export const AchievementsPreview = () => {
           transition={{ delay: 0.6 }}
           className="text-center mt-12"
         >
-        <Button variant="outline" asChild>
+          <Button variant="outline" asChild>
             <Link to="/achievements">
-              View All Achievements
+              View Selected Achievements
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </Button>
