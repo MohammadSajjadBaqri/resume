@@ -144,6 +144,62 @@
     background-size: 100% 4px;
     pointer-events: none;
   }
+
+  /* Holographic effect */
+  .holographic {
+    background: linear-gradient(
+      135deg,
+      hsl(180 100% 50% / 0.1) 0%,
+      hsl(280 100% 60% / 0.1) 25%,
+      hsl(180 100% 50% / 0.1) 50%,
+      hsl(320 100% 50% / 0.1) 75%,
+      hsl(180 100% 50% / 0.1) 100%
+    );
+    background-size: 400% 400%;
+    animation: holographic-shift 8s ease-in-out infinite;
+  }
+
+  /* Neon ring pulse */
+  .neon-ring {
+    @apply rounded-full border-2 border-primary/50;
+    box-shadow: 
+      0 0 10px hsl(180 100% 50% / 0.3),
+      inset 0 0 10px hsl(180 100% 50% / 0.1);
+    animation: ring-pulse 3s ease-in-out infinite;
+  }
+
+  /* Soft press button effect */
+  .soft-press {
+    @apply transition-all duration-150;
+  }
+  
+  .soft-press:active {
+    transform: scale(0.97) translateY(1px);
+    box-shadow: 0 0 10px hsl(180 100% 50% / 0.3);
+  }
+
+  /* Diagonal gradient wipe */
+  .gradient-wipe {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gradient-wipe::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      hsl(180 100% 50% / 0.1),
+      hsl(280 100% 60% / 0.1),
+      transparent
+    );
+    animation: gradient-sweep 4s ease-in-out infinite;
+  }
 }
 
 @layer utilities {
@@ -170,8 +226,22 @@
   .animate-scan {
     animation: scan 8s linear infinite;
   }
+
+  .animate-rotate-slow {
+    animation: rotate-slow 20s linear infinite;
+  }
+
+  .animate-gradient-shift {
+    animation: gradient-shift 15s ease infinite;
+    background-size: 400% 400%;
+  }
+
+  .animate-flicker {
+    animation: flicker 3s ease-in-out infinite;
+  }
 }
 
+/* Keyframe Animations */
 @keyframes float {
   0%, 100% {
     transform: translateY(0);
@@ -199,6 +269,81 @@
   }
 }
 
+@keyframes rotate-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes holographic-shift {
+  0%, 100% {
+    background-position: 0% 50%;
+    filter: hue-rotate(0deg);
+  }
+  50% {
+    background-position: 100% 50%;
+    filter: hue-rotate(30deg);
+  }
+}
+
+@keyframes ring-pulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.05);
+    opacity: 0.8;
+  }
+}
+
+@keyframes gradient-sweep {
+  0% {
+    left: -100%;
+  }
+  50%, 100% {
+    left: 100%;
+  }
+}
+
+@keyframes flicker {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+  75% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes spark {
+  0% {
+    transform: scale(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(180deg);
+    opacity: 0;
+  }
+}
+
 /* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
@@ -215,4 +360,10 @@
 
 ::-webkit-scrollbar-thumb:hover {
   background: hsl(180 100% 50% / 0.5);
+}
+
+/* Selection styling */
+::selection {
+  background: hsl(180 100% 50% / 0.3);
+  color: hsl(180 100% 95%);
 }

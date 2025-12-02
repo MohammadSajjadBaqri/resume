@@ -1,10 +1,9 @@
 import { useState, useRef } from "react";
-import { motion, useInView, AnimatePresence } from "framer-motion";
+import { motion, useInView } from "framer-motion";
 import { Layout } from "@/components/layout/Layout";
-import { ExternalLink, Code, Globe, Briefcase, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ExternalLink, Code, Globe, Briefcase, Coffee, Download } from "lucide-react";
 
-const personalProjects = [
+const htmlProjects = [
   {
     title: "Harry Potter Website",
     description: "The first ever HTML website I made. A tribute to learning web development.",
@@ -47,22 +46,53 @@ const personalProjects = [
   },
 ];
 
+const javaProjects = [
+  {
+    title: "Feet to Centimeter Converter Pro",
+    description: "Java application for converting feet measurements to centimeters.",
+    url: "https://mohammadsajjadbaqri.github.io/java/Feet%20to%20Centimeter%20Changer%20Pro%20-%20By%20Mohammad%20Sajjad%20Baqri.zip",
+    tech: ["Java"],
+    type: "download",
+  },
+  {
+    title: "Simple Calculator",
+    description: "A functional calculator application built with Java.",
+    url: "https://mohammadsajjadbaqri.github.io/java/Simple%20Calculator%20-%20By%20Mohammad%20Sajjad%20Baqri.zip",
+    tech: ["Java"],
+    type: "download",
+  },
+  {
+    title: "Word Counter Pro",
+    description: "Application to count words, characters and analyze text.",
+    url: "https://mohammadsajjadbaqri.github.io/java/Word%20Counter%20Pro%20-%20By%20Mohammad%20Sajjad%20Baqri.zip",
+    tech: ["Java"],
+    type: "download",
+  },
+  {
+    title: "Pound to Kilogram Converter",
+    description: "Unit conversion application for weight measurements.",
+    url: "https://mohammadsajjadbaqri.github.io/java/Pound%20To%20Kilo%20Gram%20Converter%20-%20By%20Mohammad%20Sajjad%20Baqri.zip",
+    tech: ["Java"],
+    type: "download",
+  },
+];
+
 const professionalProjects = [
-  { title: "QuranTV.in", description: "Religious educational website for WE&WT trust", url: "https://qurantv.in", tech: ["WordPress"] },
-  { title: "WelayatTV.in", description: "Educational platform for the trust", url: "https://welayattv.in", tech: ["WordPress"] },
-  { title: "ShiaKids.in", description: "Children's educational content platform", url: "https://shiakids.in", tech: ["WordPress"] },
-  { title: "ISAWAL.com", description: "Religious resource website", url: "https://isawal.com", tech: ["WordPress"] },
-  { title: "ImamAli.in", description: "Educational and spiritual resource", url: "https://imamali.in", tech: ["WordPress"] },
-  { title: "ShiaBooks.in", description: "Online library for religious texts", url: "https://shiabooks.in", tech: ["WordPress"] },
+  { title: "Quran TV", description: "Religious educational streaming platform", url: "https://qurantv.in", tech: ["WordPress"] },
+  { title: "Welayat TV", description: "Educational video content platform", url: "https://welayattv.in", tech: ["WordPress"] },
+  { title: "Shia Kids", description: "Children's Islamic educational content", url: "https://shiakids.in", tech: ["WordPress"] },
+  { title: "Isawal", description: "Islamic Q&A and resource website", url: "https://isawal.com", tech: ["WordPress"] },
+  { title: "Imam Ali", description: "Website about Imam Ali's life and teachings", url: "https://imamali.in", tech: ["WordPress"] },
+  { title: "Imam Husain", description: "Website about Imam Husain's life and legacy", url: "https://imamhusain.in", tech: ["WordPress"] },
+  { title: "Shia Books", description: "Online library for Islamic texts", url: "https://shiabooks.in", tech: ["WordPress"] },
 ];
 
 const otherProjects = [
-  { title: "Java Calculator Apps", description: "Multiple Java applications for calculations: feet to cm converter, calculator, word counter, etc.", tech: ["Java"] },
   { title: "Windows 11 Wallpapers", description: "Custom wallpapers designed using graphic design skills in Adobe Photoshop.", tech: ["Photoshop"] },
   { title: "Religious Posters", description: "Designed religious posters for WE&WT trust for learning and practice.", tech: ["Photoshop"] },
 ];
 
-const ProjectCard = ({ project, index }: { project: typeof personalProjects[0]; index: number }) => {
+const ProjectCard = ({ project, index }: { project: typeof htmlProjects[0]; index: number }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-50px" });
   const [isHovered, setIsHovered] = useState(false);
@@ -102,7 +132,6 @@ const ProjectCard = ({ project, index }: { project: typeof personalProjects[0]; 
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
-      {/* Gradient border effect */}
       <motion.div
         className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
         style={{
@@ -114,7 +143,6 @@ const ProjectCard = ({ project, index }: { project: typeof personalProjects[0]; 
         }}
       />
       
-      {/* Glow effect on hover */}
       <motion.div
         className="absolute inset-0 rounded-xl"
         animate={{
@@ -140,16 +168,11 @@ const ProjectCard = ({ project, index }: { project: typeof personalProjects[0]; 
           <h3 className="font-display text-lg font-semibold text-foreground group-hover:text-primary transition-colors pr-20">
             {project.title}
           </h3>
-          <motion.div
-            animate={{ x: isHovered ? 5 : 0 }}
-            transition={{ duration: 0.2 }}
-          >
+          <motion.div animate={{ x: isHovered ? 5 : 0 }} transition={{ duration: 0.2 }}>
             <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
           </motion.div>
         </div>
-        <p className="text-muted-foreground text-sm mb-4">
-          {project.description}
-        </p>
+        <p className="text-muted-foreground text-sm mb-4">{project.description}</p>
         <div className="flex flex-wrap gap-2">
           {project.tech.map((tech) => (
             <motion.span
@@ -195,48 +218,69 @@ const Projects = () => {
             />
           </motion.div>
 
-          {/* Personal Projects */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.2 }}
-            className="mb-16"
-          >
+          {/* HTML Projects */}
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="mb-16">
             <div className="flex items-center gap-3 mb-8">
-              <motion.div 
-                className="p-2 rounded-lg bg-primary/10 border border-primary/30"
-                whileHover={{ scale: 1.1, rotate: 5 }}
-              >
-                <Code className="h-5 w-5 text-primary" />
+              <motion.div className="p-2 rounded-lg bg-primary/10 border border-primary/30" whileHover={{ scale: 1.1, rotate: 5 }}>
+                <Globe className="h-5 w-5 text-primary" />
               </motion.div>
-              <h2 className="font-display text-2xl font-bold text-foreground">
-                Personal Projects
-              </h2>
+              <h2 className="font-display text-2xl font-bold text-foreground">HTML/CSS Websites</h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {personalProjects.map((project, index) => (
+              {htmlProjects.map((project, index) => (
                 <ProjectCard key={project.title} project={project} index={index} />
               ))}
             </div>
           </motion.div>
 
-          {/* Professional Work */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4 }}
-            className="mb-16"
-          >
+          {/* Java Projects */}
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="mb-16">
             <div className="flex items-center gap-3 mb-8">
-              <motion.div 
-                className="p-2 rounded-lg bg-secondary/10 border border-secondary/30"
-                whileHover={{ scale: 1.1, rotate: -5 }}
-              >
+              <motion.div className="p-2 rounded-lg bg-amber-500/10 border border-amber-500/30" whileHover={{ scale: 1.1, rotate: -5 }}>
+                <Coffee className="h-5 w-5 text-amber-400" />
+              </motion.div>
+              <h2 className="font-display text-2xl font-bold text-foreground">Java Applications</h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {javaProjects.map((project, index) => (
+                <motion.a
+                  key={project.title}
+                  href={project.url}
+                  download
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                  viewport={{ once: true }}
+                  whileHover={{ scale: 1.02, y: -5 }}
+                  className="glass-card p-6 group block border-amber-500/20 hover:border-amber-500/50 hover:shadow-[0_0_30px_hsl(45_100%_50%/0.2)] transition-all duration-300"
+                >
+                  <div className="flex items-center justify-between mb-4">
+                    <h3 className="font-display text-base font-semibold text-foreground group-hover:text-amber-400 transition-colors">
+                      {project.title}
+                    </h3>
+                    <Download className="h-4 w-4 text-muted-foreground group-hover:text-amber-400 transition-colors" />
+                  </div>
+                  <p className="text-muted-foreground text-sm mb-4">{project.description}</p>
+                  <div className="flex flex-wrap gap-2">
+                    <span className="px-2 py-1 text-xs bg-amber-500/10 border border-amber-500/30 rounded text-amber-400">
+                      Java
+                    </span>
+                    <span className="px-2 py-1 text-xs bg-muted border border-border rounded text-muted-foreground">
+                      Download
+                    </span>
+                  </div>
+                </motion.a>
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Professional Work */}
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="mb-16">
+            <div className="flex items-center gap-3 mb-8">
+              <motion.div className="p-2 rounded-lg bg-secondary/10 border border-secondary/30" whileHover={{ scale: 1.1, rotate: -5 }}>
                 <Briefcase className="h-5 w-5 text-secondary" />
               </motion.div>
-              <h2 className="font-display text-2xl font-bold text-foreground">
-                Professional Work (WE&WT Trust)
-              </h2>
+              <h2 className="font-display text-2xl font-bold text-foreground">Professional Work (WE&WT Trust)</h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {professionalProjects.map((project, index) => (
@@ -258,15 +302,10 @@ const Projects = () => {
                     </h3>
                     <Globe className="h-4 w-4 text-muted-foreground group-hover:text-secondary transition-colors" />
                   </div>
-                  <p className="text-muted-foreground text-sm mb-4">
-                    {project.description}
-                  </p>
+                  <p className="text-muted-foreground text-sm mb-4">{project.description}</p>
                   <div className="flex flex-wrap gap-2">
                     {project.tech.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2 py-1 text-xs bg-secondary/10 border border-secondary/30 rounded text-secondary"
-                      >
+                      <span key={tech} className="px-2 py-1 text-xs bg-secondary/10 border border-secondary/30 rounded text-secondary">
                         {tech}
                       </span>
                     ))}
@@ -277,23 +316,14 @@ const Projects = () => {
           </motion.div>
 
           {/* Other Projects */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.6 }}
-          >
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>
             <div className="flex items-center gap-3 mb-8">
-              <motion.div 
-                className="p-2 rounded-lg bg-muted border border-border"
-                whileHover={{ scale: 1.1 }}
-              >
+              <motion.div className="p-2 rounded-lg bg-muted border border-border" whileHover={{ scale: 1.1 }}>
                 <Code className="h-5 w-5 text-muted-foreground" />
               </motion.div>
-              <h2 className="font-display text-2xl font-bold text-foreground">
-                Other Projects
-              </h2>
+              <h2 className="font-display text-2xl font-bold text-foreground">Other Projects</h2>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {otherProjects.map((project, index) => (
                 <motion.div
                   key={project.title}
@@ -304,18 +334,11 @@ const Projects = () => {
                   whileHover={{ scale: 1.02 }}
                   className="glass-card-subtle p-6 hover:border-primary/30 transition-all duration-300"
                 >
-                  <h3 className="font-display text-lg font-semibold text-foreground mb-2">
-                    {project.title}
-                  </h3>
-                  <p className="text-muted-foreground text-sm mb-4">
-                    {project.description}
-                  </p>
+                  <h3 className="font-display text-lg font-semibold text-foreground mb-2">{project.title}</h3>
+                  <p className="text-muted-foreground text-sm mb-4">{project.description}</p>
                   <div className="flex flex-wrap gap-2">
                     {project.tech.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2 py-1 text-xs bg-muted border border-border rounded text-muted-foreground"
-                      >
+                      <span key={tech} className="px-2 py-1 text-xs bg-muted border border-border rounded text-muted-foreground">
                         {tech}
                       </span>
                     ))}

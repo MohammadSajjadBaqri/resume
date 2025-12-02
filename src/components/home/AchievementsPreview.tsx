@@ -103,9 +103,9 @@ export const AchievementsPreview = () => {
           transition={{ delay: 0.6 }}
           className="text-center mt-12"
         >
-          <Button variant="outline" asChild>
+        <Button variant="outline" asChild>
             <Link to="/achievements">
-              View All 26 Achievements
+              View All Achievements
               <ArrowRight className="ml-2 h-4 w-4" />
             </Link>
           </Button>
