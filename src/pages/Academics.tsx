@@ -5,35 +5,35 @@ import { Layout } from "@/components/layout/Layout";
 import { GraduationCap, ExternalLink } from "lucide-react";
 
 const academicHistory = [
-  { year: "2025-26", grade: "ISC Class 12", board: "ISC", score: "TBD", status: "ongoing" },
-  { year: "2024-25", grade: "ICSE Class 11", board: "ICSE", score: "TBD", status: "ongoing" },
-  { year: "2024-25", grade: "ICSE Class 10", board: "ICSE", score: "99%", status: "record", highlight: "School Record Breaker" },
-  { year: "2023-24", grade: "ICSE Class 9", board: "ICSE", score: "95.71%", status: "complete" },
-  { year: "2022-23", grade: "ICSE Class 8", board: "ICSE", score: "94.85%", status: "complete" },
-  { year: "2021-22", grade: "ICSE Class 7", board: "ICSE", score: "96.74%", status: "complete" },
-  { year: "2020-21", grade: "ICSE Class 6", board: "ICSE", score: "88.64%", status: "complete" },
-  { year: "2019-20", grade: "ICSE Class 5", board: "ICSE", score: "84.2%", status: "complete" },
-  { year: "2018-19", grade: "CBSE Class 4", board: "CBSE", score: "96.61%", status: "complete" },
-  { year: "2017-18", grade: "CBSE Class 3", board: "CBSE", score: "95.64%", status: "complete" },
-  { year: "2016-17", grade: "CBSE Class 2", board: "CBSE", score: "94.01%", status: "complete" },
-  { year: "2015-16", grade: "CBSE Class 1", board: "CBSE", score: "95.61%", status: "complete" },
-  { year: "2014-15", grade: "CBSE UKG", board: "CBSE", score: "96%", status: "complete" },
-  { year: "2013-14", grade: "CBSE LKG", board: "CBSE", score: "100%", status: "complete" },
-  { year: "2012-13", grade: "CBSE Nursery", board: "CBSE", score: "96%", status: "complete" },
+  { year: "2025-26", grade: "ISC Class 12", school: "Unity College", score: "TBD", status: "ongoing" },
+  { year: "2024-25", grade: "ICSE Class 11", school: "Unity College", score: "TBD", status: "ongoing" },
+  { year: "2024-25", grade: "ICSE Class 10", school: "Unity College", score: "99%", status: "record", highlight: "School Record Breaker" },
+  { year: "2023-24", grade: "ICSE Class 9", school: "Unity College", score: "95.71%", status: "complete" },
+  { year: "2022-23", grade: "ICSE Class 8", school: "Unity College", score: "94.85%", status: "complete" },
+  { year: "2021-22", grade: "ICSE Class 7", school: "Unity College", score: "96.74%", status: "complete" },
+  { year: "2020-21", grade: "ICSE Class 6", school: "Unity College", score: "88.64%", status: "complete" },
+  { year: "2019-20", grade: "ICSE Class 5", school: "Unity College", score: "84.2%", status: "complete" },
+  { year: "2018-19", grade: "CBSE Class 4", school: "Tawheed School", score: "96.61%", status: "complete" },
+  { year: "2017-18", grade: "CBSE Class 3", school: "Tawheed School", score: "95.64%", status: "complete" },
+  { year: "2016-17", grade: "CBSE Class 2", school: "Tawheed School", score: "94.01%", status: "complete" },
+  { year: "2015-16", grade: "CBSE Class 1", school: "Tawheed School", score: "95.61%", status: "complete" },
+  { year: "2014-15", grade: "CBSE UKG", school: "Tawheed School", score: "96%", status: "complete" },
+  { year: "2013-14", grade: "CBSE LKG", school: "Tawheed School", score: "100%", status: "complete" },
+  { year: "2012-13", grade: "CBSE Nursery", school: "Tawheed School", score: "96%", status: "complete" },
 ];
 
 const education = [
-  {
-    period: "Class V to XII",
-    school: "Unity College",
-    location: "Lucknow, India",
-    board: "ICSE & ISC Board",
-  },
   {
     period: "Nursery to Class IV",
     school: "Tawheed School For Foreign Students",
     location: "Qom, Islamic Republic of Iran",
     board: "CBSE & Al-Mustafa International University",
+  },
+  {
+    period: "Class V to XII",
+    school: "Unity College",
+    location: "Lucknow, India",
+    board: "ICSE & ISC Board",
   },
 ];
 
@@ -67,7 +67,7 @@ const TimelineItem = ({ item, index }: { item: typeof academicHistory[0]; index:
             <h3 className="font-display text-xl font-bold text-foreground mt-1">
               {item.grade}
             </h3>
-            <p className="text-primary text-sm">{item.board} Board</p>
+            <p className="text-primary text-sm">{item.school}</p>
             {item.highlight && (
               <p className="text-amber-400 text-xs mt-2 font-display">{item.highlight}</p>
             )}

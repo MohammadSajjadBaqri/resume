@@ -107,7 +107,6 @@ const CategorySection = ({
       <h2 className="font-display text-xl font-bold text-foreground">
         {title}
       </h2>
-      <span className="text-muted-foreground text-sm">({items.length})</span>
     </div>
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       {items.map((item, index) => {
@@ -174,7 +173,7 @@ const Achievements = () => {
               transition={{ duration: 0.8, delay: 0.3 }}
             />
             <p className="text-muted-foreground max-w-xl mx-auto">
-              A complete record of all my achievements, sorted by category
+              A record of selected achievements, sorted by category
             </p>
           </motion.div>
 
@@ -241,7 +240,6 @@ const Achievements = () => {
               <h2 className="font-display text-xl font-bold text-foreground">
                 Participations
               </h2>
-              <span className="text-muted-foreground text-sm">({participations.length})</span>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {participations.map((item, index) => (
