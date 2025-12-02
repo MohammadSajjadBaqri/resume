@@ -2,11 +2,11 @@ import { motion } from "framer-motion";
 import { Layout } from "@/components/layout/Layout";
 import { Trophy, Medal, Star, Award, BookOpen, Info, Users, Zap, GraduationCap } from "lucide-react";
 
-// Categorized achievements
+// Categorized achievements with consistent format
 const academicAwards = [
-  { id: 1, title: "ICSE Board Excellence Awards", description: "Nishan E Rehmat Award & Dr. APJ Abdul Kalam Achievement Award for 99% in Class 10", tier: "gold", icon: Award },
-  { id: 2, title: "Best Student of the Year", description: "Class 8, Year 2023-2024", tier: "gold", icon: Star },
-  { id: 3, title: "Best Disciplined Student", description: "Year 2023-2024 (Class 9)", tier: "gold", icon: Star },
+  { id: 1, title: "ICSE Board Excellence Awards", description: "Nishan E Rehmat Award & Dr. APJ Abdul Kalam Achievement Award for 99% (Class 10, 2025)", tier: "gold", icon: Award },
+  { id: 2, title: "Best Student of the Year", description: "Class 8, 2024", tier: "gold", icon: Star },
+  { id: 3, title: "Best Disciplined Student of the Year", description: "Class 9, 2024", tier: "gold", icon: Star },
 ];
 
 const competitiveExams = [
@@ -17,35 +17,35 @@ const competitiveExams = [
     tier: "gold", 
     icon: Trophy 
   },
-  { id: 5, title: "Silverzone English Olympiad 2023-24", description: "Class Rank 1 & 24th State Rank (Level 2); 68th State Rank (Level 1)", tier: "gold", icon: Medal },
-  { id: 6, title: "International HOTS Olympiad", description: "Stanine Score of 9 Overall (Class 10, 2024-25)", tier: "gold", icon: Zap },
-  { id: 7, title: "Silverzone Mathematics Olympiad 2023-24", description: "Class Rank 1st", tier: "silver", icon: Medal },
-  { id: 8, title: "School Mathematics Olympiad", description: "3rd Rank & Bronze Medal (Class 9) • 2nd Rank & Silver Medal (Class 7, Round 2) • 3rd Rank (Class 7)", tier: "silver", icon: Medal },
+  { id: 5, title: "Silverzone English Olympiad", description: "Class Rank 1 & 24th State Rank in Level 2; 68th State Rank in Level 1 (Class 9, 2024)", tier: "gold", icon: Medal },
+  { id: 6, title: "International HOTS Olympiad", description: "Stanine Score of 9 Overall (Class 10, 2025)", tier: "gold", icon: Zap },
+  { id: 7, title: "Silverzone Mathematics Olympiad", description: "Class Rank 1 (Class 9, 2024)", tier: "silver", icon: Medal },
+  { id: 8, title: "School Mathematics Olympiad", description: "3rd Rank & Bronze Medal (Class 9, 2024) • 2nd Rank & Silver Medal Round 2 (Class 7, 2022) • 3rd Rank (Class 7, 2022)", tier: "silver", icon: Medal },
 ];
 
 const interschoolEvents = [
-  { id: 9, title: "Interschool Word Relay Writing - Affluence 2025", description: "1st Position at St. Clares Convent (Class 11, 2025-26)", tier: "gold", icon: Trophy },
+  { id: 9, title: "Word Relay Writing Competition", event: "Affluence 2025", organizer: "St. Clares Convent", position: "1st Position", year: "Class 11, 2025", tier: "gold", icon: Trophy },
+  { id: 10, title: "Inno Mark - Business Pitching", event: "Angelorum 2025", organizer: "Loreto Convent", position: "Participant", year: "Class 11, 2025", tier: "participation", icon: Users },
+  { id: 11, title: "Token Script - Poetry & Graphic Design", event: "Constantia 2025", organizer: "La Martiniere College", position: "Participant", year: "Class 11, 2025", tier: "participation", icon: Users },
 ];
 
 const schoolEvents = [
-  { id: 10, title: "Intersection Declamation Contest", description: "1st Rank (Year 2023-2024)", tier: "silver", icon: Award },
-  { id: 11, title: "Creative Writing Competition", description: "1st Prize (Class 9, 2023-24)", tier: "silver", icon: Award },
-  { id: 12, title: "Collage Making Competition", description: "2nd Position (Class 7, 2021-22)", tier: "bronze", icon: Award },
-  { id: 13, title: "Spelling Bee Competition", description: "2nd Position (Class 2, 2016-17)", tier: "bronze", icon: Award },
+  { id: 12, title: "Intersection Declamation Contest", description: "1st Rank (Class 9, 2024)", tier: "silver", icon: Award },
+  { id: 13, title: "Creative Writing Competition", description: "1st Prize (Class 9, 2024)", tier: "silver", icon: Award },
+  { id: 14, title: "Collage Making Competition", description: "2nd Position (Class 7, 2022)", tier: "bronze", icon: Award },
+  { id: 15, title: "Spelling Bee Competition", description: "2nd Position (Class 2, 2017)", tier: "bronze", icon: Award },
 ];
 
 const religiousEducation = [
-  { id: 14, title: "Deen Aur Hum Classes", description: "Overall Rank 1 with 100% Score (Level 1) • 100% Attendance Award", tier: "gold", icon: BookOpen },
-  { id: 15, title: "Ghadeer Aur Hum Classes", description: "Overall Rank 3", tier: "silver", icon: BookOpen },
+  { id: 16, title: "Deen Aur Hum Classes", description: "Overall Rank 1 with 100% Score in Level 1 • 100% Attendance Award", tier: "gold", icon: BookOpen },
+  { id: 17, title: "Ghadeer Aur Hum Classes", description: "Overall Rank 3", tier: "silver", icon: BookOpen },
 ];
 
-const participations = [
-  { id: 16, title: "Oxford Said Burjeel Holdings Climate Change Challenge", year: "2024 & 2025" },
-  { id: 17, title: "Inno Mark - Business Pitching Competition", event: "Angelorum 2025 by Loreto Convent" },
-  { id: 18, title: "Token Script - Poetry & Graphic Design", event: "Constantia 2025, La Martiniere College (Class 11)" },
-  { id: 19, title: "IT Olympiad", year: "2022-2023" },
-  { id: 20, title: "Collage Making - Gandhi House", event: "School Competition" },
-  { id: 21, title: "Urdu Drama", event: "School Performance" },
+const otherParticipations = [
+  { id: 18, title: "Oxford Said Burjeel Holdings Climate Change Challenge", year: "2024 & 2025" },
+  { id: 19, title: "IT Olympiad", year: "2023" },
+  { id: 20, title: "Collage Making - Gandhi House Representative", year: "School Competition" },
+  { id: 21, title: "Urdu Drama", year: "School Performance" },
 ];
 
 const getTierStyles = (tier: string) => {
@@ -67,6 +67,12 @@ const getTierStyles = (tier: string) => {
         card: "from-orange-600/20 via-amber-700/10 to-orange-800/10 border-orange-500/50",
         icon: "bg-gradient-to-br from-orange-600/30 to-amber-700/20 border-orange-500/50 text-orange-300",
         glow: "shadow-[0_0_15px_hsl(25_100%_50%/0.1)]",
+      };
+    case "participation":
+      return {
+        card: "from-primary/10 via-cyan-500/5 to-primary/10 border-primary/40",
+        icon: "bg-gradient-to-br from-primary/20 to-cyan-500/10 border-primary/40 text-primary",
+        glow: "",
       };
     default:
       return {
@@ -111,7 +117,7 @@ const CategorySection = ({
     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       {items.map((item, index) => {
         const styles = getTierStyles(item.tier);
-        const Icon = item.icon;
+        const ItemIcon = item.icon;
         return (
           <motion.div
             key={item.id}
@@ -127,7 +133,7 @@ const CategorySection = ({
                 className={`p-2.5 rounded-lg border ${styles.icon} flex-shrink-0`}
                 whileHover={{ rotate: 10 }}
               >
-                <Icon className="h-5 w-5" />
+                <ItemIcon className="h-5 w-5" />
               </motion.div>
               <div className="flex-1 min-w-0">
                 <h3 className="font-display text-sm font-semibold text-foreground leading-tight mb-1">
@@ -135,6 +141,65 @@ const CategorySection = ({
                 </h3>
                 <p className="text-muted-foreground text-xs leading-relaxed">
                   {item.description}
+                </p>
+              </div>
+            </div>
+          </motion.div>
+        );
+      })}
+    </div>
+  </motion.div>
+);
+
+const InterschoolSection = ({ delay = 0 }: { delay?: number }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 30 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    transition={{ duration: 0.6, delay }}
+    viewport={{ once: true }}
+    className="mb-12"
+  >
+    <div className="flex items-center gap-3 mb-6">
+      <motion.div 
+        className="p-2.5 rounded-xl bg-gradient-to-br from-secondary/30 to-purple-500/20 text-secondary border border-current/30"
+        whileHover={{ scale: 1.1, rotate: 5 }}
+      >
+        <Users className="h-5 w-5" />
+      </motion.div>
+      <h2 className="font-display text-xl font-bold text-foreground">
+        Inter-School Competitions
+      </h2>
+    </div>
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+      {interschoolEvents.map((item, index) => {
+        const styles = getTierStyles(item.tier);
+        const ItemIcon = item.icon;
+        return (
+          <motion.div
+            key={item.id}
+            initial={{ opacity: 0, x: -20 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.4, delay: index * 0.05 }}
+            viewport={{ once: true }}
+            whileHover={{ scale: 1.02, y: -3 }}
+            className={`glass-card p-5 bg-gradient-to-br ${styles.card} ${styles.glow} hover:shadow-[0_0_40px_hsl(180_100%_50%/0.2)] transition-all duration-300`}
+          >
+            <div className="flex items-start gap-4">
+              <motion.div 
+                className={`p-2.5 rounded-lg border ${styles.icon} flex-shrink-0`}
+                whileHover={{ rotate: 10 }}
+              >
+                <ItemIcon className="h-5 w-5" />
+              </motion.div>
+              <div className="flex-1 min-w-0">
+                <h3 className="font-display text-sm font-semibold text-foreground leading-tight mb-1">
+                  {item.title}
+                </h3>
+                <p className="text-muted-foreground text-xs leading-relaxed">
+                  {item.event} by {item.organizer}
+                </p>
+                <p className="text-primary text-xs mt-1 font-medium">
+                  {item.position} • {item.year}
                 </p>
               </div>
             </div>
@@ -196,13 +261,7 @@ const Achievements = () => {
           />
 
           {/* Inter-School Events */}
-          <CategorySection 
-            title="Inter-School Competitions" 
-            icon={Users} 
-            items={interschoolEvents}
-            iconColor="from-secondary/30 to-purple-500/20 text-secondary"
-            delay={0.3}
-          />
+          <InterschoolSection delay={0.3} />
 
           {/* School Events */}
           <CategorySection 
@@ -238,11 +297,11 @@ const Achievements = () => {
                 <Star className="h-5 w-5" />
               </motion.div>
               <h2 className="font-display text-xl font-bold text-foreground">
-                Participations
+                Other Participations
               </h2>
             </div>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-              {participations.map((item, index) => (
+              {otherParticipations.map((item, index) => (
                 <motion.div
                   key={item.id}
                   initial={{ opacity: 0, y: 20 }}
@@ -256,7 +315,7 @@ const Achievements = () => {
                     {item.title}
                   </h3>
                   <p className="text-muted-foreground text-xs">
-                    {item.year || item.event}
+                    {item.year}
                   </p>
                 </motion.div>
               ))}

@@ -132,9 +132,9 @@ const Contact = () => {
               
               <div className="glass-card p-6 hover-glow overflow-hidden">
                 <iframe
-                  src="https://docs.google.com/forms/d/e/1FAIpQLSdDHpYGQS7v_2_HCLqfsPSgq5vqW_CvPLqnNgPnD3_dJW8F6A/viewform?embedded=true"
+                  src="https://docs.google.com/forms/d/e/1FAIpQLSefplIB41uJ7iyIXy8oy5jL0yo0Birn9Juq6HuJ5s31c2znzw/viewform?embedded=true"
                   width="100%"
-                  height="600"
+                  height="700"
                   frameBorder="0"
                   marginHeight={0}
                   marginWidth={0}

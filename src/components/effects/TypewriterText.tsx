@@ -55,7 +55,7 @@ export const TypewriterText = ({
   }, [displayText, isDeleting, currentTextIndex, texts, typingSpeed, deletingSpeed, pauseDuration]);
 
   return (
-    <span className={className}>
+    <span className={`font-display ${className}`}>
       <AnimatePresence mode="wait">
         <motion.span
           key={displayText}
