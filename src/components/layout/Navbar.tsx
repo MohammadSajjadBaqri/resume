@@ -34,9 +34,15 @@ export const Navbar = () => {
       transition={{ duration: 0.5, ease: "easeOut" }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
         isScrolled
-          ? "bg-background/70 backdrop-blur-xl border-b border-primary/20 shadow-[0_0_30px_hsl(180_100%_50%/0.1)]"
+          ? "glass-navbar border-b border-primary/30"
           : "bg-transparent border-b border-transparent"
       }`}
+      style={isScrolled ? {
+        background: "linear-gradient(135deg, hsl(222 47% 8% / 0.85), hsl(222 47% 6% / 0.9))",
+        backdropFilter: "blur(20px) saturate(180%)",
+        WebkitBackdropFilter: "blur(20px) saturate(180%)",
+        boxShadow: "0 8px 32px hsl(180 100% 50% / 0.1), inset 0 1px 0 hsl(180 100% 50% / 0.1)",
+      } : {}}
     >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
