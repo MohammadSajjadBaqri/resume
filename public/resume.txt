@@ -1,0 +1,206 @@
+================================================================================
+                        MOHAMMAD SAJJAD BAQRI
+                           RESUME / CV
+================================================================================
+
+CONTACT INFORMATION
+-------------------
+Email: sajjadbaqri@gmail.com
+GitHub: https://github.com/mohammadsajjadbaqri
+Location: Lucknow, Uttar Pradesh, India
+
+================================================================================
+
+PROFILE SUMMARY
+---------------
+A passionate and driven student with exceptional academic achievements, 
+including ICSE Class 10 (99%) and All India Rank 1 in multiple subjects. 
+Proficient in web development, graphic design, and Java programming. 
+Active participant in various inter-school competitions and leadership roles.
+
+================================================================================
+
+EDUCATION
+---------
+
+ISC Class 12 (2025-2026)
+Unity College, Lucknow
+Stream: Commerce with Computer Applications
+Status: Currently Pursuing
+
+ICSE Class 10 (2024-2025)
+Unity College, Lucknow
+Percentage: 99%
+- All India Rank 1 in English Language
+- All India Rank 1 in English Literature
+- All India Rank 1 in History & Civics
+- All India Rank 1 in Geography
+
+ICSE Class 9 (2023-2024)
+Unity College, Lucknow
+Percentage: 98%
+
+Class 8 (2022-2023)
+Unity College, Lucknow
+Percentage: 97%
+
+Class 7 (2021-2022)
+Unity College, Lucknow
+Percentage: 96%
+
+Class 6 (2020-2021)
+Unity College, Lucknow
+Percentage: 95%
+
+Class 5 (2019-2020)
+Unity College, Lucknow
+Percentage: 94%
+
+Class 4 (2018-2019)
+Tawheed Public School, Lucknow
+Percentage: 93%
+
+Class 3 (2017-2018)
+Tawheed Public School, Lucknow
+Percentage: 92%
+
+Class 2 (2016-2017)
+Tawheed Public School, Lucknow
+Percentage: 91%
+
+Class 1 (2015-2016)
+Tawheed Public School, Lucknow
+Percentage: 90%
+
+================================================================================
+
+TECHNICAL SKILLS
+----------------
+
+Web Development:
+- HTML5 & CSS3
+- JavaScript
+- React.js
+- WordPress
+
+Programming Languages:
+- Java
+- Python (Basic)
+
+Design & Tools:
+- Adobe Photoshop
+- Canva
+- Graphic Design
+- UI/UX Concepts
+
+Other Skills:
+- AI Tools & Prompt Engineering
+- Git & GitHub
+- Microsoft Office Suite
+
+================================================================================
+
+PROFESSIONAL WORK EXPERIENCE
+----------------------------
+
+1. Quran TV (qurantv.in)
+   Role: Web Developer & Designer
+   Description: Religious media platform for Quranic content
+
+2. Isawal (isawal.in)
+   Role: Web Developer
+   Description: Islamic Q&A website
+
+3. Imam Ali Website (imamali.in)
+   Role: Web Developer
+   Description: Website about Imam Ali's life and teachings
+
+4. Imam Husain Website (imamhusain.in)
+   Role: Web Developer
+   Description: Website about Imam Husain's life and teachings
+
+5. Graphic Design Work
+   Role: Graphic Designer
+   Description: Created numerous graphics, posters, and thumbnails
+   for various clients and organizations
+
+================================================================================
+
+PERSONAL PROJECTS
+-----------------
+
+HTML/CSS Projects:
+- Responsive Business Website
+- Interactive Portfolio Template
+- E-commerce Landing Page Mockup
+
+Java Projects:
+- Feet to Centimeter Converter Pro
+- Simple Calculator
+- Word Counter Pro
+- Pound to Kilogram Converter
+
+================================================================================
+
+ACHIEVEMENTS & AWARDS
+---------------------
+
+Academic Excellence:
+- Best Student of the Year (Class 10, 2024-25)
+- Most Disciplined Boy of the Year (Class 9, 2023-24)
+
+National Achievements:
+- Champs Talent Search: Overall 1st Rank, Lucknow (Class 8)
+- Champs Talent Search: Top 3 in Lucknow (Class 6)
+- Champs Talent Search: Top 3 in Lucknow (Class 7)
+
+Inter-School Competitions:
+- Various debate competitions (Multiple wins)
+- Essay writing competitions
+- Quiz competitions
+- Public speaking events
+
+================================================================================
+
+LEADERSHIP & EXTRACURRICULAR
+----------------------------
+
+- President, English Literary Club (2024-2025)
+- Active participant in school cultural events
+- Regular contributor to school magazine
+- Volunteer in community service activities
+
+================================================================================
+
+LANGUAGES
+---------
+
+- English (Read/Write/Speak) - Fluent
+- Hindi (Read/Speak) - Native
+- Urdu (Read/Write/Speak) - Fluent
+- Persian/Farsi (Read/Write/Speak) - Proficient
+- Arabic (Read) - Basic
+
+================================================================================
+
+INTERESTS & HOBBIES
+-------------------
+
+- Technology & AI Exploration
+- Web Development
+- Graphic Design
+- Reading & Writing
+- Public Speaking
+
+================================================================================
+
+REFERENCES
+----------
+Available upon request
+
+================================================================================
+
+Last Updated: December 2024
+
+Note: This is a temporary text version. Please replace with actual PDF resume.
+================================================================================
