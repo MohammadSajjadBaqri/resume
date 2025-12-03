@@ -35,34 +35,101 @@ export const HeroSection = () => {
 
       {/* Floating particles effect */}
       <div className="absolute inset-0 overflow-hidden">
-        {[...Array(20)].map((_, i) => (
+        {[...Array(30)].map((_, i) => (
           <motion.div
             key={i}
             className="absolute rounded-full"
             style={{
-              width: Math.random() * 4 + 2,
-              height: Math.random() * 4 + 2,
+              width: Math.random() * 6 + 2,
+              height: Math.random() * 6 + 2,
               background: i % 2 === 0 ? "hsl(180, 100%, 50%)" : "hsl(280, 100%, 60%)",
               left: `${Math.random() * 100}%`,
               top: `${Math.random() * 100}%`,
             }}
             animate={{
-              y: [0, -30, 0],
-              opacity: [0.2, 0.8, 0.2],
-              scale: [1, 1.5, 1],
+              y: [0, -40, 0],
+              opacity: [0.2, 0.9, 0.2],
+              scale: [1, 1.8, 1],
             }}
             transition={{
-              duration: 3 + Math.random() * 4,
+              duration: 3 + Math.random() * 5,
               repeat: Infinity,
-              delay: Math.random() * 2,
+              delay: Math.random() * 3,
               ease: "easeInOut",
             }}
           />
         ))}
       </div>
 
+      {/* Right side decorative elements */}
+      <div className="absolute right-0 top-0 bottom-0 w-1/3 hidden lg:block overflow-hidden">
+        {/* Hexagonal grid pattern */}
+        <svg className="absolute inset-0 w-full h-full opacity-10" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <defs>
+            <pattern id="hex" width="20" height="23" patternUnits="userSpaceOnUse" patternTransform="scale(0.5)">
+              <polygon points="10,1 19,6 19,17 10,22 1,17 1,6" fill="none" stroke="hsl(180, 100%, 50%)" strokeWidth="0.5"/>
+            </pattern>
+          </defs>
+          <rect width="100%" height="100%" fill="url(#hex)" />
+        </svg>
+        
+        {/* Floating geometric shapes */}
+        <motion.div
+          className="absolute top-1/4 right-10 w-32 h-32 border border-primary/30 rounded-2xl"
+          animate={{ 
+            rotate: [0, 90, 180, 270, 360],
+            scale: [1, 1.1, 1, 0.9, 1],
+          }}
+          transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+          style={{ boxShadow: "0 0 30px hsl(180 100% 50% / 0.2)" }}
+        />
+        <motion.div
+          className="absolute top-1/2 right-32 w-20 h-20 border border-secondary/30 rounded-full"
+          animate={{ 
+            y: [0, -50, 0],
+            x: [0, 20, 0],
+          }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          style={{ boxShadow: "0 0 25px hsl(280 100% 60% / 0.2)" }}
+        />
+        <motion.div
+          className="absolute bottom-1/4 right-16 w-24 h-24"
+          animate={{ rotate: 360 }}
+          transition={{ duration: 15, repeat: Infinity, ease: "linear" }}
+        >
+          <div className="w-full h-full border border-primary/20 transform rotate-45" 
+            style={{ boxShadow: "0 0 20px hsl(180 100% 50% / 0.15)" }} />
+        </motion.div>
+        
+        {/* Glowing orbs */}
+        <motion.div
+          className="absolute top-1/3 right-1/4 w-40 h-40 rounded-full"
+          style={{ background: "radial-gradient(circle, hsl(180 100% 50% / 0.15) 0%, transparent 70%)" }}
+          animate={{ scale: [1, 1.3, 1], opacity: [0.5, 0.8, 0.5] }}
+          transition={{ duration: 4, repeat: Infinity }}
+        />
+        <motion.div
+          className="absolute bottom-1/3 right-10 w-32 h-32 rounded-full"
+          style={{ background: "radial-gradient(circle, hsl(280 100% 60% / 0.15) 0%, transparent 70%)" }}
+          animate={{ scale: [1, 1.2, 1], opacity: [0.4, 0.7, 0.4] }}
+          transition={{ duration: 5, repeat: Infinity, delay: 1 }}
+        />
+
+        {/* Animated lines */}
+        <motion.div
+          className="absolute top-1/2 right-0 w-48 h-px bg-gradient-to-l from-primary/50 to-transparent"
+          animate={{ scaleX: [0, 1, 0], x: [0, -50, 0] }}
+          transition={{ duration: 3, repeat: Infinity }}
+        />
+        <motion.div
+          className="absolute top-2/3 right-0 w-32 h-px bg-gradient-to-l from-secondary/50 to-transparent"
+          animate={{ scaleX: [0, 1, 0], x: [0, -30, 0] }}
+          transition={{ duration: 4, repeat: Infinity, delay: 1.5 }}
+        />
+      </div>
+
       <div className="container mx-auto px-4 py-20 relative z-10">
-        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+        <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
           {/* Profile Image with 3D effects */}
           <motion.div
             initial={{ opacity: 0, scale: 0.8, rotateY: -30 }}
@@ -238,7 +305,7 @@ export const HeroSection = () => {
                 </a>
               </Button>
               <Button variant="outline" size="lg" asChild className="group border-primary/50 hover:bg-primary/10">
-                <a href="/resume.txt" download="Mohammad_Sajjad_Baqri_Resume.txt">
+                <a href="/resume.pdf" download="Mohammad_Sajjad_Baqri_Resume.pdf">
                   <Download className="mr-2 h-5 w-5 group-hover:translate-y-0.5 transition-transform" />
                   Resume
                 </a>
@@ -247,23 +314,24 @@ export const HeroSection = () => {
           </div>
         </div>
 
-        {/* Scroll indicator - positioned lower */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
-        >
-          <motion.div
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-            className="flex flex-col items-center text-muted-foreground"
-          >
-            <span className="text-xs font-display tracking-wider mb-2">SCROLL</span>
-            <ChevronDown className="h-5 w-5" />
-          </motion.div>
-        </motion.div>
       </div>
+
+      {/* Scroll indicator - positioned much lower */}
+      <motion.div
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.5 }}
+        className="absolute bottom-4 left-1/2 -translate-x-1/2 z-20"
+      >
+        <motion.div
+          animate={{ y: [0, 10, 0] }}
+          transition={{ duration: 1.5, repeat: Infinity }}
+          className="flex flex-col items-center text-muted-foreground"
+        >
+          <span className="text-xs font-display tracking-wider mb-2">SCROLL</span>
+          <ChevronDown className="h-5 w-5" />
+        </motion.div>
+      </motion.div>
     </section>
   );
 };

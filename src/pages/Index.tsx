@@ -5,6 +5,7 @@ import { SkillsSection } from "@/components/home/SkillsSection";
 import { AcademicsPreview } from "@/components/home/AcademicsPreview";
 import { AchievementsPreview } from "@/components/home/AchievementsPreview";
 import { ProjectsPreview } from "@/components/home/ProjectsPreview";
+import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 
 const Index = () => {
   return (
@@ -15,6 +16,7 @@ const Index = () => {
       <AcademicsPreview />
       <AchievementsPreview />
       <ProjectsPreview />
+      <TestimonialsSection />
     </Layout>
   );
 };

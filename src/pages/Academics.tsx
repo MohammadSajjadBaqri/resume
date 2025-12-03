@@ -5,8 +5,8 @@ import { Layout } from "@/components/layout/Layout";
 import { GraduationCap, ExternalLink } from "lucide-react";
 
 const academicHistory = [
-  { year: "2025-26", grade: "ISC Class 12", school: "Unity College", score: "TBD", status: "ongoing" },
-  { year: "2024-25", grade: "ICSE Class 11", school: "Unity College", score: "TBD", status: "ongoing" },
+  { year: "2026-27", grade: "ISC Class 12", school: "Unity College", score: "TBD", status: "ongoing" },
+  { year: "2025-26", grade: "ISC Class 11", school: "Unity College", score: "TBD", status: "ongoing" },
   { year: "2024-25", grade: "ICSE Class 10", school: "Unity College", score: "99%", status: "record", highlight: "School Record Breaker" },
   { year: "2023-24", grade: "ICSE Class 9", school: "Unity College", score: "95.71%", status: "complete" },
   { year: "2022-23", grade: "ICSE Class 8", school: "Unity College", score: "94.85%", status: "complete" },
