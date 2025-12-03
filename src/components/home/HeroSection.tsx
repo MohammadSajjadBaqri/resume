@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Github, Mail, ChevronDown } from "lucide-react";
+import { Github, Mail, ChevronDown, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TypewriterText } from "@/components/effects/TypewriterText";
 import profileImage from "@/assets/profile.png";
@@ -237,16 +237,22 @@ export const HeroSection = () => {
                   Contact Me
                 </a>
               </Button>
+              <Button variant="outline" size="lg" asChild className="group border-primary/50 hover:bg-primary/10">
+                <a href="/resume.txt" download="Mohammad_Sajjad_Baqri_Resume.txt">
+                  <Download className="mr-2 h-5 w-5 group-hover:translate-y-0.5 transition-transform" />
+                  Resume
+                </a>
+              </Button>
             </motion.div>
           </div>
         </div>
 
-        {/* Scroll indicator */}
+        {/* Scroll indicator - positioned lower */}
         <motion.div
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.5 }}
-          className="absolute bottom-16 left-1/2 -translate-x-1/2"
+          className="absolute bottom-8 left-1/2 -translate-x-1/2"
         >
           <motion.div
             animate={{ y: [0, 10, 0] }}
