@@ -8,7 +8,7 @@ import Index from "./pages/Index";
 import Academics from "./pages/Academics";
 import Projects from "./pages/Projects";
 import Achievements from "./pages/Achievements";
-import Blogs from "./pages/Blogs";
+
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 

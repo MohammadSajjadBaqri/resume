@@ -21,14 +21,14 @@ const topAchievements = [
   {
     icon: Star,
     title: "Best Student of the Year",
-    description: "Class 8, 2024",
+    description: "Class 8, 2024 & Class 11, 2026",
     tier: "gold",
   },
   {
     icon: Star,
-    title: "Best Disciplined Student of the Year",
-    description: "Class 9, 2024",
-    tier: "silver",
+    title: "Best Monitor of the Year",
+    description: "Class 11, 2026",
+    tier: "gold",
   },
 ];
 

@@ -9,7 +9,6 @@ const navLinks = [
   { href: "/academics", label: "Academics" },
   { href: "/projects", label: "Projects" },
   { href: "/achievements", label: "Achievements" },
-  { href: "/blogs", label: "Blogs" },
   { href: "/contact", label: "Contact" },
 ];
 
