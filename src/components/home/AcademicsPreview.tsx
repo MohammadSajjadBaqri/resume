@@ -16,11 +16,11 @@ const highlights = [
   },
   {
     year: "2025-26",
-    grade: "Class 12",
+    grade: "Class 11",
     board: "ISC",
-    score: "TBD",
-    highlight: "Currently Pursuing",
-    achievements: ["Expected Excellence"],
+    score: "92.50%",
+    highlight: "Best Student of the Year",
+    achievements: ["Best Student Award", "Best Monitor Award"],
   },
 ];
 

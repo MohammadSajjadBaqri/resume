@@ -5,8 +5,9 @@ import { Trophy, Medal, Star, Award, BookOpen, Info, Users, Zap, GraduationCap }
 // Categorized achievements with consistent format
 const academicAwards = [
   { id: 1, title: "ICSE Board Excellence Awards", description: "Nishan E Rehmat Award & Dr. APJ Abdul Kalam Achievement Award for 99% (Class 10, 2025)", tier: "gold", icon: Award },
-  { id: 2, title: "Best Student of the Year", description: "Class 8, 2024", tier: "gold", icon: Star },
+  { id: 2, title: "Best Student of the Year", description: "Class 8, 2024 & Class 11, 2026", tier: "gold", icon: Star },
   { id: 3, title: "Best Disciplined Student of the Year", description: "Class 9, 2024", tier: "gold", icon: Star },
+  { id: 22, title: "Best Monitor of the Year", description: "Class 11, 2026", tier: "gold", icon: Star },
 ];
 
 const competitiveExams = [

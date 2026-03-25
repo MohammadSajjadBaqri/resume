@@ -8,7 +8,7 @@ import Index from "./pages/Index";
 import Academics from "./pages/Academics";
 import Projects from "./pages/Projects";
 import Achievements from "./pages/Achievements";
-import Blogs from "./pages/Blogs";
+
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 
@@ -53,7 +53,7 @@ const AnimatedRoutes = () => {
           <Route path="/academics" element={<Academics />} />
           <Route path="/projects" element={<Projects />} />
           <Route path="/achievements" element={<Achievements />} />
-          <Route path="/blogs" element={<Blogs />} />
+          
           <Route path="/contact" element={<Contact />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
