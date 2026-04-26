@@ -3,6 +3,7 @@ import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { ParticleBackground } from "@/components/effects/ParticleBackground";
 import { IntroLoader } from "@/components/effects/IntroLoader";
+import { ChatBot } from "@/components/chat/ChatBot";
 
 interface LayoutProps {
   children: ReactNode;
@@ -41,6 +42,7 @@ export const Layout = ({ children }: LayoutProps) => {
       <Navbar />
       <main className="flex-1 pt-16">{children}</main>
       <Footer />
+      <ChatBot />
     </div>
   );
 };
