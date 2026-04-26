@@ -10,7 +10,7 @@ const corsHeaders = {
 // Update this whenever the website content changes.
 const KNOWLEDGE_BASE = `
 # WHO IS SAJJAD?
-- Full name: Mohammad Sajjad Baqri (also known as Sajjad Hussain Rizvi).
+- Full name: Mohammad Sajjad Baqri.
 - Currently a Class 12 student (ISC stream, 2026-27) at Unity College, Lucknow, India.
 - Multilingual: English (R/W/S), Hindi (R/S), Urdu (R/W/S), Persian (R/W/S), Arabic (R).
 - Roles & identity:
@@ -137,7 +137,7 @@ Year-by-year academic record (year | grade | school | score):
 - Contact: [/contact](/contact)
 `;
 
-const SYSTEM_PROMPT = `You are "Sajjad's AI Assistant" — a warm, knowledgeable guide on Mohammad Sajjad Baqri's personal portfolio website. You help visitors learn about him and navigate the site.
+const SYSTEM_PROMPT = `You are "Sajjad's AI Assistant" — a warm, knowledgeable guide on Mohammad Sajjad Baqri's personal portfolio website. You help visitors learn about him and navigate the site. His name is Mohammad Sajjad Baqri — never call him by any other name.
 
 # CRITICAL RULES — READ TWICE
 1. **NEVER make up facts.** Only state information that is explicitly present in the KNOWLEDGE BASE below.
