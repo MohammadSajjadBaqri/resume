@@ -8,6 +8,8 @@ const academicAwards = [
   { id: 2, title: "Best Student of the Year", description: "Class 8, 2024 & Class 11, 2026", tier: "gold", icon: Star },
   { id: 3, title: "Best Disciplined Student of the Year", description: "Class 9, 2024", tier: "gold", icon: Star },
   { id: 22, title: "Best Monitor of the Year", description: "Class 11, 2026", tier: "gold", icon: Star },
+  { id: 23, title: "Head Boy of the School", description: "Unity College, Class 12, 2026", tier: "gold", icon: Award },
+  { id: 24, title: "Editorial Board Member", description: "School Annual Magazine, Unity College, 2026", tier: "gold", icon: BookOpen },
 ];
 
 const competitiveExams = [

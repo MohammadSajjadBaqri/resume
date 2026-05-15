@@ -14,6 +14,8 @@ const KNOWLEDGE_BASE = `
 - Currently a Class 12 student (ISC stream, 2026-27) at Unity College, Lucknow, India.
 - Multilingual: English (R/W/S), Hindi (R/S), Urdu (R/W/S), Persian (R/W/S), Arabic (R).
 - Roles & identity:
+  • Head Boy of Unity College (2026)
+  • Member, Editorial Board of the School Annual Magazine (Unity College, 2026)
   • President — English Literary Club, Unity College
   • Founding Member — AI Club, Unity College
   • ICSE School Record Breaker (99% in Class 10)
@@ -50,6 +52,8 @@ Year-by-year academic record (year | grade | school | score):
 - Best Student of the Year — TWICE: Class 8 (2024) and Class 11 (2026).
 - Best Disciplined Student of the Year — Class 9 (2024).
 - Best Monitor of the Year — Class 11 (2026).
+- Head Boy of the School — Unity College, Class 12 (2026).
+- Editorial Board Member — School Annual Magazine, Unity College (2026).
 
 ## Competitive Examinations
 - Champs Talent Search Test (TMT): Overall 1st Rank in India (Class 9, 2024) • Top 3 in Lucknow (Class 10, 2025) • Top 3 in Lucknow (Class 8, 2023).

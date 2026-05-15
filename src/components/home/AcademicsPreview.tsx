@@ -15,12 +15,12 @@ const highlights = [
     achievements: ["AIR 1 in History, Civics & Geography", "AIR 1 in Urdu", "AIR 1 in Chemistry", "AIR 1 in Biology"],
   },
   {
-    year: "2025-26",
-    grade: "Class 11",
+    year: "2026-27",
+    grade: "Class 12",
     board: "ISC",
-    score: "92.50%",
-    highlight: "Best Student of the Year",
-    achievements: ["Best Student Award", "Best Monitor Award"],
+    score: "TBD",
+    highlight: "Ongoing",
+    achievements: [],
   },
 ];
 
