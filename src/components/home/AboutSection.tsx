@@ -5,6 +5,16 @@ import { Award, BookOpen, Code, Palette, Brain, Users } from "lucide-react";
 
 const highlights = [
   {
+    icon: Award,
+    title: "Head Boy",
+    description: "Unity College, 2026",
+  },
+  {
+    icon: BookOpen,
+    title: "Editorial Board",
+    description: "School Annual Magazine",
+  },
+  {
     icon: Users,
     title: "President",
     description: "English Literary Club, Unity College",
