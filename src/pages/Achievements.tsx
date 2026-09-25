@@ -39,6 +39,7 @@ const schoolEvents = [
   { id: 13, title: "Creative Writing Competition", description: "1st Prize (Class 9, 2024)", tier: "silver", icon: Award },
   { id: 14, title: "Collage Making Competition", description: "2nd Position (Class 7, 2022)", tier: "bronze", icon: Award },
   { id: 15, title: "Spelling Bee Competition", description: "2nd Position (Class 2, 2017)", tier: "bronze", icon: Award },
+  { id: 27, title: "Inter-House Mathematics Quiz", description: "2nd Rank (Class 12, 2027)", tier: "silver", icon: Medal },
 ];
 
 const religiousEducation = [
