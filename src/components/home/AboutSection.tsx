@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
 import { useRef } from "react";
-import { Award, BookOpen, Code, Palette, Brain, Users } from "lucide-react";
+import { Award, BookOpen, Code, Palette, Users } from "lucide-react";
 
 const highlights = [
   {
@@ -18,11 +18,6 @@ const highlights = [
     icon: Users,
     title: "President",
     description: "English Literary Club, Unity College",
-  },
-  {
-    icon: Brain,
-    title: "Founding Member",
-    description: "AI Club, Unity College",
   },
   {
     icon: Award,

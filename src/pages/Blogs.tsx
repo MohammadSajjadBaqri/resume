@@ -18,7 +18,7 @@ Moving to India for Class 5, I joined Unity College, Lucknow, where I discovered
 
 My academic journey has been marked by consistent excellence, culminating in a school record-breaking 99% in my ICSE Class 10 boards. But numbers don't tell the whole story - it's the late nights debugging code, the early mornings reading about AI, and the countless hours learning new skills that truly define who I am.
 
-Today, as the President of the English Literary Club and a founding member of the AI Club at Unity College, I continue to push boundaries and inspire others to do the same.
+Today, as Head Boy of Unity College and a member of the School Annual Magazine Editorial Board, I continue to push boundaries and inspire others to do the same.
 
 The journey from Iran to India wasn't just geographical - it was a journey of discovering my passions, honing my skills, and building a foundation for a future in technology. Every challenge faced, every skill learned, and every achievement earned has been a stepping stone towards becoming the person I am today.
 
