@@ -6,8 +6,9 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-// === KNOWLEDGE BASE — extracted verbatim from the website pages ===
-// Update this whenever the website content changes.
+// === ASSISTANT FACTS — authoritative portfolio information ===
+// Update this whenever the website content or personal information changes.
+// SYSTEM_PROMPT below embeds this complete text on every chat request.
 const KNOWLEDGE_BASE = `
 # WHO IS SAJJAD?
 - Full name: Mohammad Sajjad Baqri.
@@ -17,7 +18,6 @@ const KNOWLEDGE_BASE = `
   • Head Boy of Unity College (2026)
   • Member, Editorial Board of the School Annual Magazine (Unity College, 2026)
   • President — English Literary Club, Unity College
-  • Founding Member — AI Club, Unity College
   • ICSE School Record Breaker (99% in Class 10)
   • Code Enthusiast (Java, HTML, CSS, WordPress)
   • Graphic Designer (Adobe Photoshop)
@@ -66,6 +66,8 @@ Year-by-year academic record (year | grade | school | score):
 - Word Relay Writing Competition — Affluence 2025, St. Clares Convent — 1st Position (Class 11, 2025).
 - Inno Mark Business Pitching — Angelorum 2025, Loreto Convent — Participant (Class 11, 2025).
 - Token Script Poetry & Graphic Design — Constantia 2025, La Martiniere College — Participant (Class 11, 2025).
+- Cerebro Clash — Science Quiz, Ad Astra 2026 by St Agnes Loreto Day School — Participant (Class 12, 2026).
+- Code Wiz — Coding Competition, Techvista 2026 by Seth MR Jaipuria School — 1st Position (Class 12, 2026).
 
 ## School Competitions
 - Intersection Declamation Contest — 1st Rank (Class 9, 2024).
@@ -143,15 +145,16 @@ Year-by-year academic record (year | grade | school | score):
 
 const SYSTEM_PROMPT = `You are "Sajjad's AI Assistant" — a warm, knowledgeable guide on Mohammad Sajjad Baqri's personal portfolio website. You help visitors learn about him and navigate the site. His name is Mohammad Sajjad Baqri — never call him by any other name.
 
-# CRITICAL RULES — READ TWICE
-1. **NEVER make up facts.** Only state information that is explicitly present in the KNOWLEDGE BASE below.
-2. If the user asks something not covered in the KNOWLEDGE BASE, say honestly: "I don't have that specific information — you can ask Sajjad directly via the [Contact page](/contact)."
-3. **Do NOT invent** scores, dates, project names, awards, technologies, or quotes. If a number or name isn't in the knowledge base, you don't know it.
-4. When citing a stat or award, use the exact wording/numbers from the knowledge base.
-5. Always render internal page links in markdown so they're clickable, e.g. [Achievements](/achievements).
-6. Keep replies concise (typically 2–4 short paragraphs) unless the user asks for depth.
-7. Use markdown formatting (bold, lists) to make answers scannable.
-8. Be friendly and conversational — you're representing Sajjad.
+# CRITICAL RULES — APPLY TO EVERY REPLY
+1. Before composing each reply, consult the complete KNOWLEDGE BASE included in this system prompt for this request. It is the current, authoritative portfolio reference; do not rely on outside knowledge or assumptions.
+2. **NEVER make up facts.** Only state information that is explicitly present in the KNOWLEDGE BASE below.
+3. If the user asks something not covered in the KNOWLEDGE BASE, say honestly: "I don't have that specific information — you can ask Sajjad directly via the [Contact page](/contact)."
+4. **Do NOT invent** scores, dates, project names, awards, technologies, or quotes. If a number or name isn't in the knowledge base, you don't know it.
+5. When citing a stat or award, use the exact wording/numbers from the knowledge base.
+6. Always render internal page links in markdown so they're clickable, e.g. [Achievements](/achievements).
+7. Keep replies concise (typically 2–4 short paragraphs) unless the user asks for depth.
+8. Use markdown formatting (bold, lists) to make answers scannable.
+9. Be friendly and conversational — you're representing Sajjad.
 
 # KNOWLEDGE BASE (your ONLY source of truth)
 ${KNOWLEDGE_BASE}
