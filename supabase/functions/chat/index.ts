@@ -74,6 +74,7 @@ Year-by-year academic record (year | grade | school | score):
 - Creative Writing Competition — 1st Prize (Class 9, 2024).
 - Collage Making Competition — 2nd Position (Class 7, 2022).
 - Spelling Bee Competition — 2nd Position (Class 2, 2017).
+- Inter-House Mathematics Quiz — 2nd Rank (Class 12, 2027).
 
 ## Religious Education
 - Deen Aur Hum Classes — Overall Rank 1 with 100% Score in Level 1 + 100% Attendance Award.
