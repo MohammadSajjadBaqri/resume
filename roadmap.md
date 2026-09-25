@@ -1,3 +1,3 @@
-- [ ] Remove the outdated AI Club founding-member role throughout the site and assistant facts.
-- [ ] Add both 2026 inter-school competition results to the achievements page and assistant facts.
+- [x] Remove the outdated AI Club founding-member role throughout the site and assistant facts.
+- [x] Add both 2026 inter-school competition results to the achievements page and assistant facts.
 - [ ] Verify the assistant receives the updated facts on every reply and check the preview build.
