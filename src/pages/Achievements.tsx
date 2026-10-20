@@ -4,42 +4,44 @@ import { Trophy, Medal, Star, Award, BookOpen, Info, Users, Zap, GraduationCap }
 
 // Categorized achievements with consistent format
 const academicAwards = [
-  { id: 1, title: "ICSE Board Excellence Awards", description: "Nishan E Rehmat Award & Dr. APJ Abdul Kalam Achievement Award for 99% (Class 10, 2025)", tier: "gold", icon: Award },
+  { id: 1, title: "ICSE (99%) All-Time School Record Breaker", description: "Nishan E Rehmat Award & Dr. APJ Abdul Kalam Achievement Award for 99% (Class 10, 2025)", tier: "gold", icon: Award },
   { id: 2, title: "Best Student of the Year", description: "Class 8, 2024 & Class 11, 2026", tier: "gold", icon: Star },
+  { id: 23, title: "Head Boy of the School", description: "Unity College, Class 12, 2026–27", tier: "gold", icon: Award },
   { id: 3, title: "Best Disciplined Student of the Year", description: "Class 9, 2024", tier: "gold", icon: Star },
   { id: 22, title: "Best Monitor of the Year", description: "Class 11, 2026", tier: "gold", icon: Star },
-  { id: 23, title: "Head Boy of the School", description: "Unity College, Class 12, 2026", tier: "gold", icon: Award },
+  { id: 28, title: "Class Monitor & Representative", description: "Unity College, Classes 8–12", tier: "silver", icon: Users },
   { id: 24, title: "Editorial Board Member", description: "School Annual Magazine, Unity College, 2026", tier: "gold", icon: BookOpen },
 ];
 
 const competitiveExams = [
-  { 
+  {
     id: 4, 
     title: "Champs Talent Search Test (TMT)", 
     description: "Overall 1st Rank in India (Class 9, 2024) • Top 3 in Lucknow (Class 10, 2025) • Top 3 in Lucknow (Class 8, 2023)", 
     tier: "gold", 
     icon: Trophy 
   },
-  { id: 5, title: "Silverzone English Olympiad", description: "Class Rank 1 & 24th State Rank in Level 2; 68th State Rank in Level 1 (Class 9, 2024)", tier: "gold", icon: Medal },
   { id: 6, title: "International HOTS Olympiad", description: "Stanine Score of 9 Overall (Class 10, 2025)", tier: "gold", icon: Zap },
+  { id: 5, title: "Silverzone English Olympiad", description: "Class Rank 1 & 24th State Rank in Level 2; 68th State Rank in Level 1 (Class 9, 2024)", tier: "gold", icon: Medal },
   { id: 7, title: "Silverzone Mathematics Olympiad", description: "Class Rank 1 (Class 9, 2024)", tier: "silver", icon: Medal },
   { id: 8, title: "School Mathematics Olympiad", description: "3rd Rank & Bronze Medal (Class 9, 2024) • 2nd Rank & Silver Medal Round 2 (Class 7, 2022) • 3rd Rank (Class 7, 2022)", tier: "silver", icon: Medal },
 ];
 
 const interschoolEvents = [
+  { id: 29, title: "Prometheus Forge - Coding Competition", event: "Aetherion 2026", organizer: "Modern Academy", position: "1st Position", year: "Class 12, 2026", tier: "gold", icon: Trophy },
+  { id: 26, title: "Code Wiz - Coding Competition", event: "Techvista 2026", organizer: "Seth MR Jaipuria School", position: "1st Position", year: "Class 12, 2026", tier: "gold", icon: Trophy },
   { id: 9, title: "Word Relay Writing Competition", event: "Affluence 2025", organizer: "St. Clares Convent", position: "1st Position", year: "Class 11, 2025", tier: "gold", icon: Trophy },
+  { id: 25, title: "Cerebro Clash - Science Quiz", event: "Ad Astra 2026", organizer: "St Agnes Loreto Day School", position: "Participant", year: "Class 12, 2026", tier: "participation", icon: Users },
   { id: 10, title: "Inno Mark - Business Pitching", event: "Angelorum 2025", organizer: "Loreto Convent", position: "Participant", year: "Class 11, 2025", tier: "participation", icon: Users },
   { id: 11, title: "Token Script - Poetry & Graphic Design", event: "Constantia 2025", organizer: "La Martiniere College", position: "Participant", year: "Class 11, 2025", tier: "participation", icon: Users },
-  { id: 25, title: "Cerebro Clash - Science Quiz", event: "Ad Astra 2026", organizer: "St Agnes Loreto Day School", position: "Participant", year: "Class 12, 2026", tier: "participation", icon: Users },
-  { id: 26, title: "Code Wiz - Coding Competition", event: "Techvista 2026", organizer: "Seth MR Jaipuria School", position: "1st Position", year: "Class 12, 2026", tier: "gold", icon: Trophy },
 ];
 
 const schoolEvents = [
   { id: 12, title: "Intersection Declamation Contest", description: "1st Rank (Class 9, 2024)", tier: "silver", icon: Award },
   { id: 13, title: "Creative Writing Competition", description: "1st Prize (Class 9, 2024)", tier: "silver", icon: Award },
+  { id: 27, title: "Inter-House Mathematics Quiz", description: "2nd Rank (Class 12, 2027)", tier: "silver", icon: Medal },
   { id: 14, title: "Collage Making Competition", description: "2nd Position (Class 7, 2022)", tier: "bronze", icon: Award },
   { id: 15, title: "Spelling Bee Competition", description: "2nd Position (Class 2, 2017)", tier: "bronze", icon: Award },
-  { id: 27, title: "Inter-House Mathematics Quiz", description: "2nd Rank (Class 12, 2027)", tier: "silver", icon: Medal },
 ];
 
 const religiousEducation = [
@@ -120,7 +122,7 @@ const CategorySection = ({
         {title}
       </h2>
     </div>
-    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
       {items.map((item, index) => {
         const styles = getTierStyles(item.tier);
         const ItemIcon = item.icon;
@@ -132,7 +134,7 @@ const CategorySection = ({
             transition={{ duration: 0.4, delay: index * 0.05 }}
             viewport={{ once: true }}
             whileHover={{ scale: 1.02, y: -3 }}
-            className={`glass-card p-5 bg-gradient-to-br ${styles.card} ${styles.glow} hover:shadow-[0_0_40px_hsl(180_100%_50%/0.2)] transition-all duration-300`}
+            className={`glass-card glass-accent-${item.tier} p-5 bg-gradient-to-br ${styles.card} ${styles.glow} transition-all duration-300`}
           >
             <div className="flex items-start gap-4">
               <motion.div 
@@ -188,7 +190,7 @@ const InterschoolSection = ({ delay = 0 }: { delay?: number }) => (
             transition={{ duration: 0.4, delay: index * 0.05 }}
             viewport={{ once: true }}
             whileHover={{ scale: 1.02, y: -3 }}
-            className={`glass-card p-5 bg-gradient-to-br ${styles.card} ${styles.glow} hover:shadow-[0_0_40px_hsl(180_100%_50%/0.2)] transition-all duration-300`}
+            className={`glass-card glass-accent-${item.tier} p-5 bg-gradient-to-br ${styles.card} ${styles.glow} transition-all duration-300`}
           >
             <div className="flex items-start gap-4">
               <motion.div 
