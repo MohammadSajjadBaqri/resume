@@ -1,3 +1,5 @@
-- [x] Remove the outdated AI Club founding-member role throughout the site and assistant facts.
-- [x] Add both 2026 inter-school competition results to the achievements page and assistant facts.
-- [x] Verify the assistant receives the updated facts on every reply and check the preview build.
+- [ ] Add Prometheus Forge to the correct achievement category and order achievement groups by importance.
+- [ ] Improve academic result summaries, testimonials carousel, hero summary, and skills descriptions while preserving confirmed facts.
+- [ ] Add reliable section-level navigation to the AI assistant and align relevant assistant facts.
+- [ ] Refine box reflection/glow to match each box's color and improve resume information coverage.
+- [ ] Verify the preview build and key changed flows.
