@@ -12,6 +12,8 @@ const highlights = [
     board: "ICSE",
     score: "99%",
     highlight: "School Record Breaker",
+    description:
+      "All-time highest academic record holder in Unity College history. Achieved perfect 100/100 marks (AIR 1 level) in History/Civics/Geography, Urdu, Chemistry, and Biology.",
     achievements: ["AIR 1 in History, Civics & Geography", "AIR 1 in Urdu", "AIR 1 in Chemistry", "AIR 1 in Biology"],
   },
   {
@@ -20,6 +22,7 @@ const highlights = [
     board: "ISC",
     score: "TBD",
     highlight: "Ongoing",
+    description: "In Progress; Preparing for Board Exams.",
     achievements: [],
   },
 ];
@@ -83,6 +86,10 @@ export const AcademicsPreview = () => {
                     )}
                   </div>
                 </div>
+
+                <p className="text-muted-foreground text-sm leading-relaxed mt-4">
+                  {item.description}
+                </p>
 
                 {item.achievements && item.score !== "TBD" && (
                   <div className="space-y-2 mt-6">

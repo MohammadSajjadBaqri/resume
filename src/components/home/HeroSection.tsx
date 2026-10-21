@@ -1,17 +1,7 @@
 import { motion } from "framer-motion";
 import { Github, Mail, ChevronDown, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { TypewriterText } from "@/components/effects/TypewriterText";
 import profileImage from "@/assets/profile.png";
-
-const roles = [
-  "Developer",
-  "Designer",
-  "Tech Enthusiast",
-  "AI Explorer",
-  "Code Enthusiast",
-  "Computer Nerd",
-];
 
 export const HeroSection = () => {
   return (
@@ -260,22 +250,19 @@ export const HeroSection = () => {
               <span className="gradient-text-secondary">Sajjad Baqri</span>
             </motion.h1>
 
-            {/* Typewriter effect */}
-            <motion.div
+            {/* Personal summary */}
+            <motion.p
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="mb-6 h-12 flex items-center justify-center lg:justify-start"
+              className="mb-6 text-muted-foreground text-base md:text-lg leading-relaxed max-w-xl text-center lg:text-left"
             >
-              <span className="text-muted-foreground text-lg md:text-xl mr-2">I am a</span>
-              <TypewriterText
-                texts={roles}
-                className="text-primary text-lg md:text-xl font-semibold"
-                typingSpeed={80}
-                deletingSpeed={40}
-                pauseDuration={2000}
-              />
-            </motion.div>
+              Aspiring Tech Entrepreneur and Computer Science applicant with a strong
+              background in competitive programming, full-stack web development, and
+              executive student leadership. Record-breaking academic achiever (99% ICSE
+              Class 10) seeking to leverage deep software skills and business acumen at
+              the undergraduate level.
+            </motion.p>
 
             <motion.p
               initial={{ opacity: 0, y: 30 }}
