@@ -1,86 +1,154 @@
 import { motion } from "framer-motion";
 import { useInView } from "framer-motion";
-import { useRef, useState } from "react";
-import { Code, Globe, Coffee, Palette, Sparkles, FileCode } from "lucide-react";
+import { useRef } from "react";
+import {
+  Coffee,
+  Code,
+  FileCode,
+  Palette,
+  LayoutTemplate,
+  Megaphone,
+  Sparkles,
+  Zap,
+  Terminal,
+  PenTool,
+  Bot,
+} from "lucide-react";
 
-const skills = [
-  { name: "Java Programming", level: 85, startAge: 14, icon: Coffee, color: "from-amber-500 to-orange-500" },
-  { name: "Web Development (HTML/CSS)", level: 90, startAge: 12, icon: Globe, color: "from-cyan-500 to-blue-500" },
-  { name: "WordPress Development", level: 80, startAge: 14, icon: FileCode, color: "from-blue-500 to-indigo-500" },
-  { name: "Adobe Photoshop", level: 85, startAge: 10, icon: Palette, color: "from-purple-500 to-pink-500" },
-  { name: "AI & Prompt Engineering", level: 90, startAge: 15, icon: Sparkles, color: "from-emerald-500 to-cyan-500" },
+interface Skill {
+  name: string;
+  description: string;
+  icon: typeof Coffee;
+}
+
+interface SkillGroup {
+  title: string;
+  icon: typeof Coffee;
+  accent: {
+    border: string;
+    glow: string;
+    chip: string;
+    text: string;
+    line: string;
+  };
+  skills: Skill[];
+}
+
+const groups: SkillGroup[] = [
+  {
+    title: "Core Development",
+    icon: Terminal,
+    accent: {
+      border: "border-primary/30",
+      glow: "hover:shadow-[0_0_35px_hsl(180_100%_50%/0.18)]",
+      chip: "bg-primary/10 border-primary/30",
+      text: "text-primary",
+      line: "from-transparent via-primary to-transparent",
+    },
+    skills: [
+      {
+        name: "Java Programming",
+        description: "Began coding at age 14. Skilled in core OOP, data logic, and calculations.",
+        icon: Coffee,
+      },
+      {
+        name: "HTML5 & CSS3",
+        description: "Started web design at age 12 (Class 6); expanded advanced styling skills via Skillshare.",
+        icon: Code,
+      },
+      {
+        name: "WordPress Development",
+        description: "Customizing themes, plugins, and site optimization since Class 9.",
+        icon: FileCode,
+      },
+    ],
+  },
+  {
+    title: "Graphic Design & Media",
+    icon: PenTool,
+    accent: {
+      border: "border-secondary/30",
+      glow: "hover:shadow-[0_0_35px_hsl(280_100%_60%/0.18)]",
+      chip: "bg-secondary/10 border-secondary/30",
+      text: "text-secondary",
+      line: "from-transparent via-secondary to-transparent",
+    },
+    skills: [
+      {
+        name: "Adobe Photoshop",
+        description: "Proficient in visual editing, digital art assets, poster layouts, and wallpaper creation.",
+        icon: Palette,
+      },
+      {
+        name: "UI/UX Layout Design",
+        description: "Designing responsive website mockups and aesthetic layouts for web applications.",
+        icon: LayoutTemplate,
+      },
+      {
+        name: "Social Media Content Creation",
+        description: "Produced digital flyers and managed social media assets for trust accounts.",
+        icon: Megaphone,
+      },
+    ],
+  },
+  {
+    title: "AI Tools & Workflows",
+    icon: Bot,
+    accent: {
+      border: "border-emerald-400/30",
+      glow: "hover:shadow-[0_0_35px_hsl(160_100%_45%/0.18)]",
+      chip: "bg-emerald-500/10 border-emerald-400/30",
+      text: "text-emerald-400",
+      line: "from-transparent via-emerald-400 to-transparent",
+    },
+    skills: [
+      {
+        name: "Prompt Engineering",
+        description: "Early adopter of AI models; crafting targeted prompts for code generation and creative asset production.",
+        icon: Sparkles,
+      },
+      {
+        name: "Developer Productivity",
+        description: "Leveraging AI workflows to accelerate full-stack development and problem-solving.",
+        icon: Zap,
+      },
+    ],
+  },
 ];
 
-const SkillOrb = ({ skill, index, isInView }: { skill: typeof skills[0]; index: number; isInView: boolean }) => {
-  const [isHovered, setIsHovered] = useState(false);
+const SkillCard = ({
+  skill,
+  group,
+  index,
+  isInView,
+}: {
+  skill: Skill;
+  group: SkillGroup;
+  index: number;
+  isInView: boolean;
+}) => {
   const Icon = skill.icon;
-
   return (
     <motion.div
-      initial={{ opacity: 0, scale: 0 }}
-      animate={isInView ? { opacity: 1, scale: 1 } : {}}
-      transition={{ duration: 0.6, delay: index * 0.15, type: "spring" }}
-      className="relative flex flex-col items-center"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
+      initial={{ opacity: 0, y: 30 }}
+      animate={isInView ? { opacity: 1, y: 0 } : {}}
+      transition={{ duration: 0.5, delay: index * 0.1 }}
+      whileHover={{ y: -4 }}
+      className={`glass-card-futuristic p-5 border ${group.accent.border} ${group.accent.glow} transition-all duration-300 h-full`}
     >
-      {/* Floating orb */}
-      <motion.div
-        className="relative"
-        animate={{
-          y: [0, -10, 0],
-          rotateY: isHovered ? 180 : 0,
-        }}
-        transition={{
-          y: { duration: 3 + index * 0.5, repeat: Infinity, ease: "easeInOut" },
-          rotateY: { duration: 0.6 },
-        }}
-      >
-        {/* Glow ring */}
-        <motion.div
-          className={`absolute inset-0 rounded-full bg-gradient-to-r ${skill.color} blur-xl`}
-          animate={{
-            scale: isHovered ? 1.5 : 1,
-            opacity: isHovered ? 0.6 : 0.3,
-          }}
-          transition={{ duration: 0.3 }}
-        />
-        
-        {/* Main orb */}
-        <motion.div
-          className={`relative w-20 h-20 md:w-24 md:h-24 rounded-full bg-gradient-to-br ${skill.color} p-[2px] cursor-pointer`}
-          whileHover={{ scale: 1.1 }}
-          style={{ transformStyle: "preserve-3d" }}
-        >
-          <div className="w-full h-full rounded-full bg-background/80 backdrop-blur-sm flex items-center justify-center">
-            <Icon className="w-8 h-8 md:w-10 md:h-10 text-foreground" />
-          </div>
-        </motion.div>
-      </motion.div>
-
-      {/* Skill name */}
-      <motion.div
-        className="mt-4 text-center"
-        initial={{ opacity: 0 }}
-        animate={isInView ? { opacity: 1 } : {}}
-        transition={{ delay: 0.5 + index * 0.1 }}
-      >
-        <p className="font-display text-sm text-foreground">{skill.name}</p>
-        <p className="text-xs text-muted-foreground">Since age {skill.startAge}</p>
-      </motion.div>
-
-      {/* Hover tooltip */}
-      <motion.div
-        className="absolute -top-16 left-1/2 -translate-x-1/2 px-4 py-2 glass-card text-sm font-display whitespace-nowrap"
-        initial={{ opacity: 0, y: 10 }}
-        animate={{ opacity: isHovered ? 1 : 0, y: isHovered ? 0 : 10 }}
-        transition={{ duration: 0.2 }}
-      >
-        <span className={`bg-gradient-to-r ${skill.color} bg-clip-text text-transparent font-bold`}>
-          {skill.level}%
-        </span>
-        {" "}Proficiency
-      </motion.div>
+      <div className="flex items-start gap-4">
+        <div className={`p-2.5 rounded-lg border ${group.accent.chip} flex-shrink-0`}>
+          <Icon className={`h-5 w-5 ${group.accent.text}`} />
+        </div>
+        <div>
+          <h3 className="font-display text-sm font-semibold text-foreground leading-tight mb-1.5">
+            {skill.name}
+          </h3>
+          <p className="text-muted-foreground text-xs leading-relaxed">
+            {skill.description}
+          </p>
+        </div>
+      </div>
     </motion.div>
   );
 };
@@ -90,7 +158,7 @@ export const SkillsSection = () => {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section ref={ref} className="py-20 relative overflow-hidden">
+    <section id="skills" ref={ref} className="py-20 relative overflow-hidden">
       {/* Background decorations */}
       <div className="absolute inset-0 pointer-events-none">
         <motion.div
@@ -105,7 +173,7 @@ export const SkillsSection = () => {
         />
       </div>
 
-      <div className="container mx-auto px-4">
+      <div className="container mx-auto px-4 relative">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -121,49 +189,38 @@ export const SkillsSection = () => {
           <div className="neon-line max-w-xs mx-auto" />
         </motion.div>
 
-        {/* Floating orbs grid */}
-        <div className="flex flex-wrap justify-center gap-8 md:gap-12 max-w-4xl mx-auto mb-16">
-          {skills.map((skill, index) => (
-            <SkillOrb key={skill.name} skill={skill} index={index} isInView={isInView} />
-          ))}
-        </div>
+        <div className="space-y-12 max-w-5xl mx-auto">
+          {groups.map((group, gi) => (
+            <div key={group.title}>
+              {/* Group header */}
+              <motion.div
+                initial={{ opacity: 0, x: -30 }}
+                animate={isInView ? { opacity: 1, x: 0 } : {}}
+                transition={{ duration: 0.5, delay: gi * 0.15 }}
+                className="flex items-center gap-3 mb-5"
+              >
+                <div className={`p-2 rounded-lg border ${group.accent.chip}`}>
+                  <group.icon className={`h-4 w-4 ${group.accent.text}`} />
+                </div>
+                <h3 className="font-display text-base font-bold text-foreground tracking-wide">
+                  {group.title}
+                </h3>
+                <div className={`flex-1 h-px bg-gradient-to-r ${group.accent.line} opacity-50`} />
+              </motion.div>
 
-        {/* Progress bars */}
-        <div className="max-w-3xl mx-auto space-y-6">
-          {skills.map((skill, index) => (
-            <motion.div
-              key={skill.name + "-bar"}
-              initial={{ opacity: 0, x: -30 }}
-              animate={isInView ? { opacity: 1, x: 0 } : {}}
-              transition={{ duration: 0.5, delay: 0.8 + index * 0.1 }}
-            >
-              <div className="flex justify-between items-center mb-2">
-                <span className="font-display text-sm text-foreground">{skill.name}</span>
-                <motion.span 
-                  className="text-primary text-sm font-display"
-                  initial={{ opacity: 0 }}
-                  animate={isInView ? { opacity: 1 } : {}}
-                  transition={{ delay: 1.5 + index * 0.1 }}
-                >
-                  {skill.level}%
-                </motion.span>
-              </div>
-              <div className="h-2 bg-muted rounded-full overflow-hidden border border-border/50">
-                <motion.div
-                  className={`h-full rounded-full relative overflow-hidden bg-gradient-to-r ${skill.color}`}
-                  initial={{ width: 0 }}
-                  animate={isInView ? { width: `${skill.level}%` } : { width: 0 }}
-                  transition={{ duration: 1.2, delay: 1 + index * 0.1, ease: "easeOut" }}
-                >
-                  <motion.div
-                    className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent"
-                    initial={{ x: "-100%" }}
-                    animate={isInView ? { x: "200%" } : {}}
-                    transition={{ duration: 1.5, delay: 1.5 + index * 0.1 }}
+              {/* Skill cards */}
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {group.skills.map((skill, si) => (
+                  <SkillCard
+                    key={skill.name}
+                    skill={skill}
+                    group={group}
+                    index={gi * 3 + si}
+                    isInView={isInView}
                   />
-                </motion.div>
+                ))}
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
       </div>
