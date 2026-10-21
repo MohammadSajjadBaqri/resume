@@ -14,7 +14,7 @@ const topAchievements = [
   },
   {
     icon: Medal,
-    title: "ICSE Board Excellence Awards",
+    title: "ICSE (99%) All-Time School Record Breaker",
     description: "Nishan E Rehmat & Dr. APJ Abdul Kalam Award (Class 10, 2025)",
     tier: "gold",
   },
@@ -48,7 +48,7 @@ export const AchievementsPreview = () => {
   };
 
   return (
-    <section ref={ref} className="py-20 relative">
+    <section id="achievements" ref={ref} className="py-20 relative">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

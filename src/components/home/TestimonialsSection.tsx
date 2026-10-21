@@ -1,7 +1,6 @@
-import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef, useState } from "react";
-import { Quote, Languages } from "lucide-react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Quote, Languages } from "lucide-react";
 
 interface Testimonial {
   text: string;
@@ -12,20 +11,6 @@ interface Testimonial {
 }
 
 const testimonials: Testimonial[] = [
-  {
-    text: "ایشان در کارهای خاندان و نوشتن تمرین ها و سوال ها و جواب ها خیلی منظم است بچه ای آرام و فعال است لذا شایسته تشویق است",
-    translation: "He is very organized in his homework and writing exercises, questions and answers. He is a calm and active child, therefore worthy of encouragement.",
-    author: "Quran Teacher",
-    role: "Islamic Studies",
-    language: "fa",
-  },
-  {
-    text: "در کلاس بسیار آرام و منظم است و در درس ها خوب یا عالی است",
-    translation: "He is very calm and organized in class and is good or excellent in his lessons.",
-    author: "Mr. Taheri Nehad",
-    role: "Persian Teacher",
-    language: "fa",
-  },
   {
     text: "He is the most intelligent and sincere student of the class",
     author: "Mr. Jai Banerjee",
@@ -44,98 +29,75 @@ const testimonials: Testimonial[] = [
     role: "English Teacher & Class Teacher (Class 5)",
     language: "en",
   },
+  {
+    text: "ایشان در کارهای خاندان و نوشتن تمرین ها و سوال ها و جواب ها خیلی منظم است بچه ای آرام و فعال است لذا شایسته تشویق است",
+    translation: "He is very organized in his homework and writing exercises, questions and answers. He is a calm and active child, therefore worthy of encouragement.",
+    author: "Quran Teacher",
+    role: "Islamic Studies",
+    language: "fa",
+  },
+  {
+    text: "در کلاس بسیار آرام و منظم است و در درس ها خوب یا عالی است",
+    translation: "He is very calm and organized in class and is good or excellent in his lessons.",
+    author: "Mr. Taheri Nehad",
+    role: "Persian Teacher",
+    language: "fa",
+  },
 ];
 
-const TestimonialCard = ({ testimonial, index }: { testimonial: Testimonial; index: number }) => {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-50px" });
-  const [showTranslation, setShowTranslation] = useState(false);
-
-  return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 50, rotateX: -15 }}
-      animate={isInView ? { opacity: 1, y: 0, rotateX: 0 } : {}}
-      transition={{ duration: 0.6, delay: index * 0.15 }}
-      className="group relative"
-    >
-      {/* Glow effect on hover */}
-      <motion.div
-        className="absolute -inset-1 rounded-2xl bg-gradient-to-r from-primary/30 via-secondary/30 to-primary/30 opacity-0 blur-xl group-hover:opacity-100 transition-opacity duration-500"
-      />
-      
-      <div className="glass-card-futuristic relative p-6 md:p-8 h-full">
-        {/* Quote icon */}
-        <motion.div
-          initial={{ scale: 0, rotate: -180 }}
-          animate={isInView ? { scale: 1, rotate: 0 } : {}}
-          transition={{ duration: 0.5, delay: index * 0.15 + 0.2 }}
-          className="absolute -top-4 -left-2 w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-lg"
-          style={{ boxShadow: "0 0 20px hsl(180 100% 50% / 0.4)" }}
-        >
-          <Quote className="w-5 h-5 text-background" />
-        </motion.div>
-
-        {/* Testimonial text */}
-        <div className="mt-4 mb-6">
-          <p 
-            className={`text-foreground/90 leading-relaxed ${
-              testimonial.language === "fa" 
-                ? "font-nastaleeq text-right text-xl leading-loose" 
-                : "text-base"
-            }`}
-            dir={testimonial.language === "fa" ? "rtl" : "ltr"}
-          >
-            "{showTranslation && testimonial.translation ? testimonial.translation : testimonial.text}"
-          </p>
-          
-          {/* Translation toggle */}
-          {testimonial.translation && (
-            <motion.button
-              onClick={() => setShowTranslation(!showTranslation)}
-              className="mt-3 flex items-center gap-1.5 text-xs text-primary/70 hover:text-primary transition-colors"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-            >
-              <Languages className="w-3.5 h-3.5" />
-              <span>{showTranslation ? "Show Original" : "Translate"}</span>
-            </motion.button>
-          )}
-        </div>
-
-        {/* Author info */}
-        <div className="border-t border-primary/20 pt-4">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.4, delay: index * 0.15 + 0.3 }}
-          >
-            <p className="font-display font-semibold text-primary">
-              {testimonial.author}
-            </p>
-            <p className="text-muted-foreground text-sm">
-              {testimonial.role}
-            </p>
-          </motion.div>
-        </div>
-
-        {/* Decorative corner elements */}
-        <div className="absolute top-0 right-0 w-16 h-16 border-t-2 border-r-2 border-primary/20 rounded-tr-xl opacity-50" />
-        <div className="absolute bottom-0 left-0 w-16 h-16 border-b-2 border-l-2 border-secondary/20 rounded-bl-xl opacity-50" />
-      </div>
-    </motion.div>
-  );
-};
+const SLIDE_DURATION = 7000;
 
 export const TestimonialsSection = () => {
-  const headerRef = useRef(null);
-  const isHeaderInView = useInView(headerRef, { once: true });
+  const ref = useRef<HTMLDivElement>(null);
+  const isInViewRef = useRef(false);
+  const [isInView, setIsInView] = useState(false);
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [showTranslation, setShowTranslation] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        isInViewRef.current = entry.isIntersecting;
+        setIsInView(entry.isIntersecting);
+      },
+      { threshold: 0.2 }
+    );
+    if (ref.current) observer.observe(ref.current);
+    return () => observer.disconnect();
+  }, []);
+
+  const go = useCallback(
+    (dir: 1 | -1) => {
+      setShowTranslation(false);
+      setIndex((i) => (i + dir + testimonials.length) % testimonials.length);
+    },
+    []
+  );
+
+  const goTo = useCallback((i: number) => {
+    setShowTranslation(false);
+    setIndex(i);
+  }, []);
+
+  // Everlasting auto-advance; pauses on hover/focus, when off-screen, or for reduced motion.
+  useEffect(() => {
+    if (!isInView || paused || prefersReducedMotion) return;
+    const t = setInterval(() => {
+      setIndex((i) => (i + 1) % testimonials.length);
+      setShowTranslation(false);
+    }, SLIDE_DURATION);
+    return () => clearInterval(t);
+  }, [isInView, paused, prefersReducedMotion, index]);
+
+  const testimonial = testimonials[index];
 
   return (
-    <section className="py-20 relative overflow-hidden">
+    <section id="testimonials" className="py-20 relative overflow-hidden">
       {/* Background effects */}
       <div className="absolute inset-0 cyber-grid opacity-30" />
-      
+
       {/* Floating orbs */}
       {[...Array(5)].map((_, i) => (
         <motion.div
@@ -144,9 +106,10 @@ export const TestimonialsSection = () => {
           style={{
             width: 100 + i * 50,
             height: 100 + i * 50,
-            background: i % 2 === 0 
-              ? "radial-gradient(circle, hsl(180 100% 50% / 0.1) 0%, transparent 70%)"
-              : "radial-gradient(circle, hsl(280 100% 60% / 0.1) 0%, transparent 70%)",
+            background:
+              i % 2 === 0
+                ? "radial-gradient(circle, hsl(180 100% 50% / 0.1) 0%, transparent 70%)"
+                : "radial-gradient(circle, hsl(280 100% 60% / 0.1) 0%, transparent 70%)",
             left: `${10 + i * 20}%`,
             top: `${20 + (i % 3) * 30}%`,
           }}
@@ -155,52 +118,141 @@ export const TestimonialsSection = () => {
             x: [0, 15, 0],
             scale: [1, 1.1, 1],
           }}
-          transition={{
-            duration: 5 + i * 2,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
+          transition={{ duration: 5 + i * 2, repeat: Infinity, ease: "easeInOut" }}
         />
       ))}
 
       <div className="container mx-auto px-4 relative z-10">
         {/* Header */}
         <motion.div
-          ref={headerRef}
           initial={{ opacity: 0, y: 30 }}
-          animate={isHeaderInView ? { opacity: 1, y: 0 } : {}}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-14"
         >
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={isHeaderInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.1 }}
-            className="text-primary font-display text-sm tracking-widest mb-4"
-          >
+          <p className="text-primary font-display text-sm tracking-widest mb-4">
             TESTIMONIALS
-          </motion.p>
-          <motion.h2
-            initial={{ opacity: 0, y: 20 }}
-            animate={isHeaderInView ? { opacity: 1, y: 0 } : {}}
-            transition={{ delay: 0.2 }}
-            className="font-display text-3xl md:text-4xl font-bold mb-6"
-          >
+          </p>
+          <h2 className="font-display text-3xl md:text-4xl font-bold mb-6">
             <span className="gradient-text">What Teachers Say</span>
-          </motion.h2>
-          <motion.div
-            initial={{ scaleX: 0 }}
-            animate={isHeaderInView ? { scaleX: 1 } : {}}
-            transition={{ delay: 0.3, duration: 0.6 }}
-            className="neon-line max-w-xs mx-auto"
-          />
+          </h2>
+          <div className="neon-line max-w-xs mx-auto" />
         </motion.div>
 
-        {/* Testimonials grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {testimonials.map((testimonial, index) => (
-            <TestimonialCard key={index} testimonial={testimonial} index={index} />
-          ))}
+        {/* Carousel */}
+        <div
+          ref={ref}
+          className="max-w-3xl mx-auto"
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
+          onFocusCapture={() => setPaused(true)}
+          onBlurCapture={() => setPaused(false)}
+        >
+          <div
+            className="relative"
+            aria-roledescription="carousel"
+            aria-label="Teacher testimonials"
+          >
+            <div aria-live="polite" className="min-h-[300px] md:min-h-[280px]">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={index}
+                  initial={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: 60, rotateY: 8 }}
+                  animate={{ opacity: 1, x: 0, rotateY: 0 }}
+                  exit={prefersReducedMotion ? { opacity: 0 } : { opacity: 0, x: -60, rotateY: -8 }}
+                  transition={{ duration: 0.45, ease: "easeOut" }}
+                  className="glass-card-futuristic relative p-8 md:p-10"
+                >
+                  {/* Quote badge */}
+                  <div
+                    className="absolute -top-4 left-8 w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-lg"
+                    style={{ boxShadow: "0 0 20px hsl(180 100% 50% / 0.4)" }}
+                  >
+                    <Quote className="w-5 h-5 text-background" />
+                  </div>
+
+                  {/* Text */}
+                  <div className="mt-6 mb-6">
+                    <p
+                      className={`text-foreground/90 leading-relaxed ${
+                        testimonial.language === "fa"
+                          ? "font-nastaleeq text-right text-xl md:text-2xl leading-loose"
+                          : "text-base md:text-lg"
+                      }`}
+                      dir={testimonial.language === "fa" ? "rtl" : "ltr"}
+                    >
+                      "{showTranslation && testimonial.translation ? testimonial.translation : testimonial.text}"
+                    </p>
+
+                    {testimonial.translation && (
+                      <button
+                        onClick={() => setShowTranslation((s) => !s)}
+                        className="mt-3 inline-flex items-center gap-1.5 text-xs text-primary/70 hover:text-primary transition-colors"
+                        aria-pressed={showTranslation}
+                      >
+                        <Languages className="w-3.5 h-3.5" />
+                        <span>{showTranslation ? "Show Original" : "Translate"}</span>
+                      </button>
+                    )}
+                  </div>
+
+                  {/* Author */}
+                  <div className="border-t border-primary/20 pt-4 flex items-center justify-between gap-4">
+                    <div>
+                      <p className="font-display font-semibold text-primary">
+                        {testimonial.author}
+                      </p>
+                      <p className="text-muted-foreground text-sm">{testimonial.role}</p>
+                    </div>
+                    <p className="text-muted-foreground/60 text-xs font-display whitespace-nowrap">
+                      {index + 1} / {testimonials.length}
+                    </p>
+                  </div>
+
+                  {/* Decorative corners */}
+                  <div className="absolute top-0 right-0 w-16 h-16 border-t-2 border-r-2 border-primary/20 rounded-tr-xl opacity-50" />
+                  <div className="absolute bottom-0 left-0 w-16 h-16 border-b-2 border-l-2 border-secondary/20 rounded-bl-xl opacity-50" />
+                </motion.div>
+              </AnimatePresence>
+            </div>
+
+            {/* Manual controls */}
+            <div className="mt-6 flex items-center justify-center gap-6">
+              <button
+                onClick={() => go(-1)}
+                className="soft-press p-2.5 rounded-full border border-border/60 glass-card-subtle text-muted-foreground hover:text-primary hover:border-primary/50 transition-colors"
+                aria-label="Previous testimonial"
+              >
+                <ChevronLeft className="w-5 h-5" />
+              </button>
+
+              {/* Dot indicators */}
+              <div className="flex items-center gap-2" role="tablist" aria-label="Choose testimonial">
+                {testimonials.map((t, i) => (
+                  <button
+                    key={i}
+                    role="tab"
+                    aria-selected={i === index}
+                    aria-label={`Testimonial from ${t.author}`}
+                    onClick={() => goTo(i)}
+                    className={`h-2 rounded-full transition-all duration-300 ${
+                      i === index
+                        ? "w-8 bg-gradient-to-r from-primary to-secondary shadow-[0_0_10px_hsl(180_100%_50%/0.5)]"
+                        : "w-2 bg-muted-foreground/30 hover:bg-muted-foreground/60"
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <button
+                onClick={() => go(1)}
+                className="soft-press p-2.5 rounded-full border border-border/60 glass-card-subtle text-muted-foreground hover:text-primary hover:border-primary/50 transition-colors"
+                aria-label="Next testimonial"
+              >
+                <ChevronRight className="w-5 h-5" />
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>

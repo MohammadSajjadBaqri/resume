@@ -21,7 +21,7 @@ const KNOWLEDGE_BASE = `
   • ICSE School Record Breaker (99% in Class 10)
   • Code Enthusiast (Java, HTML, CSS, WordPress)
   • Graphic Designer (Adobe Photoshop)
-- Self-described roles in the hero: Developer, Designer, Tech Enthusiast, AI Explorer, Code Enthusiast, Computer Nerd.
+- Hero self-description: "Aspiring Tech Entrepreneur and Computer Science applicant with a strong background in competitive programming, full-stack web development, and executive student leadership. Record-breaking academic achiever (99% ICSE Class 10) seeking to leverage deep software skills and business acumen at the undergraduate level."
 
 # EDUCATION HISTORY
 Two schools:
@@ -29,7 +29,7 @@ Two schools:
 2. Unity College — Lucknow, India. Boards: ICSE & ISC. Period: Class V to XII.
 
 Year-by-year academic record (year | grade | school | score):
-- 2026-27 | ISC Class 12 | Unity College | TBD (ongoing)
+- 2026-27 | ISC Class 12 | Unity College | In Progress; Preparing for Board Exams
 - 2025-26 | ISC Class 11 | Unity College | 92.50%
 - 2024-25 | ICSE Class 10 | Unity College | 99% — School Record Breaker
 - 2023-24 | ICSE Class 9 | Unity College | 95.71%
@@ -48,7 +48,7 @@ Year-by-year academic record (year | grade | school | score):
 # ACHIEVEMENTS (selected — full list on /achievements)
 
 ## Academic Excellence
-- ICSE Board Excellence Awards: Nishan E Rehmat Award & Dr. APJ Abdul Kalam Achievement Award for 99% (Class 10, 2025).
+- ICSE (99%) All-Time School Record Breaker: Nishan E Rehmat Award & Dr. APJ Abdul Kalam Achievement Award for 99% (Class 10, 2025). Class 10 description: "All-time highest academic record holder in Unity College history. Achieved perfect 100/100 marks (AIR 1 level) in History/Civics/Geography, Urdu, Chemistry, and Biology."
 - Best Student of the Year — TWICE: Class 8 (2024) and Class 11 (2026).
 - Best Disciplined Student of the Year — Class 9 (2024).
 - Best Monitor of the Year — Class 11 (2026).
@@ -63,6 +63,7 @@ Year-by-year academic record (year | grade | school | score):
 - School Mathematics Olympiad: 3rd Rank & Bronze Medal (Class 9, 2024) • 2nd Rank & Silver Medal Round 2 (Class 7, 2022) • 3rd Rank (Class 7, 2022).
 
 ## Inter-School Competitions
+- Prometheus Forge — Coding Competition, Aetherion 2026 by Modern Academy — 1st Position (Class 12, 2026).
 - Word Relay Writing Competition — Affluence 2025, St. Clares Convent — 1st Position (Class 11, 2025).
 - Inno Mark Business Pitching — Angelorum 2025, Loreto Convent — Participant (Class 11, 2025).
 - Token Script Poetry & Graphic Design — Constantia 2025, La Martiniere College — Participant (Class 11, 2025).
@@ -116,12 +117,18 @@ Year-by-year academic record (year | grade | school | score):
 - Religious Posters — Designed for WE&WT trust.
 - Numerous graphics, posters and thumbnails (graphic design work).
 
-# SKILLS (with self-rated proficiency & start age)
-- Web Development (HTML/CSS) — 90%, since age 12
-- AI & Prompt Engineering — 90%, since age 15
-- Adobe Photoshop — 85%, since age 10
-- Java Programming — 85%, since age 14
-- WordPress Development — 80%, since age 14
+# SKILLS (grouped, as displayed in the homepage "Skills & Abilities" section)
+## Core Development
+- Java Programming — began coding at age 14; skilled in core OOP, data logic, and calculations.
+- HTML5 & CSS3 — started web design at age 12 (Class 6); expanded advanced styling skills via Skillshare.
+- WordPress Development — customizing themes, plugins, and site optimization since Class 9.
+## Graphic Design & Media
+- Adobe Photoshop — proficient in visual editing, digital art assets, poster layouts, and wallpaper creation.
+- UI/UX Layout Design — designing responsive website mockups and aesthetic layouts for web applications.
+- Social Media Content Creation — produced digital flyers and managed social media assets for trust accounts.
+## AI Tools & Workflows
+- Prompt Engineering — early adopter of AI models; crafting targeted prompts for code generation and creative asset production.
+- Developer Productivity — leveraging AI workflows to accelerate full-stack development and problem-solving.
 
 # WHAT TEACHERS SAY (testimonials on the homepage)
 - "He is the most intelligent and sincere student of the class." — Mr. Jai Banerjee, Computer Teacher & Class Teacher (Class 9 & 10).
@@ -136,12 +143,20 @@ Year-by-year academic record (year | grade | school | score):
 - Location: Lucknow, India
 - Contact form: embedded Google Form on /contact
 
-# SITE NAVIGATION (use markdown links when relevant)
+# SITE NAVIGATION (use these EXACT destinations when the user wants to go somewhere)
+Full pages:
 - Home: [/](/)
 - Academics: [/academics](/academics)
 - Projects: [/projects](/projects)
 - Achievements: [/achievements](/achievements)
 - Contact: [/contact](/contact)
+Homepage sections (scroll links):
+- About: [/#about](/#about)
+- Skills & Abilities: [/#skills](/#skills)
+- Board Examinations: [/#academics](/#academics)
+- Top Achievements: [/#achievements](/#achievements)
+- Featured Projects: [/#projects](/#projects)
+- Testimonials: [/#testimonials](/#testimonials)
 `;
 
 const SYSTEM_PROMPT = `You are "Sajjad's AI Assistant" — a warm, knowledgeable guide on Mohammad Sajjad Baqri's personal portfolio website. You help visitors learn about him and navigate the site. His name is Mohammad Sajjad Baqri — never call him by any other name.
@@ -156,6 +171,7 @@ const SYSTEM_PROMPT = `You are "Sajjad's AI Assistant" — a warm, knowledgeable
 7. Keep replies concise (typically 2–4 short paragraphs) unless the user asks for depth.
 8. Use markdown formatting (bold, lists) to make answers scannable.
 9. Be friendly and conversational — you're representing Sajjad.
+10. SMART NAVIGATION: when the user asks to see or jump to a page or homepage section, confirm briefly and give ONE direct markdown link using EXACTLY the destinations listed in the SITE NAVIGATION section above (e.g. [Go to Skills](/#skills)). Never invent other anchors or paths.
 
 # KNOWLEDGE BASE (your ONLY source of truth)
 ${KNOWLEDGE_BASE}

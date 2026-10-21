@@ -114,10 +114,24 @@ export const ChatBot = () => {
     }
   };
 
+  // Navigates internal links; "/#section" style links also smooth-scroll to the section.
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     if (href.startsWith("/") && !href.startsWith("//")) {
       e.preventDefault();
-      navigate(href);
+      const [path, sectionId] = href.split("#");
+      const targetPath = path || "/";
+      if (sectionId) {
+        if (window.location.pathname !== targetPath) {
+          navigate(targetPath);
+          setTimeout(() => {
+            document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }, 250);
+        } else {
+          document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      } else {
+        navigate(targetPath);
+      }
       setOpen(false);
     }
   };

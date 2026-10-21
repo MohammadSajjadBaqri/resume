@@ -75,6 +75,10 @@
     scroll-behavior: smooth;
   }
 
+  section[id] {
+    scroll-margin-top: 5rem;
+  }
+
   body {
     @apply bg-background text-foreground font-body;
     font-family: var(--font-body);
@@ -108,11 +112,41 @@
 
   .glass-card-futuristic:hover {
     border-color: hsl(180 100% 50% / 0.3);
-    box-shadow: 
+    box-shadow:
       0 8px 32px hsl(180 100% 50% / 0.15),
       inset 0 1px 0 hsl(180 100% 50% / 0.2),
       0 0 40px hsl(180 100% 50% / 0.1);
     transform: translateY(-2px);
+  }
+
+  /* Color-matched accent variants: border, top reflection and hover glow follow the card's own color */
+  .glass-accent-gold {
+    border-color: hsl(45 90% 55% / 0.35);
+  }
+  .glass-accent-gold:hover {
+    border-color: hsl(45 95% 60% / 0.65);
+    box-shadow: 0 0 30px hsl(45 100% 55% / 0.25), inset 0 1px 0 hsl(45 100% 75% / 0.35);
+  }
+  .glass-accent-silver {
+    border-color: hsl(220 15% 75% / 0.35);
+  }
+  .glass-accent-silver:hover {
+    border-color: hsl(220 20% 80% / 0.65);
+    box-shadow: 0 0 25px hsl(220 25% 80% / 0.2), inset 0 1px 0 hsl(220 30% 90% / 0.35);
+  }
+  .glass-accent-bronze {
+    border-color: hsl(25 80% 50% / 0.35);
+  }
+  .glass-accent-bronze:hover {
+    border-color: hsl(25 85% 55% / 0.6);
+    box-shadow: 0 0 20px hsl(25 100% 50% / 0.2), inset 0 1px 0 hsl(25 100% 70% / 0.35);
+  }
+  .glass-accent-participation {
+    border-color: hsl(180 100% 50% / 0.3);
+  }
+  .glass-accent-participation:hover {
+    border-color: hsl(180 100% 50% / 0.55);
+    box-shadow: 0 0 25px hsl(180 100% 50% / 0.2), inset 0 1px 0 hsl(180 100% 70% / 0.3);
   }
 
   .glass-navbar {
