@@ -1,5 +1,5 @@
-- [ ] Add Prometheus Forge to the correct achievement category and order achievement groups by importance.
-- [ ] Improve academic result summaries, testimonials carousel, hero summary, and skills descriptions while preserving confirmed facts.
-- [ ] Add reliable section-level navigation to the AI assistant and align relevant assistant facts.
-- [ ] Refine box reflection/glow to match each box's color and improve resume information coverage.
-- [ ] Verify the preview build and key changed flows.
+- [x] Add Prometheus Forge to the correct achievement category and order achievement groups by importance.
+- [x] Improve academic result summaries, testimonials carousel, hero summary, and skills descriptions while preserving confirmed facts.
+- [x] Add reliable section-level navigation to the AI assistant and align relevant assistant facts.
+- [x] Refine box reflection/glow to match each box's color and improve resume information coverage.
+- [x] Verify the preview build and key changed flows.
