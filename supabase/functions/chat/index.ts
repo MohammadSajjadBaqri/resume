@@ -127,7 +127,7 @@ Year-by-year academic record (year | grade | school | score):
 - UI/UX Layout Design — designing responsive website mockups and aesthetic layouts for web applications.
 - Social Media Content Creation — produced digital flyers and managed social media assets for trust accounts.
 ## AI Tools & Workflows
-- Prompt Engineering — early adopter of AI models; crafting targeted prompts for code generation and creative asset production.
+- AI Tools Exploration — early adopter of AI models; uses them hands-on for creative assets, research, and problem-solving.
 - Developer Productivity — leveraging AI workflows to accelerate full-stack development and problem-solving.
 
 # WHAT TEACHERS SAY (testimonials on the homepage)
