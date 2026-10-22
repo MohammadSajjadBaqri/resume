@@ -103,8 +103,8 @@ const groups: SkillGroup[] = [
     },
     skills: [
       {
-        name: "Prompt Engineering",
-        description: "Early adopter of AI models; crafting targeted prompts for code generation and creative asset production.",
+        name: "AI Tools Exploration",
+        description: "Early adopter of AI models; using them hands-on for creative assets, research, and problem-solving.",
         icon: Sparkles,
       },
       {
