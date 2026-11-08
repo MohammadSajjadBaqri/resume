@@ -1,5 +1,4 @@
-- [x] Add Prometheus Forge to the correct achievement category and order achievement groups by importance.
-- [x] Improve academic result summaries, testimonials carousel, hero summary, and skills descriptions while preserving confirmed facts.
-- [x] Add reliable section-level navigation to the AI assistant and align relevant assistant facts.
-- [x] Refine box reflection/glow to match each box's color and improve resume information coverage.
-- [x] Verify the preview build and key changed flows.
+- [ ] Add Pen-The-End to Inter-School Competitions and assistant facts.
+- [ ] Fix Persian original versus English translation typography.
+- [ ] Add opt-in, privacy-limited visitor metrics and a protected /admin dashboard.
+- [ ] Validate database permissions, sign-in, tracking consent, admin access, and page display.
