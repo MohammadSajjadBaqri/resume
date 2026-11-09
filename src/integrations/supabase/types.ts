@@ -14,13 +14,125 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      visitor_country_daily: {
+        Row: {
+          country_code: string
+          country_name: string
+          visit_count: number
+          visit_date: string
+        }
+        Insert: {
+          country_code: string
+          country_name: string
+          visit_count?: number
+          visit_date?: string
+        }
+        Update: {
+          country_code?: string
+          country_name?: string
+          visit_count?: number
+          visit_date?: string
+        }
+        Relationships: []
+      }
+      visitor_sessions: {
+        Row: {
+          country_code: string
+          country_name: string
+          created_at: string
+          detailed: boolean
+          duration_seconds: number
+          first_seen_at: string
+          id: string
+          last_seen_at: string
+          page_activity: Json
+          session_id: string
+        }
+        Insert: {
+          country_code: string
+          country_name: string
+          created_at?: string
+          detailed?: boolean
+          duration_seconds?: number
+          first_seen_at?: string
+          id?: string
+          last_seen_at?: string
+          page_activity?: Json
+          session_id: string
+        }
+        Update: {
+          country_code?: string
+          country_name?: string
+          created_at?: string
+          detailed?: boolean
+          duration_seconds?: number
+          first_seen_at?: string
+          id?: string
+          last_seen_at?: string
+          page_activity?: Json
+          session_id?: string
+        }
+        Relationships: []
+      }
+      visitor_sessions_detailed: {
+        Row: {
+          country_code: string
+          country_name: string
+          duration_seconds: number
+          first_seen_at: string
+          last_seen_at: string
+          page_activity: Json
+          session_id: string
+        }
+        Insert: {
+          country_code: string
+          country_name: string
+          duration_seconds?: number
+          first_seen_at?: string
+          last_seen_at?: string
+          page_activity?: Json
+          session_id: string
+        }
+        Update: {
+          country_code?: string
+          country_name?: string
+          duration_seconds?: number
+          first_seen_at?: string
+          last_seen_at?: string
+          page_activity?: Json
+          session_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      record_visitor_session:
+        | {
+            Args: {
+              _country_code: string
+              _country_name: string
+              _detailed: boolean
+              _duration_seconds: number
+              _page_path: string
+              _session_id: string
+            }
+            Returns: undefined
+          }
+        | {
+            Args: {
+              _country_code: string
+              _country_name: string
+              _detailed: boolean
+              _duration_seconds: number
+              _is_new_session: boolean
+              _page_path: string
+              _session_id: string
+            }
+            Returns: undefined
+          }
     }
     Enums: {
       [_ in never]: never

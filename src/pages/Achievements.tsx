@@ -32,6 +32,7 @@ const interschoolEvents = [
   { id: 26, title: "Code Wiz - Coding Competition", event: "Techvista 2026", organizer: "Seth MR Jaipuria School", position: "1st Position", year: "Class 12, 2026", tier: "gold", icon: Trophy },
   { id: 9, title: "Word Relay Writing Competition", event: "Affluence 2025", organizer: "St. Clares Convent", position: "1st Position", year: "Class 11, 2025", tier: "gold", icon: Trophy },
   { id: 25, title: "Cerebro Clash - Science Quiz", event: "Ad Astra 2026", organizer: "St Agnes Loreto Day School", position: "Participant", year: "Class 12, 2026", tier: "participation", icon: Users },
+  { id: 30, title: "Pen-The-End - Writing Competition", event: "Expressions 2026", organizer: "St. Francis College", position: "Participant", year: "Class 12, 2026", tier: "participation", icon: Users },
   { id: 10, title: "Inno Mark - Business Pitching", event: "Angelorum 2025", organizer: "Loreto Convent", position: "Participant", year: "Class 11, 2025", tier: "participation", icon: Users },
   { id: 11, title: "Token Script - Poetry & Graphic Design", event: "Constantia 2025", organizer: "La Martiniere College", position: "Participant", year: "Class 11, 2025", tier: "participation", icon: Users },
 ];

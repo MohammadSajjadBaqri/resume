@@ -68,6 +68,7 @@ Year-by-year academic record (year | grade | school | score):
 - Inno Mark Business Pitching — Angelorum 2025, Loreto Convent — Participant (Class 11, 2025).
 - Token Script Poetry & Graphic Design — Constantia 2025, La Martiniere College — Participant (Class 11, 2025).
 - Cerebro Clash — Science Quiz, Ad Astra 2026 by St Agnes Loreto Day School — Participant (Class 12, 2026).
+- Pen-The-End — Writing Competition, Expressions 2026 by St. Francis College — Participant (Class 12, 2026).
 - Code Wiz — Coding Competition, Techvista 2026 by Seth MR Jaipuria School — 1st Position (Class 12, 2026).
 
 ## School Competitions

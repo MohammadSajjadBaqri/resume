@@ -92,6 +92,7 @@ export const TestimonialsSection = () => {
   }, [isInView, paused, prefersReducedMotion, index]);
 
   const testimonial = testimonials[index];
+  const isShowingPersianOriginal = testimonial.language === "fa" && !showTranslation;
 
   return (
     <section id="testimonials" className="py-20 relative overflow-hidden">
@@ -175,11 +176,11 @@ export const TestimonialsSection = () => {
                   <div className="mt-6 mb-6">
                     <p
                       className={`text-foreground/90 leading-relaxed ${
-                        testimonial.language === "fa"
+                        isShowingPersianOriginal
                           ? "font-nastaleeq text-right text-xl md:text-2xl leading-loose"
                           : "text-base md:text-lg"
                       }`}
-                      dir={testimonial.language === "fa" ? "rtl" : "ltr"}
+                      dir={isShowingPersianOriginal ? "rtl" : "ltr"}
                     >
                       "{showTranslation && testimonial.translation ? testimonial.translation : testimonial.text}"
                     </p>

@@ -1,0 +1,20 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1794211159637,
+      "tag": "0000_create_private_visitor_sessions",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1794211242763,
+      "tag": "0001_limit_visitor_tracking_detail",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-- [ ] Add Pen-The-End to Inter-School Competitions and assistant facts.
-- [ ] Fix Persian original versus English translation typography.
+- [x] Add Pen-The-End to Inter-School Competitions and assistant facts.
+- [x] Fix Persian original versus English translation typography.
 - [ ] Add opt-in, privacy-limited visitor metrics and a protected /admin dashboard.
 - [ ] Validate database permissions, sign-in, tracking consent, admin access, and page display.
