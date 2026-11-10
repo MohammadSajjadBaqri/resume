@@ -15,6 +15,13 @@
       "when": 1794211242763,
       "tag": "0001_limit_visitor_tracking_detail",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1794296583415,
+      "tag": "0002_secure_visitor_analytics",
+      "breakpoints": true
     }
   ]
 }

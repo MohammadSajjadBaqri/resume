@@ -11,6 +11,8 @@ import Achievements from "./pages/Achievements";
 
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
+import Admin from "./pages/Admin";
+import { VisitorTracker } from "./components/analytics/VisitorTracker";
 
 const queryClient = new QueryClient();
 
@@ -55,6 +57,7 @@ const AnimatedRoutes = () => {
           <Route path="/achievements" element={<Achievements />} />
           
           <Route path="/contact" element={<Contact />} />
+          <Route path="/admin" element={<Admin />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </motion.div>
@@ -68,6 +71,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <VisitorTracker />
         <AnimatedRoutes />
       </BrowserRouter>
     </TooltipProvider>

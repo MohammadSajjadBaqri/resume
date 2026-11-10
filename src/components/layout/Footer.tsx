@@ -173,6 +173,15 @@ export const Footer = () => {
           <p className="text-muted-foreground/60 text-xs">
             © {new Date().getFullYear()} Mohammad Sajjad Baqri. All rights reserved.
           </p>
+          <Button
+            type="button"
+            variant="link"
+            size="sm"
+            className="mt-1 h-auto p-1 text-muted-foreground/60 text-xs"
+            onClick={() => window.dispatchEvent(new Event("open-privacy-preferences"))}
+          >
+            Privacy settings
+          </Button>
         </motion.div>
       </div>
 
