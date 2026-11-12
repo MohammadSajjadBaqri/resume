@@ -142,7 +142,7 @@ export const VisitorTracker = () => {
       role="dialog"
       aria-labelledby="privacy-title"
       aria-describedby="privacy-description"
-      className="fixed bottom-4 left-4 right-4 z-[60] mx-auto max-w-xl border border-primary/30 bg-background/95 p-5 shadow-2xl backdrop-blur-xl sm:left-auto sm:right-6 sm:mx-0"
+      className="fixed bottom-24 left-4 right-4 z-[60] mx-auto max-w-xl border border-primary/30 bg-background/95 p-5 shadow-2xl backdrop-blur-xl sm:bottom-6 sm:left-6 sm:right-auto sm:mx-0"
     >
       <div className="flex items-start justify-between gap-4">
         <div>
