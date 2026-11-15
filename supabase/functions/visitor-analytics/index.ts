@@ -23,9 +23,8 @@ const recordSchema = z.object({
   countryName: z.string().trim().min(1).max(80),
   pagePath: z.string().max(50),
   durationSeconds: z.number().int().min(0).max(1800),
-  detailedConsent: z.boolean().optional(),
-  newSession: z.boolean(),
-}).strict();
+  newSession: z.boolean().optional(),
+});
 
 const dashboardSchema = z.object({ action: z.literal("dashboard") }).strict();
 const requestSchema = z.discriminatedUnion("action", [recordSchema, dashboardSchema]);
@@ -46,7 +45,10 @@ Deno.serve(async (req) => {
     return jsonResponse({ error: "Invalid JSON body" }, 400);
   }
   const parsed = requestSchema.safeParse(payload);
-  if (!parsed.success) return jsonResponse({ error: "Invalid analytics request" }, 400);
+  if (!parsed.success) {
+    console.warn("Invalid analytics request fields", parsed.error.issues.map(({ code, path }) => ({ code, path })));
+    return jsonResponse({ error: "Invalid analytics request" }, 400);
+  }
 
   try {
     const supabaseUrl = requiredEnv("SUPABASE_URL");
@@ -66,7 +68,7 @@ Deno.serve(async (req) => {
         _page_path: input.pagePath,
         _duration_seconds: input.durationSeconds,
         _detailed: detailed,
-        _is_new_session: input.newSession,
+        _is_new_session: input.newSession ?? false,
       });
       if (error) return jsonResponse({ error: "Unable to record analytics" }, 500);
       return jsonResponse({ ok: true });
