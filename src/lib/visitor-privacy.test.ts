@@ -2,11 +2,10 @@ import { describe, expect, it } from "vitest";
 import { clampDurationSeconds, isAllowedVisitorPath, shouldStoreDetails } from "./visitor-privacy";
 
 describe("visitor privacy rules", () => {
-  it("stores detailed analytics only for opted-in Singapore and Hong Kong visitors", () => {
-    expect(shouldStoreDetails(true, "SG")).toBe(true);
-    expect(shouldStoreDetails(true, "HK")).toBe(true);
-    expect(shouldStoreDetails(false, "SG")).toBe(false);
-    expect(shouldStoreDetails(true, "IN")).toBe(false);
+  it("stores detailed analytics only for Singapore and Hong Kong visitors", () => {
+    expect(shouldStoreDetails("SG")).toBe(true);
+    expect(shouldStoreDetails("HK")).toBe(true);
+    expect(shouldStoreDetails("IN")).toBe(false);
   });
 
   it("accepts only public portfolio page paths", () => {

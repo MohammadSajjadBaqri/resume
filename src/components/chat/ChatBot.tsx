@@ -21,7 +21,7 @@ export const ChatBot = () => {
     {
       role: "assistant",
       content:
-        "👋 Hi! I'm Sajjad's AI Assistant. Ask me anything about his **projects**, **achievements**, **academics**, or how to **navigate** the site.",
+        "Hi, I'm **Noctior**, Sajjad's AI assistant. Ask me about his **projects**, **achievements**, **academics**, or how to **navigate** the site.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -187,10 +187,10 @@ export const ChatBot = () => {
                 <Sparkles className="w-5 h-5 text-primary-foreground" />
               </div>
               <div className="flex-1">
-                <h3 className="font-semibold text-sm text-foreground">Sajjad's AI Assistant</h3>
+                <h3 className="font-semibold text-sm text-foreground">Noctior</h3>
                 <p className="text-xs text-muted-foreground flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-                  Online · Ask me anything
+                  Sajjad's AI assistant
                 </p>
               </div>
             </div>

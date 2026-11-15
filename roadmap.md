@@ -1,4 +1,4 @@
 - [x] Add Pen-The-End to Inter-School Competitions and assistant facts.
 - [x] Fix Persian original versus English translation typography.
-- [ ] Add opt-in, privacy-limited visitor metrics and a protected /admin dashboard.
-- [ ] Validate database permissions, sign-in, tracking consent, admin access, and page display.
+- [x] Add automatic, privacy-limited visitor metrics with a protected /admin dashboard and 365-day retention.
+- [ ] Validate database permissions, sign-in, automatic tracking, retention, admin access, and policy page on the deployed Supabase instance.

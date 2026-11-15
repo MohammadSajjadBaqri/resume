@@ -23,7 +23,6 @@ const recordSchema = z.object({
   countryName: z.string().trim().min(1).max(80),
   pagePath: z.string().max(50),
   durationSeconds: z.number().int().min(0).max(1800),
-  detailedConsent: z.boolean(),
   newSession: z.boolean(),
 }).strict();
 
@@ -58,7 +57,7 @@ Deno.serve(async (req) => {
     if (parsed.data.action === "record") {
       const input = parsed.data;
       if (!isAllowedVisitorPath(input.pagePath)) return jsonResponse({ error: "Invalid page path" }, 400);
-      const detailed = shouldStoreDetails(input.detailedConsent, input.countryCode);
+      const detailed = shouldStoreDetails(input.countryCode);
       const { error } = await serviceClient.rpc("record_visitor_session", {
         _session_id: input.sessionId,
         _country_code: input.countryCode.toUpperCase(),
@@ -87,7 +86,7 @@ Deno.serve(async (req) => {
       return jsonResponse({ error: "This Google account is not authorized to view visitor analytics" }, 403);
     }
 
-    const since = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+    const since = new Date(Date.now() - 365 * 24 * 60 * 60 * 1000);
     const dateSince = since.toISOString().slice(0, 10);
     const [countryResult, detailResult] = await Promise.all([
       serviceClient.from("visitor_country_daily")

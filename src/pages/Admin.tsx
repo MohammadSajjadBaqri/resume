@@ -113,35 +113,31 @@ const Admin = () => {
     <Layout>
       <section className="min-h-screen py-16">
         <div className="container mx-auto max-w-6xl px-4">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
+          {session && dashboard && !accessDenied && <div className="mb-10 flex flex-wrap items-end justify-between gap-5">
             <div>
               <p className="mb-3 flex items-center gap-2 font-display text-sm text-primary">
                 <ShieldCheck className="h-4 w-4" /> PRIVATE AREA
               </p>
               <h1 className="font-display text-3xl font-bold text-foreground md:text-4xl">Visitor overview</h1>
               <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-                Anonymous, opt-in visits from the last 30 days. Page paths and duration appear only for visitors in Singapore or Hong Kong.
+                Visitor activity from the last 365 days.
               </p>
             </div>
-            {session && !accessDenied && (
-              <div className="flex gap-2">
-                <Button type="button" variant="outline" onClick={() => void loadDashboard()} disabled={loading} aria-label="Refresh visitor data">
-                  <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
-                </Button>
-                <Button type="button" variant="outline" onClick={() => void signOut()}>
-                  <LogOut className="mr-2 h-4 w-4" /> Sign out
-                </Button>
-              </div>
-            )}
-          </div>
+            <div className="flex gap-2">
+              <Button type="button" variant="outline" onClick={() => void loadDashboard()} disabled={loading} aria-label="Refresh visitor data">
+                <RefreshCw className={`h-4 w-4 ${loading ? "animate-spin" : ""}`} />
+              </Button>
+              <Button type="button" variant="outline" onClick={() => void signOut()}>
+                <LogOut className="mr-2 h-4 w-4" /> Sign out
+              </Button>
+            </div>
+          </div>}
 
           {!authReady ? (
             <p className="py-12 text-center text-muted-foreground">Checking sign-in…</p>
           ) : !session ? (
             <div className="border-y border-border/60 py-12 text-center">
-              <ShieldCheck className="mx-auto mb-4 h-8 w-8 text-primary" />
-              <h2 className="font-display text-xl font-semibold">Administrator sign-in</h2>
-              <p className="mx-auto mt-2 max-w-md text-sm text-muted-foreground">Sign in with the Google account authorized to view this private dashboard.</p>
+              <h2 className="font-display text-xl font-semibold">Sign in to continue</h2>
               <Button type="button" className="mt-6" onClick={() => void signIn()}>
                 <LogIn className="mr-2 h-4 w-4" /> Continue with Google
               </Button>
@@ -150,11 +146,12 @@ const Admin = () => {
             <div className="border-y border-destructive/30 py-12 text-center">
               <ShieldCheck className="mx-auto mb-4 h-8 w-8 text-destructive" />
               <h2 className="font-display text-xl font-semibold">Access not permitted</h2>
-              <p className="mt-2 text-sm text-muted-foreground">This Google account is not authorized to view visitor analytics.</p>
               <Button type="button" variant="outline" className="mt-6" onClick={() => void signOut()}>
                 <LogOut className="mr-2 h-4 w-4" /> Sign out
               </Button>
             </div>
+          ) : !dashboard ? (
+            <p className="py-12 text-center text-muted-foreground">{loading ? "Loading…" : "Unable to load this page."}</p>
           ) : (
             <>
               <div className="grid gap-6 border-y border-border/60 py-7 sm:grid-cols-3">
@@ -175,7 +172,7 @@ const Admin = () => {
               <section className="py-9">
                 <div className="mb-5 flex items-baseline justify-between gap-4">
                   <h2 className="font-display text-xl font-semibold">Countries by date</h2>
-                  <span className="text-xs text-muted-foreground">30-day window</span>
+                  <span className="text-xs text-muted-foreground">365-day window</span>
                 </div>
                 <div className="overflow-x-auto border-y border-border/50">
                   <table className="w-full min-w-[560px] text-left text-sm">
@@ -188,7 +185,7 @@ const Admin = () => {
                           <td className="py-3 text-right tabular-nums">{row.visit_count}</td>
                         </tr>
                       ))}
-                      {!loading && dashboard?.countries.length === 0 && <tr><td colSpan={3} className="py-8 text-center text-muted-foreground">No opted-in visits yet.</td></tr>}
+                      {!loading && dashboard.countries.length === 0 && <tr><td colSpan={3} className="py-8 text-center text-muted-foreground">No visits recorded yet.</td></tr>}
                     </tbody>
                   </table>
                 </div>
@@ -214,7 +211,7 @@ const Admin = () => {
                       </div>
                     </article>
                   ))}
-                  {!loading && dashboard?.detailedSessions.length === 0 && <p className="py-6 text-sm text-muted-foreground">No detailed sessions recorded.</p>}
+                  {!loading && dashboard.detailedSessions.length === 0 && <p className="py-6 text-sm text-muted-foreground">No detailed sessions recorded.</p>}
                 </div>
               </section>
             </>

@@ -1,5 +1,6 @@
 import { Github, Mail, Phone, ArrowUp, Sparkles } from "lucide-react";
 import { motion } from "framer-motion";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
 export const Footer = () => {
@@ -173,15 +174,9 @@ export const Footer = () => {
           <p className="text-muted-foreground/60 text-xs">
             © {new Date().getFullYear()} Mohammad Sajjad Baqri. All rights reserved.
           </p>
-          <Button
-            type="button"
-            variant="link"
-            size="sm"
-            className="mt-1 h-auto p-1 text-muted-foreground/60 text-xs"
-            onClick={() => window.dispatchEvent(new Event("open-privacy-preferences"))}
-          >
-            Privacy settings
-          </Button>
+          <Link to="/privacy-policy" className="mt-1 inline-block text-xs text-muted-foreground/60 underline-offset-4 hover:text-primary hover:underline">
+            Privacy Policy
+          </Link>
         </motion.div>
       </div>
 
