@@ -128,7 +128,7 @@ export const RegionGatedVideo = ({ title, videoId }: RegionGatedVideoProps) => {
                 </div>
               </>
             )}
-          </div>
+          </motion.div>
           <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 bg-[#080b0f] px-4 py-3 sm:px-5">
             <div className="flex items-center gap-3 text-[10px] uppercase tracking-[0.14em] text-white/45">
               <span>NOCTIOR ARCHIVE</span><span className="text-primary/70">/</span><span>16:9</span>
@@ -138,7 +138,7 @@ export const RegionGatedVideo = ({ title, videoId }: RegionGatedVideoProps) => {
               {availability === "available" && <button type="button" onClick={() => void playerRef.current?.requestFullscreen().catch(() => undefined)} className="inline-flex items-center gap-1.5 text-xs text-white/60 transition-colors hover:text-primary"><Maximize2 className="h-3.5 w-3.5" /> Full screen</button>}
               {availability === "available" && <a href={`https://www.youtube.com/watch?v=${videoId}`} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-xs text-primary transition-colors hover:text-white"><ExternalLink className="h-3.5 w-3.5" /> YouTube</a>}
             </div>
-          </motion.div>
+          </div>
         </div>
       </div>
     </motion.section>
