@@ -3,6 +3,8 @@ import { Github, Mail, ChevronDown, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import profileImage from "@/assets/profile.png";
 
+const resumeUrl = `${import.meta.env.BASE_URL}files/mohammad-sajjad-baqri-resume.pdf`;
+
 export const HeroSection = () => {
   return (
     <section className="min-h-screen flex items-center justify-center relative overflow-hidden">
@@ -292,7 +294,7 @@ export const HeroSection = () => {
                 </a>
               </Button>
               <Button variant="outline" size="lg" asChild className="group border-primary/50 hover:bg-primary/10">
-                  <a href="/files/mohammad-sajjad-baqri-resume.pdf" download="Mohammad_Sajjad_Baqri_Resume.pdf">
+                  <a href={resumeUrl} download="Mohammad_Sajjad_Baqri_Resume.pdf">
                   <Download className="mr-2 h-5 w-5 group-hover:translate-y-0.5 transition-transform" />
                   Resume
                 </a>

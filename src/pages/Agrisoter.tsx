@@ -3,11 +3,12 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Camera, Languages, MessageCircle, Mic, Sprout } from "lucide-react";
 import { motion } from "framer-motion";
 import { Layout } from "@/components/layout/Layout";
+import { Button } from "@/components/ui/button";
 import { PresentationEmbed } from "@/components/projects/PresentationEmbed";
 import { RegionGatedVideo } from "@/components/projects/RegionGatedVideo";
 import flowchart from "@/assets/upload/upload/Agrisoter Algorithm Flowchart.png";
 
-const prototypeScreens = Array.from({ length: 7 }, (_, index) => `/images/agrisoter/apple${index + 1}.png`);
+const prototypeScreens = Array.from({ length: 7 }, (_, index) => `${import.meta.env.BASE_URL}images/agrisoter/apple${index + 1}.png`);
 
 const capabilities = [
   { icon: Sprout, title: "Crop recommendations", description: "Match crop choices to soil conditions and local climate patterns." },
@@ -51,32 +52,43 @@ const Agrisoter = () => {
   return (
     <Layout>
       <main>
-        <section className="relative overflow-hidden border-b border-border/50 py-16 md:py-24">
+        <motion.section
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.65, ease: [0.25, 0.46, 0.45, 0.94] }}
+          className="relative overflow-hidden border-b border-border/50 py-16 md:py-24"
+        >
+          <motion.div className="absolute inset-x-0 top-0 h-px origin-left bg-gradient-to-r from-transparent via-primary to-secondary" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1.1, delay: 0.2 }} />
+          <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,transparent_49.9%,hsl(var(--primary)/0.06)_50%,transparent_50.1%)] bg-[length:64px_64px] opacity-40" />
           <div className="container mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-[1.1fr_0.9fr] lg:items-end">
-            <div>
+            <motion.div initial={{ opacity: 0, x: -18 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.55, delay: 0.12 }} className="relative z-10">
               <Link to="/projects" className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-primary">
                 <ArrowLeft className="h-4 w-4" /> All projects
               </Link>
-              <p className="mb-3 font-display text-sm text-primary">CLIMATE-TECH PROPOSAL · OXFORD CLIMATE CHANGE CHALLENGE</p>
-              <h1 className="font-display text-4xl font-bold text-foreground md:text-6xl">Agrisoter</h1>
+              <p className="mb-3 flex items-center gap-2 font-display text-sm text-primary"><span className="h-px w-8 bg-primary" /> CLIMATE-TECH PROPOSAL · OXFORD CLIMATE CHANGE CHALLENGE</p>
+              <h1 className="font-display text-4xl font-bold text-foreground [text-shadow:0_0_32px_hsl(var(--primary)/0.24)] md:text-6xl">Agrisoter</h1>
               <p className="mt-4 max-w-xl text-xl text-muted-foreground">AI-powered climate-resilient agriculture</p>
               <p className="mt-6 max-w-2xl leading-7 text-muted-foreground">
                 A proposed agricultural assistant that combines soil readings, climate information, and AI analysis to help farmers make more informed decisions from planting through harvest.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <a href="#solution" className="inline-flex items-center gap-2 border border-primary/40 bg-primary/10 px-4 py-2.5 text-sm text-primary hover:bg-primary/20">Explore the system</a>
-                <a href="#prototype" className="inline-flex items-center gap-2 border border-border px-4 py-2.5 text-sm text-foreground hover:border-primary/50">Browse app prototype</a>
+                <Button variant="cyber" size="lg" asChild className="group">
+                  <a href="#solution">Explore the system <ArrowRight className="transition-transform group-hover:translate-x-1" /></a>
+                </Button>
+                <Button variant="glow" size="lg" asChild className="group">
+                  <a href="#prototype">Browse app prototype <ArrowRight className="transition-transform group-hover:translate-x-1" /></a>
+                </Button>
               </div>
-            </div>
-            <div className="border-l-2 border-primary/60 pl-6 lg:ml-auto lg:max-w-md">
+            </motion.div>
+            <motion.div initial={{ opacity: 0, x: 18 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6, delay: 0.28 }} className="relative z-10 border-l-2 border-primary/60 pl-6 lg:ml-auto lg:max-w-md">
               <p className="font-display text-xs uppercase text-primary">The central idea</p>
               <p className="mt-3 text-lg leading-7 text-foreground">Connect the conditions in a farmer's field to timely, practical recommendations.</p>
               <p className="mt-4 text-sm leading-6 text-muted-foreground">Developed collaboratively by The Agrisoters for the Oxford Saïd Burjeel Holdings Climate Change Challenge.</p>
-            </div>
+            </motion.div>
           </div>
-        </section>
+        </motion.section>
 
-        <section className="py-12">
+        <motion.section initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.55 }} className="py-12">
           <div className="container mx-auto max-w-6xl px-4">
             <div className="mb-5 flex flex-wrap items-end justify-between gap-4">
               <div>
@@ -85,11 +97,11 @@ const Agrisoter = () => {
               </div>
               <span className="text-xs text-muted-foreground">PowerPoint viewer</span>
             </div>
-            <PresentationEmbed title="Agrisoter presentation" fileUrl="/files/agrisoter-presentation.pptx" previewUrl="/files/agrisoter-presentation.pdf" downloadName="Agrisoter - presentation.pptx" />
+            <PresentationEmbed title="Agrisoter presentation" fileUrl="/files/agrisoter-presentation.pptx" previewUrl="/files/agrisoter-presentation.pdf" slidesBasePath="/images/agrisoter" slideCount={12} downloadName="Agrisoter - presentation.pptx" />
           </div>
-        </section>
+        </motion.section>
 
-        <section className="border-y border-border/50 bg-muted/10 py-16">
+        <motion.section initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.15 }} transition={{ duration: 0.6 }} className="border-y border-border/50 bg-muted/10 py-16">
           <div className="container mx-auto grid max-w-6xl gap-12 px-4 md:grid-cols-2">
             <div>
               <p className="mb-3 font-display text-xs text-primary">THE CHALLENGE</p>
@@ -108,9 +120,9 @@ const Agrisoter = () => {
               </p>
             </div>
           </div>
-        </section>
+        </motion.section>
 
-        <section id="solution" className="scroll-mt-20 py-20">
+        <motion.section id="solution" initial={{ opacity: 0, y: 28 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.6 }} className="scroll-mt-20 py-20">
           <div className="container mx-auto max-w-6xl px-4">
             <div className="mb-12 max-w-3xl">
               <p className="mb-3 font-display text-xs text-primary">THE SOLUTION</p>
@@ -119,38 +131,38 @@ const Agrisoter = () => {
             </div>
             <div className="grid gap-px border border-border/60 bg-border/60 sm:grid-cols-2 lg:grid-cols-4">
               {workflow.map((step, index) => (
-                <article key={step} className="bg-background p-6">
+                <motion.article key={step} initial={{ opacity: 0, y: 14 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: index * 0.08 }} className="bg-background p-6">
                   <span className="font-display text-sm text-primary">0{index + 1}</span>
                   <p className="mt-4 leading-6 text-foreground">{step}</p>
-                </article>
+                </motion.article>
               ))}
             </div>
             <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-              {capabilities.map(({ icon: Icon, title, description }) => (
-                <article key={title} className="border-t border-border/60 py-5">
+              {capabilities.map(({ icon: Icon, title, description }, index) => (
+                <motion.article key={title} initial={{ opacity: 0, y: 16 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.42, delay: index * 0.07 }} whileHover={{ y: -3 }} className="border-t border-border/60 py-5">
                   <Icon className="h-5 w-5 text-primary" aria-hidden="true" />
                   <h3 className="mt-4 font-display text-base font-semibold text-foreground">{title}</h3>
                   <p className="mt-2 text-sm leading-6 text-muted-foreground">{description}</p>
-                </article>
+                </motion.article>
               ))}
             </div>
           </div>
-        </section>
+        </motion.section>
 
-        <section className="border-y border-border/50 bg-muted/10 py-16">
+        <motion.section initial={{ opacity: 0, y: 26 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.58 }} className="border-y border-border/50 bg-muted/10 py-16">
           <div className="container mx-auto max-w-6xl px-4">
             <div className="mb-8">
               <p className="mb-3 font-display text-xs text-primary">HOW IT WORKS</p>
               <h2 className="font-display text-2xl font-semibold text-foreground">From soil reading to field guidance</h2>
             </div>
-            <figure className="overflow-hidden border border-border/60 bg-black">
+            <motion.figure whileHover={{ scale: 1.005, boxShadow: "0 0 34px hsl(var(--primary)/0.2)" }} transition={{ duration: 0.25 }} className="overflow-hidden border border-primary/25 bg-black">
               <img src={flowchart} alt="Agrisoter workflow between the farmer, mobile app, soil tester, and climate models" className="h-auto w-full" loading="lazy" />
-            </figure>
+            </motion.figure>
             <p className="mt-4 text-sm text-muted-foreground">Soil measurements and climate models inform localised recommendations in the app.</p>
           </div>
-        </section>
+        </motion.section>
 
-        <section className="py-16">
+        <motion.section initial={{ opacity: 0, y: 26 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.58 }} className="py-16">
           <div className="container mx-auto max-w-6xl px-4">
             <p className="mb-3 font-display text-xs text-primary">TECHNOLOGY & INNOVATION</p>
             <h2 className="font-display text-2xl font-semibold text-foreground">A proposal built from connected components</h2>
@@ -170,27 +182,27 @@ const Agrisoter = () => {
               ))}
             </dl>
           </div>
-        </section>
+        </motion.section>
 
-        <section className="border-y border-border/50 bg-muted/10 py-16">
+        <motion.section initial={{ opacity: 0, y: 26 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.58 }} className="border-y border-border/50 bg-muted/10 py-16">
           <div className="container mx-auto max-w-6xl px-4">
             <p className="mb-3 font-display text-xs text-primary">IMPACT & SCALABILITY</p>
             <h2 className="font-display text-2xl font-semibold text-foreground">Designed around practical resilience</h2>
             <div className="mt-8 grid gap-x-10 sm:grid-cols-2">
               {impact.map(([title, detail], index) => (
-                <article key={title} className="flex gap-4 border-t border-border/60 py-5">
+                <motion.article key={title} initial={{ opacity: 0, x: index % 2 === 0 ? -12 : 12 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: (index % 2) * 0.08 }} className="flex gap-4 border-t border-border/60 py-5">
                   <span className="font-display text-sm text-primary">0{index + 1}</span>
                   <div>
                     <h3 className="font-display font-semibold text-foreground">{title}</h3>
                     <p className="mt-1 text-sm leading-6 text-muted-foreground">{detail}</p>
                   </div>
-                </article>
+                </motion.article>
               ))}
             </div>
           </div>
-        </section>
+        </motion.section>
 
-        <section id="prototype" className="scroll-mt-20 py-20">
+        <motion.section id="prototype" initial={{ opacity: 0, y: 26 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.12 }} transition={{ duration: 0.58 }} className="scroll-mt-20 py-20">
           <div className="container mx-auto grid max-w-6xl gap-10 px-4 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
             <div>
               <p className="mb-3 font-display text-xs text-primary">APP PROTOTYPE</p>
@@ -234,15 +246,15 @@ const Agrisoter = () => {
               </div>
             </div>
           </div>
-        </section>
+        </motion.section>
 
-        <section className="border-y border-border/50 bg-muted/10 py-14">
+        <motion.section initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, amount: 0.2 }} transition={{ duration: 0.55 }} className="border-y border-border/50 bg-muted/10 py-14">
           <div className="container mx-auto max-w-6xl px-4">
             <p className="mb-3 font-display text-xs text-primary">PROJECT CONTEXT</p>
             <h2 className="font-display text-2xl font-semibold text-foreground">The Agrisoters</h2>
             <p className="mt-3 max-w-2xl leading-7 text-muted-foreground">A collaborative climate-technology proposal developed for the Oxford Saïd Burjeel Holdings Climate Change Challenge.</p>
           </div>
-        </section>
+        </motion.section>
 
         <RegionGatedVideo title="Agrisoter pitch" videoId="SgsR6h8Mj5c" />
 

@@ -2,6 +2,7 @@ import { useCallback, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { detectVisitorLocation } from "@/lib/visitor-location";
+import { shouldStoreDetails } from "@/lib/visitor-privacy";
 
 const SESSION_KEY = "visitor-analytics-session-v1";
 const TRACKED_KEY = "visitor-analytics-session-sent-v1";
@@ -38,6 +39,7 @@ export const VisitorTracker = () => {
         countryName: country.countryName,
         pagePath: path,
         durationSeconds: Math.max(0, Math.min(1800, Math.floor(seconds))),
+        detailedConsent: shouldStoreDetails(country.countryCode),
         newSession: !wasTracked,
       },
     });
