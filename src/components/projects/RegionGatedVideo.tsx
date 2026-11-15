@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useInView } from "framer-motion";
 import { ArrowUpRight, ExternalLink, LoaderCircle, Maximize2, Play, RotateCcw, RotateCw, ShieldCheck } from "lucide-react";
 import { detectVisitorLocation } from "@/lib/visitor-location";
+import { supabase } from "@/integrations/supabase/client";
 
 interface RegionGatedVideoProps {
   title: string;
@@ -9,6 +10,17 @@ interface RegionGatedVideoProps {
 }
 
 type Availability = "checking" | "available" | "restricted" | "unknown";
+
+async function getVideoAvailability(): Promise<Availability> {
+  const [location, adminResult] = await Promise.all([
+    detectVisitorLocation(),
+    supabase.functions.invoke("visitor-analytics", { body: { action: "admin-status" } }),
+  ]);
+
+  if (adminResult.data?.isAdmin === true) return "available";
+  if (!location) return "unknown";
+  return location.countryCode === "IN" ? "restricted" : "available";
+}
 
 export const RegionGatedVideo = ({ title, videoId }: RegionGatedVideoProps) => {
   const [availability, setAvailability] = useState<Availability>("checking");
@@ -23,16 +35,22 @@ export const RegionGatedVideo = ({ title, videoId }: RegionGatedVideoProps) => {
 
   const checkLocation = async () => {
     setAvailability("checking");
-    const location = await detectVisitorLocation();
-    setAvailability(location ? (location.countryCode === "IN" ? "restricted" : "available") : "unknown");
+    setAvailability(await getVideoAvailability());
   };
 
   useEffect(() => {
     let active = true;
-    void detectVisitorLocation().then((location) => {
-      if (active) setAvailability(location ? (location.countryCode === "IN" ? "restricted" : "available") : "unknown");
-    });
-    return () => { active = false; };
+    const refreshAvailability = () => {
+      void getVideoAvailability().then((nextAvailability) => {
+        if (active) setAvailability(nextAvailability);
+      });
+    };
+    refreshAvailability();
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(refreshAvailability);
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
   }, []);
 
   return (

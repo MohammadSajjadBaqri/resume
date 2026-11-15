@@ -27,7 +27,8 @@ const recordSchema = z.object({
 });
 
 const dashboardSchema = z.object({ action: z.literal("dashboard") }).strict();
-const requestSchema = z.discriminatedUnion("action", [recordSchema, dashboardSchema]);
+const adminStatusSchema = z.object({ action: z.literal("admin-status") }).strict();
+const requestSchema = z.discriminatedUnion("action", [recordSchema, dashboardSchema, adminStatusSchema]);
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") return new Response("ok", { headers: responseHeaders });
@@ -52,6 +53,23 @@ Deno.serve(async (req) => {
 
   try {
     const supabaseUrl = requiredEnv("SUPABASE_URL");
+
+    if (parsed.data.action === "admin-status") {
+      const authHeader = req.headers.get("Authorization");
+      if (!authHeader?.startsWith("Bearer ")) return jsonResponse({ isAdmin: false });
+
+      const token = authHeader.slice("Bearer ".length);
+      const authClient = createClient(supabaseUrl, requiredEnv("SUPABASE_ANON_KEY"), {
+        global: { headers: { Authorization: authHeader } },
+        auth: { persistSession: false, autoRefreshToken: false },
+      });
+      const { data: claimsData, error: claimsError } = await authClient.auth.getClaims(token);
+      const email = claimsData?.claims?.email;
+      const adminEmail = requiredEnv("ADMIN_EMAIL").trim().toLowerCase();
+      const isAdmin = !claimsError && typeof email === "string" && email.trim().toLowerCase() === adminEmail;
+      return jsonResponse({ isAdmin });
+    }
+
     const serviceKey = requiredEnv("SUPABASE_SERVICE_ROLE_KEY");
     const serviceClient = createClient(supabaseUrl, serviceKey, {
       auth: { persistSession: false, autoRefreshToken: false },
