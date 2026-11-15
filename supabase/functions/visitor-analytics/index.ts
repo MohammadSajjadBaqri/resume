@@ -23,6 +23,7 @@ const recordSchema = z.object({
   countryName: z.string().trim().min(1).max(80),
   pagePath: z.string().max(50),
   durationSeconds: z.number().int().min(0).max(1800),
+  detailedConsent: z.boolean().optional(),
   newSession: z.boolean(),
 }).strict();
 

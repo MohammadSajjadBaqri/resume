@@ -16,7 +16,7 @@ export function detectVisitorLocation(): Promise<VisitorLocation | null> {
         "code" in parsed && typeof parsed.code === "string" &&
         "name" in parsed && typeof parsed.name === "string"
       ) {
-        return { countryCode: parsed.code, countryName: parsed.name };
+        return Promise.resolve({ countryCode: parsed.code, countryName: parsed.name });
       }
     }
   } catch {
