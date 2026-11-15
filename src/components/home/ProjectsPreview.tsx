@@ -4,9 +4,17 @@ import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, ArrowRight } from "lucide-react";
-import appPreview from "@/assets/upload/upload/apple1.png";
 
 const featuredProjects = [
+  {
+    title: "Agrisoter",
+    description: "AI-powered climate-resilient agriculture concept developed for the Oxford climate challenge",
+    url: "/projects/agrisoter",
+    tech: ["AI", "Agriculture"],
+    category: "Featured · Climate-tech",
+    highlight: "Featured",
+    isInternal: true,
+  },
   {
     title: "Flash Motorcycles",
     description: "A beautiful website for a motorcycle company with modern design",
@@ -53,28 +61,6 @@ export const ProjectsPreview = () => {
           <div className="neon-line max-w-xs mx-auto" />
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.55, delay: 0.12 }}
-          className="mx-auto mb-8 max-w-5xl"
-        >
-          <Link to="/projects/agrisoter" className="group grid overflow-hidden border border-primary/30 bg-muted/20 transition-colors hover:border-primary/60 md:grid-cols-[220px_1fr]">
-            <div className="flex h-48 items-center justify-center overflow-hidden bg-[#c9d8c0] md:h-full">
-              <img src={appPreview} alt="Agrisoter mobile app concept" className="h-full w-auto object-contain transition-transform duration-500 group-hover:scale-[1.03]" />
-            </div>
-            <div className="flex flex-col justify-center p-6 md:p-8">
-              <span className="font-display text-xs text-primary">FEATURED · CLIMATE-TECH</span>
-              <div className="mt-2 flex items-center justify-between gap-4">
-                <h3 className="font-display text-2xl font-semibold text-foreground">Agrisoter</h3>
-                <ArrowRight className="h-5 w-5 shrink-0 text-primary transition-transform group-hover:translate-x-1" />
-              </div>
-              <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">An AI-powered agriculture concept connecting soil readings and climate data to practical, localised guidance for farmers.</p>
-              <span className="mt-4 text-xs text-primary">Oxford Saïd Burjeel Holdings Climate Change Challenge</span>
-            </div>
-          </Link>
-        </motion.div>
-
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
           {featuredProjects.map((project, index) => (
             <motion.div
@@ -82,64 +68,39 @@ export const ProjectsPreview = () => {
               initial={{ opacity: 0, y: 30 }}
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: index * 0.1 }}
-              className={`glass-card p-6 hover-glow group block ${project.isDesign ? 'cursor-default' : ''}`}
-              {...(!project.isDesign && {
-                as: 'a',
-                href: project.url,
-                target: '_blank',
-                rel: 'noopener noreferrer',
-              })}
+              whileHover={project.isDesign ? undefined : { y: -7, scale: 1.02 }}
+              className={`glass-card p-6 hover-glow group relative overflow-hidden transition-all duration-300 ${project.isDesign ? 'cursor-default' : ''}`}
             >
-              {!project.isDesign ? (
-                <a href={project.url} target="_blank" rel="noopener noreferrer" className="block">
-                  <div className="flex items-center justify-between mb-4">
-                    <div>
-                      <span className="text-xs text-primary/70 font-display tracking-wider">{project.category}</span>
-                      <h3 className="font-display text-lg font-semibold text-foreground group-hover:text-primary transition-colors">
-                        {project.title}
-                      </h3>
-                    </div>
-                    <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors" />
-                  </div>
-                  <p className="text-muted-foreground text-sm mb-4">
-                    {project.description}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.tech.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2 py-1 text-xs bg-primary/10 border border-primary/30 rounded text-primary"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </a>
-              ) : (
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div>
-                      <span className="text-xs text-secondary/70 font-display tracking-wider">{project.category}</span>
-                      <h3 className="font-display text-lg font-semibold text-foreground">
-                        {project.title}
-                      </h3>
-                    </div>
-                  </div>
-                  <p className="text-muted-foreground text-sm mb-4">
-                    {project.description}
-                  </p>
-                  <div className="flex flex-wrap gap-2">
-                    {project.tech.map((tech) => (
-                      <span
-                        key={tech}
-                        className="px-2 py-1 text-xs bg-secondary/10 border border-secondary/30 rounded text-secondary"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+              {project.highlight && (
+                <motion.span
+                  className="absolute right-0 top-0 rounded-bl-lg border-b border-l border-primary/30 bg-gradient-to-r from-primary/30 to-secondary/30 px-3 py-1 font-display text-xs text-primary"
+                  animate={{ opacity: [0.7, 1, 0.7] }}
+                  transition={{ duration: 2, repeat: Infinity }}
+                >
+                  {project.highlight}
+                </motion.span>
               )}
+              {(() => {
+                const content = (
+                  <>
+                    <div className="mb-4 flex items-center justify-between gap-3 pr-16">
+                      <div>
+                        <span className="font-display text-xs tracking-wider text-primary/70">{project.category}</span>
+                        <h3 className="font-display text-lg font-semibold text-foreground transition-colors group-hover:text-primary">{project.title}</h3>
+                      </div>
+                      {project.isInternal ? <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-1 group-hover:text-primary" /> : <ExternalLink className="h-4 w-4 shrink-0 text-muted-foreground transition-colors group-hover:text-primary" />}
+                    </div>
+                    <p className="mb-4 text-sm text-muted-foreground">{project.description}</p>
+                    <div className="flex flex-wrap gap-2">
+                      {project.tech.map((tech) => <span key={tech} className="rounded border border-primary/30 bg-primary/10 px-2 py-1 text-xs text-primary">{tech}</span>)}
+                    </div>
+                  </>
+                );
+
+                if (project.isDesign) return <div>{content}</div>;
+                if (project.isInternal) return <Link to={project.url} className="block h-full">{content}</Link>;
+                return <a href={project.url} target="_blank" rel="noopener noreferrer" className="block h-full">{content}</a>;
+              })()}
             </motion.div>
           ))}
         </div>

@@ -21,7 +21,7 @@ export const ChatBot = () => {
     {
       role: "assistant",
       content:
-        "Hi, I'm **Noctior**, Sajjad's AI assistant. Ask me about his **projects**, **achievements**, **academics**, or how to **navigate** the site.",
+        "Hi, I'm **Noctior** (**NOCTIORV13**), created by Mohammad Sajjad Baqri. Ask me about his **projects**, **achievements**, **academics**, or how to **navigate** the site.",
     },
   ]);
   const [input, setInput] = useState("");

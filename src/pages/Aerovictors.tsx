@@ -3,7 +3,6 @@ import { ArrowLeft } from "lucide-react";
 import { Layout } from "@/components/layout/Layout";
 import { PresentationEmbed } from "@/components/projects/PresentationEmbed";
 import { RegionGatedVideo } from "@/components/projects/RegionGatedVideo";
-import presentationUrl from "@/assets/upload/upload/Aerovictors - presentation.pptx?url";
 
 const Aerovictors = () => (
   <Layout>
@@ -23,7 +22,7 @@ const Aerovictors = () => (
 
       <section className="py-12">
         <div className="container mx-auto max-w-5xl px-4">
-          <PresentationEmbed title="Aerovictors - presentation.pptx" fileUrl={presentationUrl} downloadName="Aerovictors - presentation.pptx" />
+          <PresentationEmbed title="Aerovictors presentation" fileUrl="/files/aerovictors-presentation.pptx" previewUrl="/files/aerovictors-presentation.pdf" downloadName="Aerovictors - presentation.pptx" />
         </div>
       </section>
 

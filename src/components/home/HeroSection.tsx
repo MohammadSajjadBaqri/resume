@@ -2,7 +2,6 @@ import { motion } from "framer-motion";
 import { Github, Mail, ChevronDown, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import profileImage from "@/assets/profile.png";
-import resumeUrl from "@/assets/upload/upload/Resume - Mohammad Sajjad Baqri.pdf?url";
 
 export const HeroSection = () => {
   return (
@@ -293,7 +292,7 @@ export const HeroSection = () => {
                 </a>
               </Button>
               <Button variant="outline" size="lg" asChild className="group border-primary/50 hover:bg-primary/10">
-                  <a href={resumeUrl} download="Mohammad_Sajjad_Baqri_Resume.pdf">
+                  <a href="/files/mohammad-sajjad-baqri-resume.pdf" download="Mohammad_Sajjad_Baqri_Resume.pdf">
                   <Download className="mr-2 h-5 w-5 group-hover:translate-y-0.5 transition-transform" />
                   Resume
                 </a>

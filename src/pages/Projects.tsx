@@ -1,9 +1,34 @@
 import { useState, useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { Layout } from "@/components/layout/Layout";
-import { Link } from "react-router-dom";
-import { ExternalLink, Code, Globe, Briefcase, Coffee, Download } from "lucide-react";
-import agrisoterPreview from "@/assets/upload/upload/apple1.png";
+import { ExternalLink, Code, Globe, Briefcase, Coffee, Download, Sprout } from "lucide-react";
+
+interface ProjectInfo {
+  title: string;
+  description: string;
+  url: string;
+  tech: string[];
+  highlight?: string;
+  internal?: boolean;
+}
+
+const climateProjects: ProjectInfo[] = [
+  {
+    title: "Agrisoter",
+    description: "AI-powered climate-resilient agriculture concept for the Oxford Saïd Burjeel Holdings Climate Change Challenge.",
+    url: "/projects/agrisoter",
+    tech: ["AI", "Climate-tech"],
+    highlight: "Featured",
+    internal: true,
+  },
+  {
+    title: "Aerovictors",
+    description: "Collaborative concept developed for the Oxford Climate Change Challenge.",
+    url: "/projects/aerovictors",
+    tech: ["Climate Challenge"],
+    internal: true,
+  },
+];
 
 const htmlProjects = [
   {
@@ -94,7 +119,7 @@ const otherProjects = [
   { title: "Religious Posters", description: "Designed religious posters for WE&WT trust for learning and practice.", tech: ["Photoshop"] },
 ];
 
-const ProjectCard = ({ project, index }: { project: typeof htmlProjects[0]; index: number }) => {
+const ProjectCard = ({ project, index }: { project: ProjectInfo; index: number }) => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-50px" });
   const [isHovered, setIsHovered] = useState(false);
@@ -120,8 +145,8 @@ const ProjectCard = ({ project, index }: { project: typeof htmlProjects[0]; inde
     <motion.a
       ref={ref}
       href={project.url}
-      target="_blank"
-      rel="noopener noreferrer"
+      target={project.internal ? undefined : "_blank"}
+      rel={project.internal ? undefined : "noopener noreferrer"}
       initial={{ opacity: 0, y: 30 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -220,33 +245,17 @@ const Projects = () => {
             />
           </motion.div>
 
-          <motion.section initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 }} className="mb-16">
+          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.15 }} className="mb-16">
             <div className="mb-8 flex items-center gap-3">
-              <div className="rounded-sm border border-primary/30 bg-primary/10 p-2 text-primary">01</div>
-              <h2 className="font-display text-2xl font-bold text-foreground">Climate projects</h2>
+              <motion.div className="rounded-lg border border-primary/30 bg-primary/10 p-2" whileHover={{ scale: 1.1, rotate: 5 }}>
+                <Sprout className="h-5 w-5 text-primary" />
+              </motion.div>
+              <h2 className="font-display text-2xl font-bold text-foreground">Climate Technology</h2>
             </div>
-            <div className="grid gap-5 lg:grid-cols-[1.4fr_0.8fr]">
-              <Link to="/projects/agrisoter" className="group grid overflow-hidden border border-primary/30 bg-muted/20 transition-colors hover:border-primary/60 sm:grid-cols-[180px_1fr]">
-                <div className="flex h-44 items-center justify-center overflow-hidden bg-[#c9d8c0] sm:h-full">
-                  <img src={agrisoterPreview} alt="Agrisoter mobile app prototype" className="h-full w-auto object-contain transition-transform duration-500 group-hover:scale-[1.03]" />
-                </div>
-                <div className="flex flex-col justify-center p-5">
-                  <span className="font-display text-xs text-primary">FEATURED PROPOSAL</span>
-                  <h3 className="mt-2 font-display text-xl font-semibold text-foreground group-hover:text-primary">Agrisoter</h3>
-                  <p className="mt-2 text-sm leading-6 text-muted-foreground">AI-powered climate-resilient agriculture, developed for the Oxford Saïd Burjeel Holdings Climate Change Challenge.</p>
-                  <span className="mt-4 inline-flex items-center gap-2 text-sm text-primary">Explore project <ExternalLink className="h-4 w-4" /></span>
-                </div>
-              </Link>
-              <Link to="/projects/aerovictors" className="group flex flex-col justify-between border border-border/60 p-6 transition-colors hover:border-primary/40">
-                <div>
-                  <span className="font-display text-xs text-muted-foreground">COLLABORATIVE PROJECT</span>
-                  <h3 className="mt-2 font-display text-xl font-semibold text-foreground group-hover:text-primary">Aerovictors</h3>
-                  <p className="mt-2 text-sm leading-6 text-muted-foreground">A team concept for the Oxford Climate Change Challenge.</p>
-                </div>
-                <span className="mt-6 inline-flex items-center gap-2 text-sm text-muted-foreground group-hover:text-primary">View presentation <ExternalLink className="h-4 w-4" /></span>
-              </Link>
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {climateProjects.map((project, index) => <ProjectCard key={project.title} project={project} index={index} />)}
             </div>
-          </motion.section>
+          </motion.div>
 
           {/* HTML Projects */}
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="mb-16">

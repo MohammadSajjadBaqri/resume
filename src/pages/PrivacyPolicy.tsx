@@ -30,7 +30,7 @@ const PrivacyPolicy = () => (
           <section>
             <h2 className="mb-2 font-display text-lg font-semibold text-foreground">Third-party services</h2>
             <p>
-              Information may be transmitted to service providers that help operate this website, including ipapi.co for location estimation, Supabase and Lovable for hosting, authentication, database and AI services, Google Forms for messages submitted through the contact form, Microsoft Office web viewer for embedded presentations, and YouTube when a project video is played. These providers may process technical information, including IP addresses, under their own privacy policies and retention practices. The website does not control their independent processing.
+              Information may be transmitted to service providers that help operate this website, including ipapi.co for location estimation, Supabase and Lovable for hosting, authentication, database and AI services, Google Forms for messages submitted through the contact form, and YouTube when a project video is played. These providers may process technical information, including IP addresses, under their own privacy policies and retention practices. The website does not control their independent processing.
             </p>
           </section>
 

@@ -1,20 +1,13 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Camera, Languages, MessageCircle, Mic, Sprout } from "lucide-react";
+import { motion } from "framer-motion";
 import { Layout } from "@/components/layout/Layout";
 import { PresentationEmbed } from "@/components/projects/PresentationEmbed";
 import { RegionGatedVideo } from "@/components/projects/RegionGatedVideo";
-import apple1 from "@/assets/upload/upload/apple1.png";
-import apple2 from "@/assets/upload/upload/apple2.png";
-import apple3 from "@/assets/upload/upload/apple3.png";
-import apple4 from "@/assets/upload/upload/apple4.png";
-import apple5 from "@/assets/upload/upload/apple5.png";
-import apple6 from "@/assets/upload/upload/apple6.png";
-import apple7 from "@/assets/upload/upload/apple7.png";
 import flowchart from "@/assets/upload/upload/Agrisoter Algorithm Flowchart.png";
-import presentationUrl from "@/assets/upload/upload/Agrisoter - presentation.pptx?url";
 
-const prototypeScreens = [apple1, apple2, apple3, apple4, apple5, apple6, apple7];
+const prototypeScreens = Array.from({ length: 7 }, (_, index) => `/images/agrisoter/apple${index + 1}.png`);
 
 const capabilities = [
   { icon: Sprout, title: "Crop recommendations", description: "Match crop choices to soil conditions and local climate patterns." },
@@ -41,6 +34,16 @@ const impact = [
 
 const Agrisoter = () => {
   const [activeScreen, setActiveScreen] = useState(0);
+
+  useEffect(() => {
+    prototypeScreens.forEach((source) => {
+      const image = new Image();
+      image.fetchPriority = "low";
+      image.src = source;
+      void image.decode().catch(() => undefined);
+    });
+  }, []);
+
   const changeScreen = (direction: number) => {
     setActiveScreen((current) => (current + direction + prototypeScreens.length) % prototypeScreens.length);
   };
@@ -82,7 +85,7 @@ const Agrisoter = () => {
               </div>
               <span className="text-xs text-muted-foreground">PowerPoint viewer</span>
             </div>
-            <PresentationEmbed title="Agrisoter - presentation.pptx" fileUrl={presentationUrl} downloadName="Agrisoter - presentation.pptx" />
+            <PresentationEmbed title="Agrisoter presentation" fileUrl="/files/agrisoter-presentation.pptx" previewUrl="/files/agrisoter-presentation.pdf" downloadName="Agrisoter - presentation.pptx" />
           </div>
         </section>
 
@@ -217,8 +220,17 @@ const Agrisoter = () => {
               </div>
             </div>
             <div className="flex justify-center lg:justify-end">
-              <div className="w-full max-w-[310px] overflow-hidden">
-                <img src={prototypeScreens[activeScreen]} alt={`Agrisoter mobile app prototype screen ${activeScreen + 1}`} className="h-auto w-full" loading="lazy" />
+              <div className="relative aspect-[1182/2426] w-full max-w-[310px] overflow-hidden">
+                <motion.img
+                  key={activeScreen}
+                  src={prototypeScreens[activeScreen]}
+                  alt={`Agrisoter mobile app prototype screen ${activeScreen + 1}`}
+                  className="absolute inset-0 h-full w-full object-contain"
+                  initial={{ opacity: 0.72 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ duration: 0.16, ease: "easeOut" }}
+                  draggable={false}
+                />
               </div>
             </div>
           </div>
