@@ -13,6 +13,8 @@ import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 import Admin from "./pages/Admin";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
+import Agrisoter from "./pages/Agrisoter";
+import Aerovictors from "./pages/Aerovictors";
 import { VisitorTracker } from "./components/analytics/VisitorTracker";
 
 const queryClient = new QueryClient();
@@ -59,6 +61,8 @@ const AnimatedRoutes = () => {
           
           <Route path="/contact" element={<Contact />} />
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/projects/agrisoter" element={<Agrisoter />} />
+          <Route path="/projects/aerovictors" element={<Aerovictors />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="*" element={<NotFound />} />
         </Routes>

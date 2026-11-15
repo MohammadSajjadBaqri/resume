@@ -10,6 +10,9 @@ describe("visitor privacy rules", () => {
 
   it("accepts only public portfolio page paths", () => {
     expect(isAllowedVisitorPath("/academics")).toBe(true);
+    expect(isAllowedVisitorPath("/projects/agrisoter")).toBe(true);
+    expect(isAllowedVisitorPath("/projects/aerovictors")).toBe(true);
+    expect(isAllowedVisitorPath("/privacy-policy")).toBe(true);
     expect(isAllowedVisitorPath("/admin")).toBe(false);
     expect(isAllowedVisitorPath("/unknown")).toBe(false);
   });

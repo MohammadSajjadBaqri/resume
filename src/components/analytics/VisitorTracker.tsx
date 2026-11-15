@@ -1,16 +1,14 @@
 import { useCallback, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
+import { detectVisitorLocation } from "@/lib/visitor-location";
 
-const COUNTRY_KEY = "visitor-analytics-country-v1";
 const SESSION_KEY = "visitor-analytics-session-v1";
 const TRACKED_KEY = "visitor-analytics-session-sent-v1";
-const ALLOWED_PATHS = new Set(["/", "/academics", "/projects", "/achievements", "/contact"]);
-
-interface CountryInfo {
-  code: string;
-  name: string;
-}
+const ALLOWED_PATHS = new Set([
+  "/", "/academics", "/projects", "/projects/agrisoter", "/projects/aerovictors",
+  "/achievements", "/contact", "/privacy-policy",
+]);
 
 function getSessionId(): string {
   const stored = window.sessionStorage.getItem(SESSION_KEY);
@@ -20,39 +18,12 @@ function getSessionId(): string {
   return id;
 }
 
-async function detectCountry(): Promise<CountryInfo | null> {
-  try {
-    const cached = window.sessionStorage.getItem(COUNTRY_KEY);
-    if (cached) {
-      const parsed: unknown = JSON.parse(cached);
-      if (
-        typeof parsed === "object" && parsed !== null &&
-        "code" in parsed && typeof parsed.code === "string" &&
-        "name" in parsed && typeof parsed.name === "string"
-      ) return { code: parsed.code, name: parsed.name };
-    }
-
-    const response = await fetch("https://ipapi.co/json/", { headers: { Accept: "application/json" } });
-    if (!response.ok) return null;
-    const payload: unknown = await response.json();
-    if (typeof payload !== "object" || payload === null || !("country_code" in payload) || !("country_name" in payload)) return null;
-    const code = payload.country_code;
-    const name = payload.country_name;
-    if (typeof code !== "string" || !/^[A-Za-z]{2}$/.test(code) || typeof name !== "string" || !name.trim()) return null;
-    const result = { code: code.toUpperCase(), name: name.trim().slice(0, 80) };
-    window.sessionStorage.setItem(COUNTRY_KEY, JSON.stringify(result));
-    return result;
-  } catch {
-    return null;
-  }
-}
-
 export const VisitorTracker = () => {
   const { pathname } = useLocation();
 
   const record = useCallback(async (path: string, seconds: number) => {
     if (!ALLOWED_PATHS.has(path)) return;
-    const country = await detectCountry();
+    const country = await detectVisitorLocation();
     if (!country) return;
 
     const sessionId = getSessionId();
@@ -63,8 +34,8 @@ export const VisitorTracker = () => {
       body: {
         action: "record",
         sessionId,
-        countryCode: country.code,
-        countryName: country.name,
+        countryCode: country.countryCode,
+        countryName: country.countryName,
         pagePath: path,
         durationSeconds: Math.max(0, Math.min(1800, Math.floor(seconds))),
         newSession: !wasTracked,

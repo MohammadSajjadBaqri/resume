@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ExternalLink, ArrowRight } from "lucide-react";
+import appPreview from "@/assets/upload/upload/apple1.png";
 
 const featuredProjects = [
   {
@@ -50,6 +51,28 @@ export const ProjectsPreview = () => {
             <span className="gradient-text">Featured Projects</span>
           </h2>
           <div className="neon-line max-w-xs mx-auto" />
+        </motion.div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={isInView ? { opacity: 1, y: 0 } : {}}
+          transition={{ duration: 0.55, delay: 0.12 }}
+          className="mx-auto mb-8 max-w-5xl"
+        >
+          <Link to="/projects/agrisoter" className="group grid overflow-hidden border border-primary/30 bg-muted/20 transition-colors hover:border-primary/60 md:grid-cols-[220px_1fr]">
+            <div className="flex h-48 items-center justify-center overflow-hidden bg-[#c9d8c0] md:h-full">
+              <img src={appPreview} alt="Agrisoter mobile app concept" className="h-full w-auto object-contain transition-transform duration-500 group-hover:scale-[1.03]" />
+            </div>
+            <div className="flex flex-col justify-center p-6 md:p-8">
+              <span className="font-display text-xs text-primary">FEATURED · CLIMATE-TECH</span>
+              <div className="mt-2 flex items-center justify-between gap-4">
+                <h3 className="font-display text-2xl font-semibold text-foreground">Agrisoter</h3>
+                <ArrowRight className="h-5 w-5 shrink-0 text-primary transition-transform group-hover:translate-x-1" />
+              </div>
+              <p className="mt-2 max-w-2xl text-sm leading-6 text-muted-foreground">An AI-powered agriculture concept connecting soil readings and climate data to practical, localised guidance for farmers.</p>
+              <span className="mt-4 text-xs text-primary">Oxford Saïd Burjeel Holdings Climate Change Challenge</span>
+            </div>
+          </Link>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">

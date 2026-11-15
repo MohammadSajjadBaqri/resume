@@ -40,7 +40,7 @@ BEGIN
      OR normalized_name IS NULL
      OR char_length(normalized_name) < 1
      OR char_length(normalized_name) > 80
-     OR _page_path !~ '^/(|academics|projects|achievements|contact)$'
+    OR _page_path !~ '^/(|academics|projects|projects/agrisoter|projects/aerovictors|achievements|contact|privacy-policy)$'
      OR _duration_seconds IS NULL
      OR _duration_seconds < 0
      OR _duration_seconds > 1800 THEN

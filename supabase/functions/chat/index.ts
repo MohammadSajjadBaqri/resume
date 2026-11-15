@@ -115,6 +115,8 @@ Year-by-year academic record (year | grade | school | score):
 - Pound to Kilogram Converter
 
 ## Other Projects
+- Agrisoter — AI-powered climate-resilient agriculture concept, developed collaboratively for the Oxford Saïd Burjeel Holdings Climate Change Challenge.
+- Aerovictors — Collaborative concept developed for the Oxford Climate Change Challenge.
 - Windows 11 Wallpapers — Custom wallpapers in Adobe Photoshop.
 - Religious Posters — Designed for WE&WT trust.
 - Numerous graphics, posters and thumbnails (graphic design work).
@@ -150,6 +152,8 @@ Full pages:
 - Home: [/](/)
 - Academics: [/academics](/academics)
 - Projects: [/projects](/projects)
+- Agrisoter: [/projects/agrisoter](/projects/agrisoter)
+- Aerovictors: [/projects/aerovictors](/projects/aerovictors)
 - Achievements: [/achievements](/achievements)
 - Contact: [/contact](/contact)
 Homepage sections (scroll links):

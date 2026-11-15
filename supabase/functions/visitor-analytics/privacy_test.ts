@@ -9,6 +9,9 @@ Deno.test("detailed analytics are limited to Singapore and Hong Kong", () => {
 
 Deno.test("visitor events accept only public portfolio paths", () => {
   assertEquals(isAllowedVisitorPath("/academics"), true);
+  assertEquals(isAllowedVisitorPath("/projects/agrisoter"), true);
+  assertEquals(isAllowedVisitorPath("/projects/aerovictors"), true);
+  assertEquals(isAllowedVisitorPath("/privacy-policy"), true);
   assertEquals(isAllowedVisitorPath("/admin"), false);
   assertEquals(isAllowedVisitorPath("/missing"), false);
 });

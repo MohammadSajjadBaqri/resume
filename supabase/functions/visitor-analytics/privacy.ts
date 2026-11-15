@@ -3,5 +3,8 @@ export function shouldStoreDetails(countryCode: string): boolean {
 }
 
 export function isAllowedVisitorPath(path: string): boolean {
-  return ["/", "/academics", "/projects", "/achievements", "/contact"].includes(path);
+  return [
+    "/", "/academics", "/projects", "/projects/agrisoter", "/projects/aerovictors",
+    "/achievements", "/contact", "/privacy-policy",
+  ].includes(path);
 }
