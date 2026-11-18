@@ -1,7 +1,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2";
 import { z } from "npm:zod@3.25.76";
 import { corsHeaders } from "npm:@supabase/supabase-js@2/cors";
-import { isAllowedVisitorPath, shouldStoreDetails } from "./privacy.ts";
+import { normalizeVisitorPath, shouldStoreDetails } from "./privacy.ts";
 
 const responseHeaders = { ...corsHeaders, "Content-Type": "application/json" };
 const allowedOrigins = Deno.env.get("ALLOWED_ORIGINS");
@@ -77,13 +77,14 @@ Deno.serve(async (req) => {
 
     if (parsed.data.action === "record") {
       const input = parsed.data;
-      if (!isAllowedVisitorPath(input.pagePath)) return jsonResponse({ error: "Invalid page path" }, 400);
+      const pagePath = normalizeVisitorPath(input.pagePath);
+      if (!pagePath) return jsonResponse({ error: "Invalid page path" }, 400);
       const detailed = shouldStoreDetails(input.countryCode);
       const { error } = await serviceClient.rpc("record_visitor_session", {
         _session_id: input.sessionId,
         _country_code: input.countryCode.toUpperCase(),
         _country_name: input.countryName,
-        _page_path: input.pagePath,
+        _page_path: pagePath,
         _duration_seconds: input.durationSeconds,
         _detailed: detailed,
         _is_new_session: input.newSession ?? false,

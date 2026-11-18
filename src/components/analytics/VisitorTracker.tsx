@@ -2,15 +2,10 @@ import { useCallback, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { detectVisitorLocation } from "@/lib/visitor-location";
-import { shouldStoreDetails } from "@/lib/visitor-privacy";
+import { normalizeVisitorPath, shouldStoreDetails } from "@/lib/visitor-privacy";
 
 const SESSION_KEY = "visitor-analytics-session-v1";
 const TRACKED_KEY = "visitor-analytics-session-sent-v1";
-const ALLOWED_PATHS = new Set([
-  "/", "/academics", "/projects", "/projects/agrisoter", "/projects/aerovictors",
-  "/achievements", "/contact", "/privacy-policy",
-]);
-
 function getSessionId(): string {
   const stored = window.sessionStorage.getItem(SESSION_KEY);
   if (stored) return stored;
@@ -23,7 +18,8 @@ export const VisitorTracker = () => {
   const { pathname } = useLocation();
 
   const record = useCallback(async (path: string, seconds: number) => {
-    if (!ALLOWED_PATHS.has(path)) return;
+    const pagePath = normalizeVisitorPath(path);
+    if (!pagePath) return;
     const country = await detectVisitorLocation();
     if (!country) return;
 
@@ -37,7 +33,7 @@ export const VisitorTracker = () => {
         sessionId,
         countryCode: country.countryCode,
         countryName: country.countryName,
-        pagePath: path,
+        pagePath,
         durationSeconds: Math.max(0, Math.min(1800, Math.floor(seconds))),
         detailedConsent: shouldStoreDetails(country.countryCode),
         newSession: !wasTracked,
@@ -49,22 +45,23 @@ export const VisitorTracker = () => {
   }, []);
 
   useEffect(() => {
-    if (!ALLOWED_PATHS.has(pathname)) return;
+    const pagePath = normalizeVisitorPath(pathname);
+    if (!pagePath) return;
     let lastSentAt = Date.now();
-    void record(pathname, 0);
+    void record(pagePath, 0);
 
     const timer = window.setInterval(() => {
       const now = Date.now();
       const elapsed = Math.floor((now - lastSentAt) / 1000);
       if (elapsed >= 10) {
         lastSentAt = now;
-        void record(pathname, elapsed);
+        void record(pagePath, elapsed);
       }
     }, 15000);
 
     const flush = () => {
       const elapsed = Math.floor((Date.now() - lastSentAt) / 1000);
-      if (elapsed > 0) void record(pathname, elapsed);
+      if (elapsed > 0) void record(pagePath, elapsed);
     };
     window.addEventListener("pagehide", flush);
     return () => {

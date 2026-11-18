@@ -3,10 +3,16 @@ export function shouldStoreDetails(countryCode: string): boolean {
 }
 
 export function isAllowedVisitorPath(path: string): boolean {
-  return [
+  return normalizeVisitorPath(path) !== null;
+}
+
+export function normalizeVisitorPath(path: string): string | null {
+  const allowedPaths = [
     "/", "/academics", "/projects", "/projects/agrisoter", "/projects/aerovictors",
     "/achievements", "/contact", "/privacy-policy",
-  ].includes(path);
+  ];
+  const normalizedPath = path === "/" ? path : path.replace(/\/+$/, "");
+  return allowedPaths.includes(normalizedPath) ? normalizedPath : null;
 }
 
 export function clampDurationSeconds(seconds: number): number {

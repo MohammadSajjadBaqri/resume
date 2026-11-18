@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { clampDurationSeconds, isAllowedVisitorPath, shouldStoreDetails } from "./visitor-privacy";
+import { clampDurationSeconds, isAllowedVisitorPath, normalizeVisitorPath, shouldStoreDetails } from "./visitor-privacy";
 
 describe("visitor privacy rules", () => {
   it("stores detailed analytics only for Singapore and Hong Kong visitors", () => {
@@ -13,7 +13,10 @@ describe("visitor privacy rules", () => {
     expect(isAllowedVisitorPath("/projects/agrisoter")).toBe(true);
     expect(isAllowedVisitorPath("/projects/aerovictors")).toBe(true);
     expect(isAllowedVisitorPath("/privacy-policy")).toBe(true);
+    expect(normalizeVisitorPath("/academics/")).toBe("/academics");
+    expect(normalizeVisitorPath("/projects/agrisoter/")).toBe("/projects/agrisoter");
     expect(isAllowedVisitorPath("/admin")).toBe(false);
+    expect(isAllowedVisitorPath("/admin/")).toBe(false);
     expect(isAllowedVisitorPath("/unknown")).toBe(false);
   });
 

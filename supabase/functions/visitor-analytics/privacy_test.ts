@@ -1,5 +1,5 @@
 import { assertEquals } from "https://deno.land/std@0.224.0/assert/mod.ts";
-import { isAllowedVisitorPath, shouldStoreDetails } from "./privacy.ts";
+import { isAllowedVisitorPath, normalizeVisitorPath, shouldStoreDetails } from "./privacy.ts";
 
 Deno.test("detailed analytics are limited to Singapore and Hong Kong", () => {
   assertEquals(shouldStoreDetails("SG"), true);
@@ -12,6 +12,9 @@ Deno.test("visitor events accept only public portfolio paths", () => {
   assertEquals(isAllowedVisitorPath("/projects/agrisoter"), true);
   assertEquals(isAllowedVisitorPath("/projects/aerovictors"), true);
   assertEquals(isAllowedVisitorPath("/privacy-policy"), true);
+  assertEquals(normalizeVisitorPath("/academics/"), "/academics");
+  assertEquals(normalizeVisitorPath("/projects/agrisoter/"), "/projects/agrisoter");
   assertEquals(isAllowedVisitorPath("/admin"), false);
+  assertEquals(isAllowedVisitorPath("/admin/"), false);
   assertEquals(isAllowedVisitorPath("/missing"), false);
 });
