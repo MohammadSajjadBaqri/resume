@@ -81,7 +81,7 @@ const TimelineItem = ({ item, index }: { item: typeof academicHistory[0]; index:
         </div>
       </div>
       
-      {/* Timeline dot */}
+      {/* Timeline marker */}
       <div className={`hidden md:block absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-4 h-4 rounded-full border-2 ${
         item.status === "record" ? "bg-amber-500 border-amber-400" :
         item.status === "ongoing" ? "bg-secondary border-secondary" : "bg-primary border-primary"
@@ -95,7 +95,7 @@ const Academics = () => {
     <Layout>
       <section className="py-20 min-h-screen">
         <div className="container mx-auto px-4">
-          {/* Header */}
+          {/* Page intro */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -114,7 +114,7 @@ const Academics = () => {
             </p>
           </motion.div>
 
-          {/* Education Section */}
+          {/* Schools at a glance */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -151,9 +151,9 @@ const Academics = () => {
             </div>
           </motion.div>
 
-          {/* Timeline */}
+          {/* Grades over the years */}
           <div className="relative">
-            {/* Timeline line */}
+            {/* The timeline spine */}
             <div className="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-primary via-secondary to-primary" />
             
             <div className="space-y-8">

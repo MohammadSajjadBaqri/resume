@@ -81,7 +81,7 @@ export const TestimonialsSection = () => {
     setIndex(i);
   }, []);
 
-  // Everlasting auto-advance; pauses on hover/focus, when off-screen, or for reduced motion.
+  // Cycle quotes, but pause on hover, focus, off-screen, or reduced motion.
   useEffect(() => {
     if (!isInView || paused || prefersReducedMotion) return;
     const t = setInterval(() => {
@@ -96,10 +96,10 @@ export const TestimonialsSection = () => {
 
   return (
     <section id="testimonials" className="py-20 relative overflow-hidden">
-      {/* Background effects */}
+      {/* Set the scene */}
       <div className="absolute inset-0 cyber-grid opacity-30" />
 
-      {/* Floating orbs */}
+      {/* Soft floating glows */}
       {[...Array(5)].map((_, i) => (
         <motion.div
           key={i}
@@ -124,7 +124,7 @@ export const TestimonialsSection = () => {
       ))}
 
       <div className="container mx-auto px-4 relative z-10">
-        {/* Header */}
+        {/* Section intro */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -140,7 +140,7 @@ export const TestimonialsSection = () => {
           <div className="neon-line max-w-xs mx-auto" />
         </motion.div>
 
-        {/* Carousel */}
+        {/* Quote carousel */}
         <div
           ref={ref}
           className="max-w-3xl mx-auto"
@@ -164,7 +164,7 @@ export const TestimonialsSection = () => {
                   transition={{ duration: 0.45, ease: "easeOut" }}
                   className="glass-card-futuristic relative p-8 md:p-10"
                 >
-                  {/* Quote badge */}
+                  {/* Quote marker */}
                   <div
                     className="absolute -top-4 left-8 w-10 h-10 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center shadow-lg"
                     style={{ boxShadow: "0 0 20px hsl(180 100% 50% / 0.4)" }}
@@ -172,7 +172,7 @@ export const TestimonialsSection = () => {
                     <Quote className="w-5 h-5 text-background" />
                   </div>
 
-                  {/* Text */}
+                  {/* The testimonial */}
                   <div className="mt-6 mb-6">
                     <p
                       className={`text-foreground/90 leading-relaxed ${
@@ -197,7 +197,7 @@ export const TestimonialsSection = () => {
                     )}
                   </div>
 
-                  {/* Author */}
+                  {/* Who said it */}
                   <div className="border-t border-primary/20 pt-4 flex items-center justify-between gap-4">
                     <div>
                       <p className="font-display font-semibold text-primary">
@@ -210,14 +210,14 @@ export const TestimonialsSection = () => {
                     </p>
                   </div>
 
-                  {/* Decorative corners */}
+                  {/* Corner accents */}
                   <div className="absolute top-0 right-0 w-16 h-16 border-t-2 border-r-2 border-primary/20 rounded-tr-xl opacity-50" />
                   <div className="absolute bottom-0 left-0 w-16 h-16 border-b-2 border-l-2 border-secondary/20 rounded-bl-xl opacity-50" />
                 </motion.div>
               </AnimatePresence>
             </div>
 
-            {/* Manual controls */}
+            {/* Jump between quotes */}
             <div className="mt-6 flex items-center justify-center gap-6">
               <button
                 onClick={() => go(-1)}
@@ -227,7 +227,7 @@ export const TestimonialsSection = () => {
                 <ChevronLeft className="w-5 h-5" />
               </button>
 
-              {/* Dot indicators */}
+              {/* Quote shortcuts */}
               <div className="flex items-center gap-2" role="tablist" aria-label="Choose testimonial">
                 {testimonials.map((t, i) => (
                   <button

@@ -60,7 +60,7 @@ export const ParticleBackground = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
       
       particlesRef.current.forEach((particle, i) => {
-        // Mouse interaction
+        // Let the pointer nudge nearby particles
         const dx = mouseRef.current.x - particle.x;
         const dy = mouseRef.current.y - particle.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
@@ -71,27 +71,27 @@ export const ParticleBackground = () => {
           particle.vy -= (dy / dist) * force * 0.02;
         }
 
-        // Update position
+        // Move each particle along
         particle.x += particle.vx;
         particle.y += particle.vy;
 
-        // Apply friction
+        // Slow the drift over time
         particle.vx *= 0.99;
         particle.vy *= 0.99;
 
-        // Wrap around edges
+        // Loop particles back around
         if (particle.x < 0) particle.x = canvas.width;
         if (particle.x > canvas.width) particle.x = 0;
         if (particle.y < 0) particle.y = canvas.height;
         if (particle.y > canvas.height) particle.y = 0;
 
-        // Draw particle
+        // Paint the dots
         ctx.beginPath();
         ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
         ctx.fillStyle = `hsla(180, 100%, 50%, ${particle.opacity})`;
         ctx.fill();
 
-        // Draw connections
+        // Connect nearby dots
         particlesRef.current.slice(i + 1).forEach((other) => {
           const dx = particle.x - other.x;
           const dy = particle.y - other.y;
@@ -163,7 +163,7 @@ export const NeonRings = () => {
 export const FloatingOrbs = () => {
   return (
     <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
-      {/* Purple orb */}
+      {/* Purple glow */}
       <motion.div
         className="absolute w-96 h-96 rounded-full"
         style={{
@@ -182,7 +182,7 @@ export const FloatingOrbs = () => {
           ease: "linear",
         }}
       />
-      {/* Cyan orb */}
+      {/* Cyan glow */}
       <motion.div
         className="absolute w-80 h-80 rounded-full"
         style={{
@@ -201,7 +201,7 @@ export const FloatingOrbs = () => {
           ease: "linear",
         }}
       />
-      {/* Blue orb */}
+      {/* Blue glow */}
       <motion.div
         className="absolute w-64 h-64 rounded-full"
         style={{

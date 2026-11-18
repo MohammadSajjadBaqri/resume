@@ -221,7 +221,7 @@ const Projects = () => {
     <Layout>
       <section className="py-20 min-h-screen">
         <div className="container mx-auto px-4">
-          {/* Header */}
+          {/* Page intro */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -257,7 +257,7 @@ const Projects = () => {
             </div>
           </motion.div>
 
-          {/* HTML Projects */}
+          {/* Personal websites */}
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.2 }} className="mb-16">
             <div className="flex items-center gap-3 mb-8">
               <motion.div className="p-2 rounded-lg bg-primary/10 border border-primary/30" whileHover={{ scale: 1.1, rotate: 5 }}>
@@ -272,7 +272,7 @@ const Projects = () => {
             </div>
           </motion.div>
 
-          {/* Java Projects */}
+          {/* Java apps */}
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.3 }} className="mb-16">
             <div className="flex items-center gap-3 mb-8">
               <motion.div className="p-2 rounded-lg bg-amber-500/10 border border-amber-500/30" whileHover={{ scale: 1.1, rotate: -5 }}>
@@ -313,7 +313,7 @@ const Projects = () => {
             </div>
           </motion.div>
 
-          {/* Professional Work */}
+          {/* WordPress work */}
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="mb-16">
             <div className="flex items-center gap-3 mb-8">
               <motion.div className="p-2 rounded-lg bg-secondary/10 border border-secondary/30" whileHover={{ scale: 1.1, rotate: -5 }}>
@@ -354,7 +354,7 @@ const Projects = () => {
             </div>
           </motion.div>
 
-          {/* Other Projects */}
+          {/* A few more things */}
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.6 }}>
             <div className="flex items-center gap-3 mb-8">
               <motion.div className="p-2 rounded-lg bg-muted border border-border" whileHover={{ scale: 1.1 }}>

@@ -8,7 +8,7 @@ const resumeUrl = `${import.meta.env.BASE_URL}files/mohammad-sajjad-baqri-resume
 export const HeroSection = () => {
   return (
     <section className="min-h-screen flex items-center justify-center relative overflow-hidden">
-      {/* Animated gradient background */}
+      {/* Keep the hero glow moving */}
       <motion.div
         className="absolute inset-0 opacity-30"
         style={{
@@ -25,7 +25,7 @@ export const HeroSection = () => {
         }}
       />
 
-      {/* Floating particles effect */}
+      {/* A few particles drifting around */}
       <div className="absolute inset-0 overflow-hidden">
         {[...Array(30)].map((_, i) => (
           <motion.div
@@ -53,9 +53,9 @@ export const HeroSection = () => {
         ))}
       </div>
 
-      {/* Right side decorative elements */}
+      {/* Extra shapes on the right */}
       <div className="absolute right-0 top-0 bottom-0 w-1/3 hidden lg:block overflow-hidden">
-        {/* Hexagonal grid pattern */}
+        {/* A little hex-grid texture */}
         <svg className="absolute inset-0 w-full h-full opacity-10" viewBox="0 0 100 100" preserveAspectRatio="none">
           <defs>
             <pattern id="hex" width="20" height="23" patternUnits="userSpaceOnUse" patternTransform="scale(0.5)">
@@ -65,7 +65,7 @@ export const HeroSection = () => {
           <rect width="100%" height="100%" fill="url(#hex)" />
         </svg>
         
-        {/* Floating geometric shapes */}
+        {/* Shapes drifting in the background */}
         <motion.div
           className="absolute top-1/4 right-10 w-32 h-32 border border-primary/30 rounded-2xl"
           animate={{ 
@@ -93,7 +93,7 @@ export const HeroSection = () => {
             style={{ boxShadow: "0 0 20px hsl(180 100% 50% / 0.15)" }} />
         </motion.div>
         
-        {/* Glowing orbs */}
+        {/* Soft glow effects */}
         <motion.div
           className="absolute top-1/3 right-1/4 w-40 h-40 rounded-full"
           style={{ background: "radial-gradient(circle, hsl(180 100% 50% / 0.15) 0%, transparent 70%)" }}
@@ -107,7 +107,7 @@ export const HeroSection = () => {
           transition={{ duration: 5, repeat: Infinity, delay: 1 }}
         />
 
-        {/* Animated lines */}
+        {/* Quick light streaks */}
         <motion.div
           className="absolute top-1/2 right-0 w-48 h-px bg-gradient-to-l from-primary/50 to-transparent"
           animate={{ scaleX: [0, 1, 0], x: [0, -50, 0] }}
@@ -122,7 +122,7 @@ export const HeroSection = () => {
 
       <div className="container mx-auto px-4 py-20 relative z-10">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
-          {/* Profile Image with 3D effects */}
+          {/* Give the profile pic a little depth */}
           <motion.div
             initial={{ opacity: 0, scale: 0.8, rotateY: -30 }}
             animate={{ opacity: 1, scale: 1, rotateY: 0 }}
@@ -130,7 +130,7 @@ export const HeroSection = () => {
             className="relative perspective-1000"
           >
             <div className="relative">
-              {/* Pulsing neon rings */}
+              {/* Neon rings with a slow pulse */}
               {[...Array(3)].map((_, i) => (
                 <motion.div
                   key={i}
@@ -151,7 +151,7 @@ export const HeroSection = () => {
                 />
               ))}
 
-              {/* Glow effect */}
+              {/* Soft glow behind the image */}
               <motion.div
                 className="absolute inset-0 bg-gradient-to-br from-primary/40 via-secondary/20 to-primary/40 rounded-2xl blur-3xl"
                 animate={{
@@ -160,7 +160,7 @@ export const HeroSection = () => {
                 transition={{ duration: 3, repeat: Infinity }}
               />
 
-              {/* Image container with 3D rotation */}
+              {/* Let the image float with a gentle 3D tilt */}
               <motion.div
                 className="relative w-64 h-80 md:w-80 md:h-96 rounded-2xl overflow-hidden"
                 style={{
@@ -186,7 +186,7 @@ export const HeroSection = () => {
                   alt="Mohammad Sajjad Baqri"
                   className="w-full h-full object-cover"
                 />
-                {/* Holographic overlay */}
+                {/* A quick holo-style shine */}
                 <motion.div
                   className="absolute inset-0"
                   style={{
@@ -202,11 +202,11 @@ export const HeroSection = () => {
                     ease: "linear",
                   }}
                 />
-                {/* Bottom gradient */}
+                {/* Fade out the bottom edge */}
                 <div className="absolute inset-0 bg-gradient-to-t from-background/90 via-background/20 to-transparent" />
               </motion.div>
 
-              {/* Decorative HUD elements */}
+              {/* A few HUD-style accents */}
               <motion.div
                 className="absolute -top-6 -right-6 w-12 h-12 border-2 border-primary/50 rounded-lg"
                 animate={{ rotate: 360 }}
@@ -227,7 +227,7 @@ export const HeroSection = () => {
             </div>
           </motion.div>
 
-          {/* Content */}
+          {/* Intro, quick summary, and links */}
           <div className="flex-1 text-center lg:text-left">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
@@ -252,7 +252,7 @@ export const HeroSection = () => {
               <span className="gradient-text-secondary">Sajjad Baqri</span>
             </motion.h1>
 
-            {/* Personal summary */}
+            {/* The short version of me */}
             <motion.p
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
@@ -305,7 +305,7 @@ export const HeroSection = () => {
 
       </div>
 
-      {/* Scroll indicator - positioned much lower */}
+      {/* A small nudge to keep scrolling */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}

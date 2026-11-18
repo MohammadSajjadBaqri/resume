@@ -25,7 +25,6 @@
     <a href="#leadership--interests">Leadership</a> ·
     <a href="#skills--languages">Skills</a> ·
     <a href="#projects--work">Projects</a> ·
-    <a href="#run-it-locally">Run locally</a>
   </p>
 </details>
 
@@ -134,79 +133,6 @@ I have worked on websites for WE&amp;WT Trust, including [Quran TV](https://qura
 </details>
 
 <p align="right"><a href="#top">Back to top ↑</a></p>
-
-## The portfolio
-
-This repository contains the code for my responsive portfolio website, styled with a futuristic cyan-and-violet palette.
-
-<p>
-  <img src="https://img.shields.io/badge/React-20232A?style=flat-square&logo=react&logoColor=61DAFB" alt="React" />
-  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white" alt="TypeScript" />
-  <img src="https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite" />
-  <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=flat-square&logo=tailwindcss&logoColor=white" alt="Tailwind CSS" />
-  <img src="https://img.shields.io/badge/Framer_Motion-0055FF?style=flat-square&logo=framer&logoColor=white" alt="Framer Motion" />
-  <img src="https://img.shields.io/badge/Supabase-3FCF8E?style=flat-square&logo=supabase&logoColor=white" alt="Supabase" />
-</p>
-
-- Animated page transitions, glowing accents, and a particle background.
-- Dedicated academics, projects, achievements, and contact pages.
-- Downloadable resume, project presentations, and an AI chat assistant.
-- Privacy-conscious visitor analytics backed by Supabase Edge Functions.
-
-<details>
-  <summary><strong>More about the stack</strong></summary>
-  <br />
-
-  - **UI:** React, TypeScript, Tailwind CSS, shadcn/ui, and Radix UI
-  - **Motion and routing:** Framer Motion and React Router
-  - **Build tooling:** Vite
-  - **Backend integrations:** Supabase Edge Functions and Google Forms
-</details>
-
-## Privacy-minded analytics
-
-The portfolio’s visitor analytics use a validated Edge Function and private database access. The site does **not** store raw IP addresses or direct identifiers in its visitor analytics tables. It keeps country-level visit totals; route history and visit duration are collected only for visitors located in **Singapore or Hong Kong**. Analytics records are limited to a **365-day** retention window, and dashboard access is checked server-side.
-
-The site uses `ipapi.co` to estimate a visitor’s country. For details about this lookup and other third-party services, read the [privacy policy](src/pages/PrivacyPolicy.tsx).
-
-## Run it locally
-
-You’ll need [Node.js](https://nodejs.org/) and npm.
-
-```bash
-git clone https://github.com/MohammadSajjadBaqri/sajjadbaqri.git
-cd sajjadbaqri
-npm ci
-npm run dev
-```
-
-Vite starts the development server at `http://localhost:8080`.
-
-| Command | Purpose |
-| --- | --- |
-| `npm run dev` | Start the local development server |
-| `npm run build` | Create a production build |
-| `npm run build:dev` | Create a development-mode build |
-| `npm run lint` | Run ESLint |
-| `npm run preview` | Preview the production build locally |
-
-<details>
-  <summary><strong>Repository map</strong></summary>
-  <br />
-
-  ```text
-  src/
-  ├── components/   Shared UI, layout, animation, chat, and home sections
-  ├── integrations/ Supabase and Lovable clients
-  ├── lib/          Shared utilities and visitor privacy helpers
-  └── pages/        Portfolio routes
-  public/
-  ├── files/        Resume and project presentations
-  └── images/       Project presentation images
-  supabase/
-  └── functions/    Chat and visitor analytics Edge Functions
-  ```
-</details>
 
 ---
 

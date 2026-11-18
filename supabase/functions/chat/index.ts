@@ -6,9 +6,9 @@ const corsHeaders = {
     "authorization, x-client-info, apikey, content-type, x-supabase-client-platform, x-supabase-client-platform-version, x-supabase-client-runtime, x-supabase-client-runtime-version",
 };
 
-// === ASSISTANT FACTS — authoritative portfolio information ===
-// Update this whenever the website content or personal information changes.
-// SYSTEM_PROMPT below embeds this complete text on every chat request.
+// === ASSISTANT NOTES — keep these portfolio details current ===
+// Refresh this whenever site content or personal details change.
+// The system prompt includes all of this context with each chat request.
 const KNOWLEDGE_BASE = `
 # NOCTIOR IDENTITY
 - Assistant name: Noctior.
@@ -239,7 +239,7 @@ serve(async (req) => {
       }
       if (response.status === 402) {
         return new Response(
-          JSON.stringify({ error: "AI credits depleted. Please add funds to your Lovable AI workspace." }),
+          JSON.stringify({ error: "The AI service has run out of credits. Please try again later." }),
           { status: 402, headers: { ...corsHeaders, "Content-Type": "application/json" } }
         );
       }

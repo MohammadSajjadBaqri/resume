@@ -15,7 +15,7 @@ export const IntroLoader = ({ onComplete }: IntroLoaderProps) => {
         transition={{ duration: 0.5 }}
         onAnimationComplete={onComplete}
       >
-        {/* Background effects */}
+        {/* Set the scene */}
         <motion.div
           className="absolute inset-0"
           style={{
@@ -27,9 +27,9 @@ export const IntroLoader = ({ onComplete }: IntroLoaderProps) => {
           transition={{ duration: 2, ease: "easeInOut" }}
         />
 
-        {/* Logo animation */}
+        {/* Animate the mark */}
         <div className="relative">
-          {/* Outer ring */}
+          {/* Outer glow ring */}
           <motion.div
             className="absolute inset-0 border-2 border-primary/50 rounded-full"
             style={{ width: 150, height: 150, margin: "auto", left: 0, right: 0, top: 0, bottom: 0 }}
@@ -38,7 +38,7 @@ export const IntroLoader = ({ onComplete }: IntroLoaderProps) => {
             transition={{ duration: 1.5, ease: "easeOut" }}
           />
 
-          {/* Inner split animation */}
+          {/* Split the inner ring */}
           <motion.div
             className="flex items-center justify-center"
             initial={{ opacity: 0 }}
@@ -71,7 +71,7 @@ export const IntroLoader = ({ onComplete }: IntroLoaderProps) => {
             </motion.span>
           </motion.div>
 
-          {/* Glow effect */}
+          {/* Add a little glow */}
           <motion.div
             className="absolute inset-0 bg-primary/20 rounded-full blur-3xl"
             initial={{ opacity: 0, scale: 0.5 }}
@@ -80,7 +80,7 @@ export const IntroLoader = ({ onComplete }: IntroLoaderProps) => {
           />
         </div>
 
-        {/* Loading bar */}
+        {/* Progress bar */}
         <motion.div
           className="absolute bottom-20 left-1/2 -translate-x-1/2 w-48 h-1 bg-muted rounded-full overflow-hidden"
           initial={{ opacity: 0 }}
@@ -95,7 +95,7 @@ export const IntroLoader = ({ onComplete }: IntroLoaderProps) => {
           />
         </motion.div>
 
-        {/* Text */}
+        {/* Loader message */}
         <motion.p
           className="absolute bottom-12 font-display text-xs tracking-widest text-muted-foreground"
           initial={{ opacity: 0 }}

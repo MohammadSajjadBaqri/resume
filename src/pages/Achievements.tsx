@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { Layout } from "@/components/layout/Layout";
 import { Trophy, Medal, Star, Award, BookOpen, Info, Users, Zap, GraduationCap } from "lucide-react";
 
-// Categorized achievements with consistent format
+// Keep awards grouped so the highlights are easy to scan.
 const academicAwards = [
   { id: 1, title: "ICSE (99%) All-Time School Record Breaker", description: "Nishan E Rehmat Award & Dr. APJ Abdul Kalam Achievement Award for 99% (Class 10, 2025)", tier: "gold", icon: Award },
   { id: 2, title: "Best Student of the Year", description: "Class 8, 2024 & Class 11, 2026", tier: "gold", icon: Star },
@@ -224,7 +224,7 @@ const Achievements = () => {
     <Layout>
       <section className="py-20 min-h-screen">
         <div className="container mx-auto px-4">
-          {/* Header */}
+          {/* Page intro */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -251,7 +251,7 @@ const Achievements = () => {
             </p>
           </motion.div>
 
-          {/* Academic Awards */}
+          {/* Academic awards */}
           <CategorySection 
             title="Academic Excellence" 
             icon={GraduationCap} 
@@ -260,7 +260,7 @@ const Achievements = () => {
             delay={0.1}
           />
 
-          {/* Competitive Exams */}
+          {/* Competition results */}
           <CategorySection 
             title="Competitive Examinations" 
             icon={Trophy} 
@@ -269,10 +269,10 @@ const Achievements = () => {
             delay={0.2}
           />
 
-          {/* Inter-School Events */}
+          {/* Inter-school events */}
           <InterschoolSection delay={0.3} />
 
-          {/* School Events */}
+          {/* School competitions */}
           <CategorySection 
             title="School Competitions" 
             icon={Award} 
@@ -281,7 +281,7 @@ const Achievements = () => {
             delay={0.4}
           />
 
-          {/* Religious Education */}
+          {/* Religious studies */}
           <CategorySection 
             title="Religious Education" 
             icon={BookOpen} 
@@ -290,7 +290,7 @@ const Achievements = () => {
             delay={0.5}
           />
 
-          {/* Participations */}
+          {/* Other participations */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -331,7 +331,7 @@ const Achievements = () => {
             </div>
           </motion.div>
 
-          {/* Disclaimer */}
+          {/* Proof is available on request */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}

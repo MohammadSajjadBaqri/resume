@@ -58,7 +58,7 @@ export const AcademicsPreview = () => {
               transition={{ duration: 0.5, delay: index * 0.2 }}
               className="glass-card p-8 hover-glow relative overflow-hidden group"
             >
-              {/* Glow effect for record breaker */}
+              {/* Give the record card a little extra glow */}
               {item.score === "99%" && (
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-secondary/10" />
               )}

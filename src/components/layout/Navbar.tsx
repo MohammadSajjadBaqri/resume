@@ -45,7 +45,7 @@ export const Navbar = () => {
     >
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
-          {/* Logo */}
+          {/* Brand mark */}
           <Link to="/" className="flex items-center gap-2 group">
             <motion.div
               className="relative"
@@ -66,7 +66,7 @@ export const Navbar = () => {
             </motion.div>
           </Link>
 
-          {/* Desktop Navigation */}
+          {/* Main navigation */}
           <div className="hidden md:flex items-center gap-1">
             {navLinks.map((link, index) => (
               <Link key={link.href} to={link.href}>
@@ -101,7 +101,7 @@ export const Navbar = () => {
             ))}
           </div>
 
-          {/* Mobile Menu Button */}
+          {/* Mobile menu toggle */}
           <Button
             variant="ghost"
             size="icon"
@@ -118,7 +118,7 @@ export const Navbar = () => {
         </div>
       </div>
 
-      {/* Mobile Navigation */}
+      {/* Mobile menu */}
       <AnimatePresence>
         {isOpen && (
           <motion.div

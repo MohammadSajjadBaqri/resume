@@ -20,7 +20,7 @@ export function detectVisitorLocation(): Promise<VisitorLocation | null> {
       }
     }
   } catch {
-    // Continue with a network lookup when browser storage is unavailable.
+    // If browser storage flakes out, fall back to the network lookup.
   }
 
   if (!pendingLocationRequest) pendingLocationRequest = fetchVisitorLocation();

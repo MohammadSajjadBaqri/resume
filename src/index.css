@@ -37,7 +37,7 @@
 
     --radius: 0.75rem;
 
-    /* Custom design tokens */
+    /* Theme colors and design tokens */
     --glow-primary: 0 0 30px hsl(180 100% 50% / 0.5);
     --glow-secondary: 0 0 30px hsl(280 100% 60% / 0.5);
     --glow-intense: 0 0 60px hsl(180 100% 50% / 0.8);
@@ -119,7 +119,7 @@
     transform: translateY(-2px);
   }
 
-  /* Color-matched accent variants: border, top reflection and hover glow follow the card's own color */
+  /* Keep each card's border and hover glow on the same color */
   .glass-accent-gold {
     border-color: hsl(45 90% 55% / 0.35);
   }
@@ -210,7 +210,7 @@
     pointer-events: none;
   }
 
-  /* Holographic effect */
+  /* Shimmer sweep */
   .holographic {
     background: linear-gradient(
       135deg,
@@ -224,7 +224,7 @@
     animation: holographic-shift 8s ease-in-out infinite;
   }
 
-  /* Neon ring pulse */
+  /* Slow neon pulse */
   .neon-ring {
     @apply rounded-full border-2 border-primary/50;
     box-shadow: 
@@ -233,7 +233,7 @@
     animation: ring-pulse 3s ease-in-out infinite;
   }
 
-  /* Soft press button effect */
+  /* Button press feedback */
   .soft-press {
     @apply transition-all duration-150;
   }
@@ -243,7 +243,7 @@
     box-shadow: 0 0 10px hsl(180 100% 50% / 0.3);
   }
 
-  /* Diagonal gradient wipe */
+  /* Diagonal color sweep */
   .gradient-wipe {
     position: relative;
     overflow: hidden;
@@ -310,7 +310,7 @@
   }
 }
 
-/* Keyframe Animations */
+/* Motion bits */
 @keyframes float {
   0%, 100% {
     transform: translateY(0);
@@ -413,7 +413,7 @@
   }
 }
 
-/* Custom scrollbar */
+/* Scrollbar styling */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -431,7 +431,7 @@
   background: hsl(180 100% 50% / 0.5);
 }
 
-/* Selection styling */
+/* Selected text colors */
 ::selection {
   background: hsl(180 100% 50% / 0.3);
   color: hsl(180 100% 95%);

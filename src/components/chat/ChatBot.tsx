@@ -114,7 +114,7 @@ export const ChatBot = () => {
     }
   };
 
-  // Navigates internal links; "/#section" style links also smooth-scroll to the section.
+  // Keep in-site links working, and smooth-scroll for "/#section" links.
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     if (href.startsWith("/") && !href.startsWith("//")) {
       e.preventDefault();
@@ -138,7 +138,7 @@ export const ChatBot = () => {
 
   return (
     <>
-      {/* Floating button */}
+      {/* Chat button */}
       <motion.button
         onClick={() => setOpen((o) => !o)}
         className="fixed bottom-6 right-6 z-[60] w-14 h-14 rounded-full bg-gradient-to-br from-primary to-secondary shadow-2xl flex items-center justify-center text-primary-foreground hover:scale-110 transition-transform"
@@ -165,7 +165,7 @@ export const ChatBot = () => {
         )}
       </motion.button>
 
-      {/* Chat panel */}
+      {/* Chat window */}
       <AnimatePresence>
         {open && (
           <motion.div
@@ -181,7 +181,7 @@ export const ChatBot = () => {
               boxShadow: "0 25px 50px -12px hsl(var(--primary) / 0.25), inset 0 1px 0 hsl(var(--foreground) / 0.05)",
             }}
           >
-            {/* Header */}
+            {/* Chat header */}
             <div className="flex items-center gap-3 p-4 border-b border-border/50 bg-gradient-to-r from-primary/10 to-secondary/10">
               <div className="w-9 h-9 rounded-full bg-gradient-to-br from-primary to-secondary flex items-center justify-center">
                 <Sparkles className="w-5 h-5 text-primary-foreground" />
@@ -195,7 +195,7 @@ export const ChatBot = () => {
               </div>
             </div>
 
-            {/* Messages */}
+            {/* Chat history */}
             <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-4">
               {messages.map((m, i) => (
                 <motion.div
@@ -247,7 +247,7 @@ export const ChatBot = () => {
               )}
             </div>
 
-            {/* Suggestions */}
+            {/* Quick prompts */}
             {messages.length <= 1 && (
               <div className="px-4 pb-2 flex flex-wrap gap-1.5">
                 {SUGGESTIONS.map((s) => (
@@ -262,7 +262,7 @@ export const ChatBot = () => {
               </div>
             )}
 
-            {/* Input */}
+            {/* Message box */}
             <form
               onSubmit={(e) => {
                 e.preventDefault();

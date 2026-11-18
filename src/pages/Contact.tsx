@@ -34,7 +34,7 @@ const Contact = () => {
     <Layout>
       <section className="py-20 min-h-screen">
         <div className="container mx-auto px-4">
-          {/* Header */}
+          {/* Page intro */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -54,7 +54,7 @@ const Contact = () => {
           </motion.div>
 
           <div className="max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12">
-            {/* Contact Info */}
+            {/* Ways to reach me */}
             <motion.div
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
@@ -89,7 +89,7 @@ const Contact = () => {
                 ))}
               </div>
 
-              {/* Languages */}
+              {/* Languages I use */}
               <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -119,7 +119,7 @@ const Contact = () => {
               </motion.div>
             </motion.div>
 
-            {/* Contact Form Embed */}
+            {/* Send a note */}
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
@@ -144,7 +144,7 @@ const Contact = () => {
                   Loading...
                 </iframe>
                 
-                {/* Fallback message */}
+                {/* In case the form doesn't load */}
                 <p className="text-muted-foreground text-sm mt-4 text-center">
                   If the form doesn't load, please contact me directly via email.
                 </p>

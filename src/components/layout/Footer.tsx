@@ -10,7 +10,7 @@ export const Footer = () => {
 
   return (
     <footer className="relative border-t border-primary/20 bg-gradient-to-b from-background to-background/80 backdrop-blur-xl overflow-hidden">
-      {/* Animated top border */}
+      {/* Animated top edge */}
       <motion.div
         className="absolute top-0 left-0 right-0 h-px"
         style={{
@@ -23,7 +23,7 @@ export const Footer = () => {
         transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
       />
 
-      {/* Floating orbs */}
+      {/* Floating glows */}
       <motion.div
         className="absolute -top-20 left-1/4 w-40 h-40 bg-primary/10 rounded-full blur-3xl"
         animate={{
@@ -42,9 +42,9 @@ export const Footer = () => {
       />
       
       <div className="container mx-auto px-4 py-12 relative z-10">
-        {/* Main footer content */}
+        {/* Footer content */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
-          {/* Brand section */}
+          {/* Brand and blurb */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -124,7 +124,7 @@ export const Footer = () => {
             </div>
           </motion.div>
 
-          {/* Back to top */}
+          {/* Top shortcut */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -155,7 +155,7 @@ export const Footer = () => {
           </motion.div>
         </div>
 
-        {/* Divider */}
+        {/* Footer divider */}
         <motion.div
           className="h-px bg-gradient-to-r from-transparent via-primary/30 to-transparent mb-6"
           initial={{ scaleX: 0 }}
@@ -164,7 +164,7 @@ export const Footer = () => {
           transition={{ duration: 0.8 }}
         />
 
-        {/* Copyright */}
+        {/* Copyright note */}
         <motion.div
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
@@ -180,7 +180,7 @@ export const Footer = () => {
         </motion.div>
       </div>
 
-      {/* Corner decorations */}
+      {/* Corner accents */}
       <div className="absolute bottom-0 left-0 w-24 h-24 border-l border-b border-primary/10 rounded-tr-3xl" />
       <div className="absolute bottom-0 right-0 w-24 h-24 border-r border-b border-secondary/10 rounded-tl-3xl" />
     </footer>

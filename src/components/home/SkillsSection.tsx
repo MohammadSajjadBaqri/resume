@@ -159,7 +159,7 @@ export const SkillsSection = () => {
 
   return (
     <section id="skills" ref={ref} className="py-20 relative overflow-hidden">
-      {/* Background decorations */}
+      {/* Soft background glows */}
       <div className="absolute inset-0 pointer-events-none">
         <motion.div
           className="absolute top-20 left-10 w-32 h-32 rounded-full bg-primary/5 blur-2xl"
@@ -192,7 +192,7 @@ export const SkillsSection = () => {
         <div className="space-y-12 max-w-5xl mx-auto">
           {groups.map((group, gi) => (
             <div key={group.title}>
-              {/* Group header */}
+              {/* Skill group title */}
               <motion.div
                 initial={{ opacity: 0, x: -30 }}
                 animate={isInView ? { opacity: 1, x: 0 } : {}}
@@ -208,7 +208,7 @@ export const SkillsSection = () => {
                 <div className={`flex-1 h-px bg-gradient-to-r ${group.accent.line} opacity-50`} />
               </motion.div>
 
-              {/* Skill cards */}
+              {/* The skills in this group */}
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
                 {group.skills.map((skill, si) => (
                   <SkillCard
