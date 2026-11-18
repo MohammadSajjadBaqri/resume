@@ -25,6 +25,7 @@ interface DetailedSession {
   last_seen_at: string;
   duration_seconds: number;
   page_activity: PageActivity;
+  isDemo?: boolean;
 }
 
 interface DashboardData {
@@ -43,12 +44,26 @@ function formatDate(value: string): string {
   return new Date(value).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
 }
 
+const DEMO_SESSION: DetailedSession = {
+  country_code: "TZ",
+  country_name: "Tanzania",
+  first_seen_at: "demo",
+  last_seen_at: "demo",
+  duration_seconds: 154,
+  page_activity: {
+    "/projects": { duration_seconds: 96 },
+    "/projects/agrisoter": { duration_seconds: 58 },
+  },
+  isDemo: true,
+};
+
 const Admin = () => {
   const [session, setSession] = useState<Session | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [loading, setLoading] = useState(false);
   const [dashboard, setDashboard] = useState<DashboardData | null>(null);
   const [accessDenied, setAccessDenied] = useState(false);
+  const [showDemoSession, setShowDemoSession] = useState(false);
 
   useEffect(() => {
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, nextSession) => {
@@ -193,15 +208,36 @@ const Admin = () => {
 
               <section className="pb-12">
                 <div className="mb-5 flex flex-wrap items-baseline justify-between gap-4">
-                  <h2 className="font-display text-xl font-semibold">Detailed sessions</h2>
-                  <span className="text-xs text-muted-foreground">Only Singapore and Hong Kong</span>
+                  <div className="flex flex-wrap items-baseline gap-4">
+                    <h2 className="font-display text-xl font-semibold">Detailed sessions</h2>
+                    <span className="text-xs text-muted-foreground">Real details: Singapore and Hong Kong only</span>
+                  </div>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    aria-expanded={showDemoSession}
+                    onClick={() => setShowDemoSession((shown) => !shown)}
+                  >
+                    {showDemoSession ? "Hide demo" : "Preview Tanzania"}
+                  </Button>
                 </div>
+                {showDemoSession && (
+                  <p role="note" className="mb-4 text-xs text-muted-foreground">
+                    Sample only: this synthetic Tanzania session is shown for preview and is never sent to or stored in analytics.
+                  </p>
+                )}
                 <div className="space-y-4">
-                  {dashboard?.detailedSessions.map((entry, index) => (
-                    <article key={`${entry.first_seen_at}-${index}`} className="border-y border-border/50 py-4">
+                  {(showDemoSession ? [DEMO_SESSION, ...dashboard.detailedSessions] : dashboard.detailedSessions).map((entry, index) => (
+                    <article key={`${entry.isDemo ? "demo" : entry.first_seen_at}-${index}`} className="border-y border-border/50 py-4">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <div className="font-medium">{entry.country_name} <span className="text-muted-foreground">({entry.country_code})</span></div>
-                        <div className="text-xs text-muted-foreground">{formatDate(entry.first_seen_at)}</div>
+                        <div className="font-medium">
+                          {entry.country_name} <span className="text-muted-foreground">({entry.country_code})</span>
+                          {entry.isDemo && <span className="ml-2 rounded border border-primary/30 px-2 py-0.5 text-xs text-primary">DEMO</span>}
+                        </div>
+                        <div className="text-xs text-muted-foreground">
+                          {entry.isDemo ? "Sample data · not stored" : formatDate(entry.first_seen_at)}
+                        </div>
                       </div>
                       <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-muted-foreground">
                         <span>Total: {formatDuration(entry.duration_seconds)}</span>
@@ -211,7 +247,7 @@ const Admin = () => {
                       </div>
                     </article>
                   ))}
-                  {!loading && dashboard.detailedSessions.length === 0 && <p className="py-6 text-sm text-muted-foreground">No detailed sessions recorded.</p>}
+                  {!loading && dashboard.detailedSessions.length === 0 && !showDemoSession && <p className="py-6 text-sm text-muted-foreground">No detailed sessions recorded.</p>}
                 </div>
               </section>
             </>
