@@ -24,6 +24,12 @@ const recordSchema = z.object({
   pagePath: z.string().max(50),
   durationSeconds: z.number().int().min(0).max(1800),
   newSession: z.boolean().optional(),
+  detailedConsent: z.boolean().optional(),
+  interaction: z.object({
+    kind: z.enum(["link", "button", "submit"]),
+    label: z.string().trim().min(1).max(80),
+    target: z.string().trim().min(1).max(120),
+  }).optional(),
 });
 
 const dashboardSchema = z.object({ action: z.literal("dashboard") }).strict();
@@ -88,6 +94,7 @@ Deno.serve(async (req) => {
         _duration_seconds: input.durationSeconds,
         _detailed: detailed,
         _is_new_session: input.newSession ?? false,
+        _interaction: input.interaction ?? null,
       });
       if (error) return jsonResponse({ error: "Unable to record analytics" }, 500);
       return jsonResponse({ ok: true });
@@ -118,7 +125,7 @@ Deno.serve(async (req) => {
         .order("visit_count", { ascending: false })
         .limit(2000),
       serviceClient.from("visitor_sessions_detailed")
-        .select("country_code,country_name,first_seen_at,last_seen_at,duration_seconds,page_activity")
+        .select("country_code,country_name,first_seen_at,last_seen_at,duration_seconds,page_activity,interaction_activity")
         .gte("first_seen_at", since.toISOString())
         .order("first_seen_at", { ascending: false })
         .limit(500),

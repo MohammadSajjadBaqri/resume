@@ -20,7 +20,7 @@ const PrivacyPolicy = () => (
           <section>
             <h2 className="mb-2 font-display text-lg font-semibold text-foreground">Information and analytics</h2>
             <p>
-              Your IP address is sent to ipapi.co to estimate your geographic location. The website does not store raw IP addresses in its visitor analytics database. Analytics may include your country, visit date, and a temporary random session identifier. Depending on your geographic location, page paths, visit times, and approximate time on pages may also be recorded; otherwise, only country-level visit totals are kept. If location cannot be determined, an analytics event is not submitted.
+              Your IP address is sent to ipapi.co to estimate your geographic location. The website does not store raw IP addresses in its visitor analytics database. Analytics may include your country, visit date, and a temporary random session identifier. Depending on your geographic location, page paths, visit times, approximate time on pages, hyperlink clicks, button interactions, and form submissions may also be recorded; otherwise, only country-level visit totals are kept. Interaction labels and targets are limited, and free-form text entered into fields is not recorded. If location cannot be determined, an analytics event is not submitted.
             </p>
             <p className="mt-3">
               Analytics are not used to identify you by name. Information you choose to submit through the contact form is handled separately from visitor analytics.

@@ -46,6 +46,7 @@ export type Database = {
           id: string
           last_seen_at: string
           page_activity: Json
+          interaction_activity: Json
           session_id: string
         }
         Insert: {
@@ -70,6 +71,7 @@ export type Database = {
           id?: string
           last_seen_at?: string
           page_activity?: Json
+          interaction_activity?: Json
           session_id?: string
         }
         Relationships: []
@@ -100,6 +102,7 @@ export type Database = {
           first_seen_at?: string
           last_seen_at?: string
           page_activity?: Json
+          interaction_activity?: Json
           session_id?: string
         }
         Relationships: []

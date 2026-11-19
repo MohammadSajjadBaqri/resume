@@ -18,6 +18,12 @@ interface PageActivity {
   [path: string]: { duration_seconds: number };
 }
 
+interface InteractionActivity {
+  [path: string]: {
+    [key: string]: { kind: "link" | "button" | "submit"; label: string; target: string; count: number };
+  };
+}
+
 interface DetailedSession {
   country_code: string;
   country_name: string;
@@ -25,6 +31,7 @@ interface DetailedSession {
   last_seen_at: string;
   duration_seconds: number;
   page_activity: PageActivity;
+  interaction_activity?: InteractionActivity;
   isDemo?: boolean;
 }
 
@@ -45,14 +52,19 @@ function formatDate(value: string): string {
 }
 
 const DEMO_SESSION: DetailedSession = {
-  country_code: "TZ",
-  country_name: "Tanzania",
+  country_code: "XX",
+  country_name: "Sample region",
   first_seen_at: "demo",
   last_seen_at: "demo",
   duration_seconds: 154,
   page_activity: {
     "/projects": { duration_seconds: 96 },
     "/projects/agrisoter": { duration_seconds: 58 },
+  },
+  interaction_activity: {
+    "/projects": {
+      "link:View project:/projects/agrisoter": { kind: "link", label: "View project", target: "/projects/agrisoter", count: 2 },
+    },
   },
   isDemo: true,
 };
@@ -180,7 +192,7 @@ const Admin = () => {
                 </div>
                 <div className="flex items-center gap-4">
                   <Timer className="h-6 w-6 text-primary" />
-                  <div><p className="text-2xl font-semibold">{totals.detailed}</p><p className="text-sm text-muted-foreground">Detailed SG/HK sessions</p></div>
+                  <div><p className="text-2xl font-semibold">{totals.detailed}</p><p className="text-sm text-muted-foreground">Advanced tracking sessions</p></div>
                 </div>
               </div>
 
@@ -210,7 +222,7 @@ const Admin = () => {
                 <div className="mb-5 flex flex-wrap items-baseline justify-between gap-4">
                   <div className="flex flex-wrap items-baseline gap-4">
                     <h2 className="font-display text-xl font-semibold">Detailed sessions</h2>
-                    <span className="text-xs text-muted-foreground">Real details: Singapore and Hong Kong only</span>
+                    <span className="text-xs text-muted-foreground">Advanced tracking for eligible regions only</span>
                   </div>
                   <Button
                     type="button"
@@ -219,12 +231,12 @@ const Admin = () => {
                     aria-expanded={showDemoSession}
                     onClick={() => setShowDemoSession((shown) => !shown)}
                   >
-                    {showDemoSession ? "Hide demo" : "Preview Tanzania"}
+                    {showDemoSession ? "Hide demo" : "Preview advanced session"}
                   </Button>
                 </div>
                 {showDemoSession && (
                   <p role="note" className="mb-4 text-xs text-muted-foreground">
-                    Sample only: this synthetic Tanzania session is shown for preview and is never sent to or stored in analytics.
+                    Sample only: this synthetic session is shown for preview and is never sent to or stored in analytics.
                   </p>
                 )}
                 <div className="space-y-4">
@@ -232,7 +244,7 @@ const Admin = () => {
                     <article key={`${entry.isDemo ? "demo" : entry.first_seen_at}-${index}`} className="border-y border-border/50 py-4">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="font-medium">
-                          {entry.country_name} <span className="text-muted-foreground">({entry.country_code})</span>
+                          Advanced-region session
                           {entry.isDemo && <span className="ml-2 rounded border border-primary/30 px-2 py-0.5 text-xs text-primary">DEMO</span>}
                         </div>
                         <div className="text-xs text-muted-foreground">
@@ -245,6 +257,15 @@ const Admin = () => {
                           <span key={path}>{path}: {formatDuration(details.duration_seconds)}</span>
                         ))}
                       </div>
+                      {Object.entries(entry.interaction_activity ?? {}).map(([path, interactions]) => (
+                        <div key={path} className="mt-3 flex flex-wrap gap-2">
+                          {Object.entries(interactions).map(([key, details]) => (
+                            <span key={key} className="rounded border border-border/50 px-2 py-1 text-xs text-muted-foreground">
+                              {details.kind}: {details.label} · {details.target} · {details.count}
+                            </span>
+                          ))}
+                        </div>
+                      ))}
                     </article>
                   ))}
                   {!loading && dashboard.detailedSessions.length === 0 && !showDemoSession && <p className="py-6 text-sm text-muted-foreground">No detailed sessions recorded.</p>}

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { clampDurationSeconds, isAllowedVisitorPath, normalizeVisitorPath, shouldStoreDetails } from "./visitor-privacy";
 
 describe("visitor privacy rules", () => {
-  it("stores detailed analytics only for Singapore and Hong Kong visitors", () => {
+  it("stores detailed analytics only for eligible visitors", () => {
     expect(shouldStoreDetails("SG")).toBe(true);
     expect(shouldStoreDetails("HK")).toBe(true);
     expect(shouldStoreDetails("IN")).toBe(false);
