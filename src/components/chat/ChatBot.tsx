@@ -3,10 +3,20 @@ import { motion, AnimatePresence } from "framer-motion";
 import { MessageCircle, X, Send, Sparkles, Loader2 } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import { Button } from "@/components/ui/button";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate } from "react-router-dom";
 import { toast } from "sonner";
 
 type Msg = { role: "user" | "assistant"; content: string };
+
+const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, "");
+
+function withBasePath(href: string): string {
+  if (!href.startsWith("/") || href.startsWith("//") || !BASE_PATH) return href;
+  if (href === BASE_PATH || href.startsWith(`${BASE_PATH}/`) || href.startsWith(`${BASE_PATH}#`)) {
+    return href;
+  }
+  return `${BASE_PATH}${href}`;
+}
 
 const SUGGESTIONS = [
   "Tell me about Sajjad",
@@ -27,6 +37,7 @@ export const ChatBot = () => {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const scrollRef = useRef<HTMLDivElement>(null);
+  const { pathname } = useLocation();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -114,14 +125,17 @@ export const ChatBot = () => {
     }
   };
 
-  // Keep in-site links working, and smooth-scroll for "/#section" links.
+  // Keep in-site links working, and smooth-scroll for homepage section links.
   const handleLinkClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
     if (href.startsWith("/") && !href.startsWith("//")) {
       e.preventDefault();
       const [path, sectionId] = href.split("#");
-      const targetPath = path || "/";
+      const basePath = BASE_PATH && (path === BASE_PATH || path.startsWith(`${BASE_PATH}/`))
+        ? path.slice(BASE_PATH.length)
+        : path;
+      const targetPath = basePath || "/";
       if (sectionId) {
-        if (window.location.pathname !== targetPath) {
+        if (pathname !== targetPath) {
           navigate(targetPath);
           setTimeout(() => {
             document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -218,7 +232,7 @@ export const ChatBot = () => {
                           components={{
                             a: ({ href, children, ...props }) => (
                               <a
-                                href={href || "#"}
+                                href={href ? withBasePath(href) : "#"}
                                 onClick={(e) => href && handleLinkClick(e, href)}
                                 {...props}
                               >

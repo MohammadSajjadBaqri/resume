@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Github, Mail, ChevronDown, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 import profileImage from "@/assets/profile.png";
 
 const resumeUrl = `${import.meta.env.BASE_URL}files/mohammad-sajjad-baqri-resume.pdf`;
@@ -288,10 +289,10 @@ export const HeroSection = () => {
                 </a>
               </Button>
               <Button variant="glow" size="lg" asChild className="group">
-                <a href="/contact">
+                <Link to="/contact">
                   <Mail className="mr-2 h-5 w-5 group-hover:scale-110 transition-transform" />
                   Contact Me
-                </a>
+                </Link>
               </Button>
               <Button variant="outline" size="lg" asChild className="group border-primary/50 hover:bg-primary/10">
                   <a href={resumeUrl} download="Mohammad_Sajjad_Baqri_Resume.pdf">

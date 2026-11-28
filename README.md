@@ -138,7 +138,7 @@ I have worked on websites for WE&amp;WT Trust, including [Quran TV](https://qura
 
 <div align="center">
   <strong>Thanks for stopping by!</strong><br />
-  Explore my <a href="https://mohammadsajjadbaqri.github.io/">portfolio</a>,
+  Explore my <a href="https://mohammadsajjadbaqri.github.io/resume">portfolio</a>,
   visit my <a href="https://github.com/mohammadsajjadbaqri">GitHub</a>,
   or <a href="mailto:sajjadbaqri16@gmail.com">send me an email</a>.
 </div>

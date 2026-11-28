@@ -5,6 +5,7 @@ import { componentTagger } from "lovable-tagger";
 
 // Vite's config docs, if you need a reference: https://vitejs.dev/config/
 export default defineConfig(({ mode }) => ({
+  base: "/resume/",
   server: {
     host: "::",
     port: 8080,
