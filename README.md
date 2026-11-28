@@ -32,7 +32,7 @@
 
 Hi there! I’m **Mohammad Sajjad Baqri**, a Computer Science applicant, developer, and designer based in Lucknow, India. I enjoy building websites, exploring technology, and turning ideas into useful, thoughtful experiences.
 
-🌐 **Portfolio:** [mohammadsajjadbaqri.github.io](https://mohammadsajjadbaqri.github.io/)<br />
+🌐 **Portfolio:** [mohammadsajjadbaqri.github.io/resume](https://mohammadsajjadbaqri.github.io/resume)<br />
 📧 **Email:** [sajjadbaqri16@gmail.com](mailto:sajjadbaqri16@gmail.com)<br />
 📞 **Phone:** [+91 81888 79776](tel:+918188879776)
 
