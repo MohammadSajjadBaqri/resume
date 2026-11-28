@@ -126,7 +126,7 @@ const Admin = () => {
   }, [dashboard]);
 
   const signIn = async () => {
-    const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.origin });
+    const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: window.location.href });
     if (result.error) toast.error("Google sign-in could not start. Please try again.");
   };
 
