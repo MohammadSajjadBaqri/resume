@@ -1,7 +1,7 @@
 <a id="top"></a>
 
 <div align="center">
-  <a href="https://mohammadsajjadbaqri.github.io/">
+  <a href="https://mohammadsajjadbaqri.github.io/resume">
     <img src="https://capsule-render.vercel.app/api?type=waving&color=0:00E5FF,55:7C3AED,100:09090B&height=220&section=header&text=Mohammad%20Sajjad%20Baqri&fontSize=38&fontColor=FFFFFF&animation=fadeIn&fontAlignY=38&desc=PORTFOLIO%20%E2%80%A2%20DIGITAL%20CANVAS&descSize=15&descAlignY=62" alt="Mohammad Sajjad Baqri — portfolio and digital canvas" width="100%" />
   </a>
 
@@ -9,7 +9,7 @@
   <p>Developer · Designer · Student · Curious about what technology can make possible</p>
 
   <p>
-    <a href="https://mohammadsajjadbaqri.github.io/"><img src="https://img.shields.io/badge/Explore_my_portfolio-00E5FF?style=for-the-badge&logo=googlechrome&logoColor=071116" alt="Explore my portfolio" /></a>
+    <a href="https://mohammadsajjadbaqri.github.io/resume"><img src="https://img.shields.io/badge/Explore_my_portfolio-00E5FF?style=for-the-badge&logo=googlechrome&logoColor=071116" alt="Explore my portfolio" /></a>
     <a href="https://github.com/mohammadsajjadbaqri"><img src="https://img.shields.io/badge/GitHub-111827?style=for-the-badge&logo=github&logoColor=white" alt="GitHub profile" /></a>
     <a href="mailto:sajjadbaqri16@gmail.com"><img src="https://img.shields.io/badge/Email-7C3AED?style=for-the-badge&logo=gmail&logoColor=white" alt="Email me" /></a>
   </p>
