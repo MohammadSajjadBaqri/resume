@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
 import { motion, useInView } from "framer-motion";
+import { Link } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import { ExternalLink, Code, Globe, Briefcase, Coffee, Download, Sprout } from "lucide-react";
 
@@ -125,7 +126,7 @@ const ProjectCard = ({ project, index }: { project: ProjectInfo; index: number }
   const [isHovered, setIsHovered] = useState(false);
   const [tiltStyle, setTiltStyle] = useState({ rotateX: 0, rotateY: 0 });
 
-  const handleMouseMove = (e: React.MouseEvent<HTMLAnchorElement>) => {
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     const rect = e.currentTarget.getBoundingClientRect();
     const x = e.clientX - rect.left;
     const y = e.clientY - rect.top;
@@ -141,12 +142,9 @@ const ProjectCard = ({ project, index }: { project: ProjectInfo; index: number }
     setTiltStyle({ rotateX: 0, rotateY: 0 });
   };
 
-  return (
-    <motion.a
+  const card = (
+    <motion.div
       ref={ref}
-      href={project.url}
-      target={project.internal ? undefined : "_blank"}
-      rel={project.internal ? undefined : "noopener noreferrer"}
       initial={{ opacity: 0, y: 30 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -212,7 +210,17 @@ const ProjectCard = ({ project, index }: { project: ProjectInfo; index: number }
           ))}
         </div>
       </div>
-    </motion.a>
+    </motion.div>
+  );
+
+  if (project.internal) {
+    return <Link to={project.url} className="block">{card}</Link>;
+  }
+
+  return (
+    <a href={project.url} target="_blank" rel="noopener noreferrer" className="block">
+      {card}
+    </a>
   );
 };
 
